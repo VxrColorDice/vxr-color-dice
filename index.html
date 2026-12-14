@@ -1,22 +1,20 @@
 <!DOCTYPE html>
-<html lang="hy">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ONLINE DICE — Color Dice</title>
   <style>
     :root {
-      --bg-top: #161b33;
-      --bg-mid: #281946;
-      --bg-low: #133844;
-      --accent-glow: rgba(255, 196, 61, 0.22);
-      --panel-bg: rgba(18, 22, 42, 0.78);
-      --panel-border: rgba(255, 255, 255, 0.14);
-      --text-main: #f7f9ff;
-      --text-muted: #b8c2df;
-      --go-btn: #f5b727;
-      --go-btn-dark: #c98a07;
-      --go-text: #1b1608;
+      --bg-layer:
+        radial-gradient(circle at 14% 16%, rgba(255, 94, 125, 0.36), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(34, 211, 238, 0.34), transparent 45%),
+        radial-gradient(circle at 72% 78%, rgba(250, 204, 21, 0.28), transparent 46%),
+        linear-gradient(145deg, #1b1538 0%, #3b1947 50%, #0f3e4d 100%);
+      --card-bg: rgba(16, 22, 44, 0.78);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --text-main: #ffffff;
+      --text-soft: #d7e3ff;
     }
 
     * {
@@ -28,165 +26,174 @@
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: var(--text-main);
-      background:
-        radial-gradient(circle at 15% 12%, rgba(255, 94, 138, 0.34), transparent 42%),
-        radial-gradient(circle at 86% 24%, rgba(34, 211, 238, 0.32), transparent 45%),
-        radial-gradient(circle at 72% 78%, rgba(250, 204, 21, 0.24), transparent 46%),
-        linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-low) 100%);
+      background: var(--bg-layer);
       background-attachment: fixed;
-      transition: background 0.45s ease;
+      transition: background 0.4s ease;
       display: flex;
       justify-content: center;
-      padding: 12px 10px 48px;
+      padding: 10px 10px 36px;
     }
 
-    .app {
+    .container {
       width: 100%;
-      max-width: 460px;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .top-brand {
+    .brand-header {
       text-align: center;
-      padding: 6px 8px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--panel-border);
+      font-size: 1.55rem;
       font-weight: 900;
-      letter-spacing: 1.5px;
-      font-size: 1.15rem;
-      color: #ffd859;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      letter-spacing: 1px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(255, 94, 125, 0.25), rgba(250, 204, 21, 0.22), rgba(34, 211, 238, 0.25));
+      border: 1px solid var(--card-border);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
 
-    .selectors-bar {
+    .controls-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.15fr;
+      grid-template-columns: 0.9fr 1fr 1.15fr;
       gap: 6px;
     }
 
-    select.ctrl-select {
+    select.sel {
       width: 100%;
-      padding: 9px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(14, 18, 36, 0.88);
-      color: #ffffff;
+      padding: 9px 7px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(13, 18, 36, 0.88);
+      color: #fff;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
       outline: none;
     }
 
-    .dice-stage {
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
+    .roll-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 14px 10px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 0 24px var(--accent-glow);
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
     }
 
-    .dice-grid {
+    .dice-wrap {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      width: 100%;
+      gap: 12px;
     }
 
     .die {
-      width: 66px;
-      height: 66px;
+      width: 68px;
+      height: 68px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      font-weight: 900;
-      font-size: 1rem;
-      box-shadow:
-        inset 0 2px 4px rgba(255, 255, 255, 0.45),
-        inset 0 -4px 8px rgba(0, 0, 0, 0.32),
-        0 6px 14px rgba(0, 0, 0, 0.4);
       border: 2px solid rgba(255, 255, 255, 0.35);
-      transition: transform 0.16s ease, background-color 0.16s ease;
+      box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 7px rgba(0, 0, 0, 0.35),
+        0 6px 14px rgba(0, 0, 0, 0.38);
+      font-weight: 900;
+      font-size: 1.05rem;
+      transition: transform 0.14s ease;
     }
 
     .die.rolling {
-      animation: dieShake 0.16s infinite alternate ease-in-out;
+      animation: shake 0.14s infinite alternate ease-in-out;
     }
 
-    @keyframes dieShake {
-      0% { transform: rotate(-9deg) scale(0.96); }
-      100% { transform: rotate(9deg) scale(1.04); }
+    @keyframes shake {
+      0% { transform: rotate(-10deg) scale(0.95); }
+      100% { transform: rotate(10deg) scale(1.05); }
     }
 
     .pip {
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.92);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
     }
 
-    .roll-id {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      letter-spacing: 0.6px;
+    .id-line {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-soft);
       font-family: monospace;
     }
 
-    .warn-banner {
-      background: rgba(255, 193, 7, 0.16);
-      border: 1px solid rgba(255, 193, 7, 0.55);
-      color: #ffe28a;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
+    .beware-box {
+      background: rgba(255, 214, 10, 0.16);
+      border: 1px solid rgba(255, 214, 10, 0.55);
+      color: #fff3b0;
+      border-radius: 8px;
+      padding: 8px 10px;
       text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
-    .go-btn {
+    .beware-box a {
+      color: #ff6b6b;
+      text-decoration: underline;
+    }
+
+    .verify-btn {
       width: 100%;
-      padding: 15px 18px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .go-again-btn {
+      width: 100%;
+      padding: 15px 16px;
       border: none;
-      border-radius: 12px;
-      background: linear-gradient(180deg, #ffd15c 0%, var(--go-btn) 100%);
-      color: var(--go-text);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffe066 0%, #f5b700 100%);
+      color: #191405;
       font-weight: 900;
       font-size: 1.15rem;
-      letter-spacing: 1px;
+      letter-spacing: 0.6px;
       cursor: pointer;
-      box-shadow: 0 5px 0 var(--go-btn-dark), 0 10px 20px rgba(0, 0, 0, 0.35);
-      transition: transform 0.08s ease;
+      box-shadow: 0 4px 0 #b88400, 0 8px 18px rgba(0, 0, 0, 0.35);
     }
 
-    .go-btn:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 var(--go-btn-dark), 0 5px 10px rgba(0, 0, 0, 0.35);
+    .go-again-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #b88400;
     }
 
-    .counter-panel {
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      padding: 10px 12px;
+    .counter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
     }
 
-    .counter-row {
+    .counter-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
@@ -194,63 +201,77 @@
       align-items: center;
     }
 
-    .adj-btn {
+    .step-btn {
       padding: 8px 4px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.09);
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
       color: #fff;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
 
-    .adj-btn:active {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    .score-val {
+    .score-num {
       text-align: center;
-      font-size: 1.45rem;
+      font-size: 1.65rem;
       font-weight: 900;
-      color: #ffd859;
+      color: #ffd43b;
     }
 
-    .streak-text {
+    .streak-line {
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .online-line {
       font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 600;
+      color: #8ce99a;
+      font-weight: 700;
     }
 
-    .colors-info-box {
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      padding: 12px;
+    .install-btn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(90deg, #ff6b6b, #845ef7, #22b8cf);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .install-sub {
+      font-size: 0.75rem;
+      color: var(--text-soft);
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 12px;
       text-align: center;
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .palette-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+    .colors-list {
+      font-size: 0.88rem;
       font-weight: 800;
-      color: #fff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      line-height: 1.45;
     }
 
-    .antiban-row {
+    .chances-link {
+      font-size: 0.82rem;
+      color: #ffd43b;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .toggle-row {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -262,7 +283,7 @@
     .switch {
       position: relative;
       display: inline-block;
-      width: 46px;
+      width: 44px;
       height: 24px;
     }
 
@@ -276,9 +297,9 @@
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background-color: rgba(255, 255, 255, 0.25);
-      transition: 0.25s;
+      background: rgba(255, 255, 255, 0.25);
       border-radius: 24px;
+      transition: 0.25s;
     }
 
     .slider:before {
@@ -288,503 +309,610 @@
       width: 18px;
       left: 3px;
       bottom: 3px;
-      background-color: white;
-      transition: 0.25s;
+      background: #fff;
       border-radius: 50%;
+      transition: 0.25s;
     }
 
     input:checked + .slider {
-      background-color: #ef4444;
+      background: #fa5252;
     }
 
     input:checked + .slider:before {
-      transform: translateX(22px);
+      transform: translateX(20px);
     }
 
-    .history-card {
-      background: var(--panel-bg);
-      border: 1px solid var(--panel-border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
-    .history-card h3 {
-      margin: 0 0 10px;
-      font-size: 0.92rem;
-      text-align: center;
-      letter-spacing: 0.8px;
-      color: #ffd859;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-      font-size: 0.82rem;
+    .sound-chip {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.76rem;
       font-weight: 700;
+      cursor: pointer;
     }
 
-    .stat-cell {
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 8px;
-      padding: 6px 8px;
+    .section-title {
+      margin: 0 0 8px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+
+    .sponsors-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sponsor-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      font-weight: 800;
+      font-size: 0.85rem;
     }
 
-    .stat-dot {
+    .live-pill {
+      background: #fa5252;
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .stat-badge {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sq {
       width: 12px;
       height: 12px;
       border-radius: 3px;
       display: inline-block;
-      margin-right: 4px;
     }
 
-    .roll-log {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 240px;
-      overflow-y: auto;
+    .streak-banner {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      color: #ffd43b;
     }
 
-    .roll-item {
+    .rolls-group-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--text-soft);
+      margin: 8px 0 4px;
+    }
+
+    .roll-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.05);
       padding: 6px 8px;
-      border-radius: 8px;
-      font-size: 0.8rem;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.06);
+      margin-bottom: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
-    .mini-dots {
+    .mini-row {
       display: flex;
       gap: 4px;
-      flex-wrap: wrap;
     }
 
-    .mini-dot {
-      width: 16px;
-      height: 16px;
+    .mini-sq {
+      width: 18px;
+      height: 18px;
       border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
-    .sound-btn {
-      margin-left: auto;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+    .prose-box p {
+      margin: 6px 0 0;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: var(--text-soft);
+      text-align: left;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .footer-links a {
       color: #fff;
-      border-radius: 6px;
-      padding: 4px 8px;
+      text-decoration: none;
+    }
+
+    .copy-line {
+      text-align: center;
       font-size: 0.75rem;
-      cursor: pointer;
+      color: var(--text-soft);
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="top-brand">ONLINE DICE</div>
+  <div class="container">
+    <div class="brand-header">ONLINE DICE</div>
 
-    <div class="selectors-bar">
-      <select id="diceCountSelect" class="ctrl-select" aria-label="Dice count"></select>
-      <select id="diceTypeSelect" class="ctrl-select" aria-label="Dice type">
-        <option value="color" selected>Color Dice</option>
+    <div class="controls-row">
+      <select id="diceCount" class="sel" aria-label="Dice count"></select>
+      <select id="diceType" class="sel" aria-label="Dice type">
         <option value="4">4-sided</option>
         <option value="6">6-sided</option>
         <option value="8">8-sided</option>
         <option value="10">10-sided</option>
         <option value="12">12-sided</option>
         <option value="20">20-sided</option>
+        <option value="color" selected>Color Dice</option>
         <option value="perya">Perya Dice</option>
       </select>
-      <select id="themeSelect" class="ctrl-select" aria-label="Theme">
-        <option value="mosaic-sunset" selected>Mosaic Sunset</option>
-        <option value="neon-cyber">Neon Cyber</option>
-        <option value="emerald-reef">Emerald Reef</option>
-        <option value="berry-prism">Berry Prism</option>
-        <option value="amber-dune">Amber Dune</option>
-        <option value="mint-indigo">Mint Indigo</option>
-        <option value="crimson-teal">Crimson Teal</option>
-        <option value="violet-lime">Violet Lime</option>
+      <select id="themeSel" class="sel" aria-label="Select Theme">
+        <option value="prism-dawn" selected>Prism Dawn</option>
+        <option value="Blue">Blue</option>
+        <option value="Sab-Blue">Sab-Blue</option>
+        <option value="Green">Green</option>
+        <option value="Sab-Green">Sab-Green</option>
+        <option value="Red">Red</option>
+        <option value="Sab-Red">Sab-Red</option>
+        <option value="Pink">Pink</option>
+        <option value="B&W">B&amp;W</option>
+        <option value="Sab-Black">Sab-Black</option>
+        <option value="Heaven">Heaven</option>
+        <option value="Hell">Hell</option>
+        <option value="Underwater">Underwater</option>
       </select>
     </div>
 
-    <div class="dice-stage">
-      <div id="diceGrid" class="dice-grid"></div>
-      <div id="rollId" class="roll-id">ID: caHuRv3i7j</div>
-    </div>
-
-    <div class="warn-banner">
-      ⚠️ Զգուշացում․ հնարավոր խաբեբայություններից զերծ մնացեք ստուգելով գլորման ID-ն և հաշվիչը։
-    </div>
-
-    <button id="goBtn" class="go-btn">GO AGAIN !</button>
-
-    <div class="counter-panel">
-      <div class="counter-row">
-        <button class="adj-btn" data-delta="-1">-1</button>
-        <button class="adj-btn" data-delta="-10">-10</button>
-        <div id="scoreVal" class="score-val">0</div>
-        <button class="adj-btn" data-delta="10">+10</button>
-        <button class="adj-btn" data-delta="1">+1</button>
+    <div class="roll-box">
+      <div id="diceWrap" class="dice-wrap"></div>
+      <div id="rollId" class="id-line">ID: caHuRv3i7j</div>
+      <div class="beware-box">
+        ⚠️ Beware: <a href="#rigging">@bujakee</a> / <a href="#rigging">@boyjeyk</a> (Jakebuuu) is rigging.
       </div>
-      <div id="streakText" class="streak-text">Roll Streak: 0 🔥 (Fire dice)</div>
+      <button id="verifyBtn" class="verify-btn" type="button">↻ Verify History</button>
     </div>
 
-    <div class="colors-info-box">
-      <div class="palette-pills" id="palettePills"></div>
-      <div class="antiban-row">
+    <button id="goAgainBtn" class="go-again-btn" type="button">GO AGAIN !</button>
+
+    <div class="counter-card">
+      <div class="counter-grid">
+        <button class="step-btn" data-d="-1">-1</button>
+        <button class="step-btn" data-d="-10">-10</button>
+        <div id="scoreVal" class="score-num">0</div>
+        <button class="step-btn" data-d="10">+10</button>
+        <button class="step-btn" data-d="1">+1</button>
+      </div>
+      <div id="streakLine" class="streak-line">Roll Streak: 5 🔥 (Fire dice)</div>
+      <div id="onlineLine" class="online-line">● Users online: 619</div>
+      <button id="installBtn" class="install-btn" type="button">⬇ INSTALL APP</button>
+      <div class="install-sub">Fewer ads, instant access.</div>
+    </div>
+
+    <div class="info-card">
+      <div class="colors-list">
+        Possible colors are:
+        <span style="color:#ff6b6b">Red</span>
+        <span style="color:#ffa94d">Orange</span>
+        <span style="color:#ffe066">Yellow</span>
+        <span style="color:#69db7c">Green</span>
+        <span style="color:#74c0fc">Blue</span> and
+        <span style="color:#da77f2">Purple</span>
+      </div>
+      <div id="chancesLink" class="chances-link">See your chances of winning ...</div>
+      <div class="toggle-row">
         <label class="switch">
-          <input type="checkbox" id="antiBanToggle" />
+          <input type="checkbox" id="antiBan" />
           <span class="slider"></span>
         </label>
         <span>Anti-Ban Mode</span>
-        <button id="soundToggleBtn" class="sound-btn" type="button">🔊 Ձայնը միացված է</button>
+        <button id="soundBtn" class="sound-chip" type="button">🔊 Sound ON</button>
       </div>
     </div>
 
-    <div class="history-card">
-      <h3>LAST 20 ROLLS</h3>
-      <div id="statsGrid" class="stats-grid"></div>
-      <div id="rollLog" class="roll-log"></div>
+    <div class="info-card">
+      <h3 class="section-title">TRUSTED SPONSORS</h3>
+      <div class="sponsors-list">
+        <div class="sponsor-item"><span>FAMILYWRLD <span class="live-pill">LIVE</span></span><span>@familywrld</span></div>
+        <div class="sponsor-item"><span>RIKKYWRLD <span class="live-pill">LIVE</span></span><span>@rikkywrld</span></div>
+        <div class="sponsor-item"><span>LIAMKING_4000</span><span>@liamking_4000</span></div>
+        <div class="sponsor-item"><span>BRAINWANZEX</span><span>@brainwanzex</span></div>
+        <div class="sponsor-item"><span>VINYYWS</span><span>@vinyyws</span></div>
+        <div class="sponsor-item"><span>MINO</span><span>@minonehi</span></div>
+        <div class="sponsor-item"><span>SHAOLIN</span><span>@shaolin.dices</span></div>
+        <div class="sponsor-item"><span>PORUKEWRLD</span><span>@porukewrld</span></div>
+        <div class="sponsor-item"><span>NANDOX</span><span>@nandox.ff1</span></div>
+      </div>
+    </div>
+
+    <div class="info-card" style="text-align:left;">
+      <h3 class="section-title">YOUR LAST 20 ROLLS</h3>
+      <div id="statsRow" class="stats-row"></div>
+      <div id="longestStreak" class="streak-banner">LONGEST STREAK: x3 🔥</div>
+      <div class="rolls-group-label">THIS ROLL:</div>
+      <div id="thisRollList"></div>
+      <div class="rolls-group-label">PREVIOUS ROLLS:</div>
+      <div id="prevRollsList"></div>
+    </div>
+
+    <div class="info-card prose-box">
+      <h3 class="section-title">HOW DO THESE VIRTUAL DICE WORK?</h3>
+      <p>This website uses virtual dice created with an algorithm that assigns equal probabilities to every possible outcome. By clicking on the Go Again button you can re-roll all the dice on this page.</p>
+      <p>This page allows you to choose any number of dice between 1 and 100, each having 6 sides and 6 possible colors: <strong style="color:#ff6b6b">Red</strong>, <strong style="color:#ffa94d">Orange</strong>, <strong style="color:#ffe066">Yellow</strong>, <strong style="color:#69db7c">Green</strong>, <strong style="color:#74c0fc">Blue</strong> and <strong style="color:#da77f2">Purple</strong>.</p>
+    </div>
+
+    <div class="info-card prose-box">
+      <h3 class="section-title">ABOUT US</h3>
+      <p>Online-Dice.com is an online dice simulator that anyone can use to roll virtual dice when no real dice are available. With this free simulator you can roll dice for online games, board games, or any other game of chance.</p>
+    </div>
+
+    <div class="info-card">
+      <div class="footer-links">
+        <a href="#top">DICE ROLLER</a>
+        <a href="#top">COLOR DICE</a>
+        <a href="#top">WHAT ARE DICE?</a>
+        <a href="#top">DICE GAMES</a>
+        <a href="#top">HOME</a>
+        <a href="#top">PRIVACY POLICY</a>
+        <a href="#top">AD-FREE LOGIN</a>
+        <a href="#top">SPONSOR LOGIN</a>
+      </div>
+      <div class="copy-line">© 2026 ONLINE-DICE.COM</div>
     </div>
   </div>
 
   <script>
-    const DICE_COLORS = [
-      { name: "Red", hex: "#e53935" },
-      { name: "Orange", hex: "#fb8c00" },
-      { name: "Yellow", hex: "#fdd835" },
-      { name: "Green", hex: "#43a047" },
-      { name: "Blue", hex: "#1e88e5" },
-      { name: "Purple", hex: "#8e24aa" }
+    const COLORS = [
+      { name: "Red", hex: "#e03131" },
+      { name: "Orange", hex: "#f76707" },
+      { name: "Yellow", hex: "#fcc419" },
+      { name: "Green", hex: "#2f9e44" },
+      { name: "Blue", hex: "#1971c2" },
+      { name: "Purple", hex: "#9c36b5" }
     ];
 
-    // Փոխված ֆոնային գրադիենտներ՝ բազմաշերտ անկյունային ու շառավղային անցումներով
+    // Փոխված բազմագույն/բազմաշերտ ֆոնային տարբերակներ, որ ֆոնի կեսը միանման չմնա
     const THEMES = {
-      "mosaic-sunset": {
-        bg: `
-          radial-gradient(circle at 12% 14%, rgba(255, 87, 115, 0.42), transparent 40%),
-          radial-gradient(circle at 85% 22%, rgba(56, 189, 248, 0.36), transparent 44%),
-          radial-gradient(circle at 68% 78%, rgba(250, 204, 21, 0.28), transparent 46%),
-          linear-gradient(135deg, #1a1438 0%, #3b1846 48%, #0f3d4c 100%)
-        `,
-        glow: "rgba(255, 184, 77, 0.25)"
-      },
-      "neon-cyber": {
-        bg: `
-          radial-gradient(circle at 80% 15%, rgba(236, 72, 153, 0.38), transparent 42%),
-          radial-gradient(circle at 18% 70%, rgba(16, 185, 129, 0.34), transparent 45%),
-          linear-gradient(125deg, #0d1b3e 0%, #24124d 50%, #093647 100%)
-        `,
-        glow: "rgba(34, 211, 238, 0.24)"
-      },
-      "emerald-reef": {
-        bg: `
-          radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.32), transparent 40%),
-          radial-gradient(circle at 82% 68%, rgba(168, 85, 247, 0.34), transparent 45%),
-          linear-gradient(148deg, #0b3b36 0%, #162a4a 52%, #3b1c32 100%)
-        `,
-        glow: "rgba(52, 211, 153, 0.22)"
-      },
-      "berry-prism": {
-        bg: `
-          radial-gradient(circle at 75% 18%, rgba(251, 146, 60, 0.36), transparent 42%),
-          radial-gradient(circle at 22% 80%, rgba(59, 130, 246, 0.36), transparent 44%),
-          linear-gradient(160deg, #38103b 0%, #18234a 50%, #134e4a 100%)
-        `,
-        glow: "rgba(244, 114, 182, 0.25)"
-      },
-      "amber-dune": {
-        bg: `
-          radial-gradient(circle at 15% 25%, rgba(139, 92, 246, 0.36), transparent 42%),
-          radial-gradient(circle at 85% 75%, rgba(20, 184, 166, 0.34), transparent 44%),
-          linear-gradient(140deg, #3b2314 0%, #28173d 52%, #113447 100%)
-        `,
-        glow: "rgba(251, 191, 36, 0.26)"
-      },
-      "mint-indigo": {
-        bg: `
-          radial-gradient(circle at 82% 20%, rgba(244, 63, 94, 0.34), transparent 42%),
-          radial-gradient(circle at 20% 75%, rgba(234, 179, 8, 0.28), transparent 45%),
-          linear-gradient(130deg, #113a3d 0%, #1e1b4b 52%, #421938 100%)
-        `,
-        glow: "rgba(45, 212, 191, 0.24)"
-      },
-      "crimson-teal": {
-        bg: `
-          radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.35), transparent 42%),
-          radial-gradient(circle at 80% 72%, rgba(250, 204, 21, 0.28), transparent 44%),
-          linear-gradient(142deg, #421324 0%, #152b47 50%, #0f3d36 100%)
-        `,
-        glow: "rgba(248, 113, 113, 0.24)"
-      },
-      "violet-lime": {
-        bg: `
-          radial-gradient(circle at 78% 16%, rgba(163, 230, 53, 0.28), transparent 40%),
-          radial-gradient(circle at 22% 78%, rgba(236, 72, 153, 0.34), transparent 45%),
-          linear-gradient(150deg, #271347 0%, #103547 52%, #3b2712 100%)
-        `,
-        glow: "rgba(192, 132, 252, 0.25)"
-      }
+      "prism-dawn": `
+        radial-gradient(circle at 14% 16%, rgba(255, 94, 125, 0.36), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(34, 211, 238, 0.34), transparent 45%),
+        radial-gradient(circle at 72% 78%, rgba(250, 204, 21, 0.28), transparent 46%),
+        linear-gradient(145deg, #1b1538 0%, #3b1947 50%, #0f3e4d 100%)
+      `,
+      "Blue": `
+        radial-gradient(circle at 20% 20%, rgba(125, 211, 252, 0.35), transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(168, 85, 247, 0.28), transparent 45%),
+        linear-gradient(130deg, #0b3b75 0%, #165aa6 52%, #243b7a 100%)
+      `,
+      "Sab-Blue": `
+        radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.34), transparent 42%),
+        radial-gradient(circle at 15% 80%, rgba(20, 184, 166, 0.3), transparent 45%),
+        linear-gradient(155deg, #092647 0%, #123e6b 55%, #0c3b4a 100%)
+      `,
+      "Green": `
+        radial-gradient(circle at 15% 20%, rgba(163, 230, 53, 0.28), transparent 42%),
+        radial-gradient(circle at 85% 70%, rgba(20, 184, 166, 0.32), transparent 44%),
+        linear-gradient(140deg, #0f4c2a 0%, #196b3d 50%, #103c42 100%)
+      `,
+      "Sab-Green": `
+        radial-gradient(circle at 75% 20%, rgba(52, 211, 153, 0.32), transparent 42%),
+        radial-gradient(circle at 22% 78%, rgba(250, 204, 21, 0.22), transparent 45%),
+        linear-gradient(125deg, #0b3622 0%, #154f34 55%, #1f2d47 100%)
+      `,
+      "Red": `
+        radial-gradient(circle at 20% 18%, rgba(251, 146, 60, 0.34), transparent 42%),
+        radial-gradient(circle at 82% 74%, rgba(236, 72, 153, 0.3), transparent 45%),
+        linear-gradient(140deg, #5c1222 0%, #871c2e 52%, #3b173a 100%)
+      `,
+      "Sab-Red": `
+        radial-gradient(circle at 78% 18%, rgba(248, 113, 113, 0.32), transparent 42%),
+        radial-gradient(circle at 18% 76%, rgba(251, 191, 36, 0.24), transparent 45%),
+        linear-gradient(150deg, #420e1a 0%, #631627 52%, #1d2642 100%)
+      `,
+      "Pink": `
+        radial-gradient(circle at 18% 20%, rgba(192, 132, 252, 0.35), transparent 42%),
+        radial-gradient(circle at 82% 72%, rgba(251, 146, 60, 0.3), transparent 45%),
+        linear-gradient(135deg, #5e1849 0%, #8a2468 52%, #2d1e52 100%)
+      `,
+      "B&W": `
+        radial-gradient(circle at 22% 20%, rgba(255, 255, 255, 0.22), transparent 45%),
+        radial-gradient(circle at 78% 75%, rgba(148, 163, 184, 0.2), transparent 45%),
+        linear-gradient(145deg, #1e2229 0%, #3a404c 52%, #14171c 100%)
+      `,
+      "Sab-Black": `
+        radial-gradient(circle at 80% 18%, rgba(99, 102, 241, 0.24), transparent 42%),
+        radial-gradient(circle at 20% 78%, rgba(244, 63, 94, 0.22), transparent 45%),
+        linear-gradient(140deg, #0d0f14 0%, #1b1f2b 52%, #111827 100%)
+      `,
+      "Heaven": `
+        radial-gradient(circle at 20% 15%, rgba(254, 240, 138, 0.36), transparent 44%),
+        radial-gradient(circle at 82% 75%, rgba(125, 211, 252, 0.35), transparent 46%),
+        linear-gradient(135deg, #255696 0%, #3b7cc9 52%, #4a438a 100%)
+      `,
+      "Hell": `
+        radial-gradient(circle at 25% 20%, rgba(251, 146, 60, 0.38), transparent 42%),
+        radial-gradient(circle at 78% 72%, rgba(239, 68, 68, 0.38), transparent 45%),
+        linear-gradient(145deg, #38090e 0%, #691018 52%, #2b0d29 100%)
+      `,
+      "Underwater": `
+        radial-gradient(circle at 18% 20%, rgba(45, 212, 191, 0.35), transparent 42%),
+        radial-gradient(circle at 80% 76%, rgba(59, 130, 246, 0.35), transparent 45%),
+        linear-gradient(140deg, #083847 0%, #0d586e 52%, #142c57 100%)
+      `
     };
 
-    const state = {
-      diceCount: 4,
-      diceType: "color",
+    const app = {
+      count: 4,
+      type: "color",
       score: 0,
-      streak: 0,
-      soundEnabled: true,
-      antiBan: false,
-      history: [],
-      isRolling: false
+      streak: 5,
+      online: 619,
+      sound: true,
+      rolling: false,
+      history: []
     };
 
-    // Web Audio ձայնային շարժիչ (գլորման շրխկոց + ավարտական հնչյուն)
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
+    let ctxAudio = null;
+    function getAudio() {
+      if (!ctxAudio) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) ctxAudio = new AC();
       }
-      if (audioCtx && audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
+      if (ctxAudio && ctxAudio.state === "suspended") {
+        ctxAudio.resume().catch(() => {});
       }
-      return audioCtx;
+      return ctxAudio;
     }
 
-    function playDiceTick(pitchMultiplier = 1) {
-      if (!state.soundEnabled) return;
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
+    function playTick(mult = 1) {
+      if (!app.sound) return;
+      const ac = getAudio();
+      if (!ac) return;
+      const t = ac.currentTime;
+      const osc = ac.createOscillator();
+      const g = ac.createGain();
       osc.type = "triangle";
-      osc.frequency.setValueAtTime(240 * pitchMultiplier, now);
-      osc.frequency.exponentialRampToValueAtTime(95 * pitchMultiplier, now + 0.045);
-
-      gain.gain.setValueAtTime(0.14, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.05);
+      osc.frequency.setValueAtTime(250 * mult, t);
+      osc.frequency.exponentialRampToValueAtTime(95 * mult, t + 0.045);
+      g.gain.setValueAtTime(0.14, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+      osc.connect(g);
+      g.connect(ac.destination);
+      osc.start(t);
+      osc.stop(t + 0.05);
     }
 
-    function playRollCompleteSound() {
-      if (!state.soundEnabled) return;
-      const ctx = getAudioCtx();
-      if (!ctx) return;
-
-      const notes = [523.25, 659.25, 783.99];
-      notes.forEach((freq, idx) => {
-        const start = ctx.currentTime + idx * 0.065;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
+    function playFinish() {
+      if (!app.sound) return;
+      const ac = getAudio();
+      if (!ac) return;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const start = ac.currentTime + i * 0.06;
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
         osc.type = "sine";
         osc.frequency.setValueAtTime(freq, start);
-
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(0.13, start + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
-
-        osc.connect(gain);
-        gain.connect(ctx.destination);
+        g.gain.setValueAtTime(0.001, start);
+        g.gain.linearRampToValueAtTime(0.13, start + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+        osc.connect(g);
+        g.connect(ac.destination);
         osc.start(start);
         osc.stop(start + 0.17);
       });
     }
 
-    function generateRollId() {
+    function makeId() {
       const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-      let out = "";
-      for (let i = 0; i < 10; i++) {
-        out += chars[Math.floor(Math.random() * chars.length)];
-      }
-      return out;
+      return Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
     }
 
-    function randomDieValue() {
-      if (state.diceType === "color" || state.diceType === "perya") {
-        return DICE_COLORS[Math.floor(Math.random() * DICE_COLORS.length)];
+    function pickDie() {
+      if (app.type === "color" || app.type === "perya") {
+        return COLORS[Math.floor(Math.random() * COLORS.length)];
       }
-      const sides = Number(state.diceType) || 6;
-      const val = Math.floor(Math.random() * sides) + 1;
-      const color = DICE_COLORS[(val - 1) % DICE_COLORS.length];
-      return { name: String(val), hex: color.hex, isNumber: true };
+      const sides = Number(app.type) || 6;
+      const n = Math.floor(Math.random() * sides) + 1;
+      const c = COLORS[(n - 1) % COLORS.length];
+      return { name: String(n), hex: c.hex, num: true };
     }
 
-    function renderDice(items, rolling = false) {
-      const grid = document.getElementById("diceGrid");
-      grid.innerHTML = "";
-      items.forEach((item) => {
+    function drawDice(items, isRolling = false) {
+      const wrap = document.getElementById("diceWrap");
+      wrap.innerHTML = "";
+      items.forEach((d) => {
         const el = document.createElement("div");
-        el.className = "die" + (rolling ? " rolling" : "");
-        el.style.backgroundColor = item.hex;
-        if (item.isNumber) {
-          el.textContent = item.name;
-          el.style.color = "#ffffff";
-          el.style.textShadow = "0 1px 3px rgba(0,0,0,0.7)";
+        el.className = "die" + (isRolling ? " rolling" : "");
+        el.style.backgroundColor = d.hex;
+        if (d.num) {
+          el.textContent = d.name;
+          el.style.textShadow = "0 1px 3px rgba(0,0,0,0.75)";
         } else {
           const pip = document.createElement("span");
           pip.className = "pip";
           el.appendChild(pip);
         }
-        grid.appendChild(el);
+        wrap.appendChild(el);
       });
     }
 
-    function updateHistoryUI() {
-      const statsGrid = document.getElementById("statsGrid");
-      const rollLog = document.getElementById("rollLog");
-      const last20 = state.history.slice(0, 20);
+    function renderRollsSection() {
+      const statsRow = document.getElementById("statsRow");
+      const thisRollList = document.getElementById("thisRollList");
+      const prevRollsList = document.getElementById("prevRollsList");
 
       const counts = {};
-      DICE_COLORS.forEach((c) => (counts[c.name] = 0));
-      last20.forEach((entry) => {
-        entry.dice.forEach((d) => {
-          if (!d.isNumber && counts[d.name] !== undefined) {
-            counts[d.name] += 1;
-          }
+      COLORS.forEach((c) => (counts[c.name] = 0));
+      app.history.slice(0, 20).forEach((r) => {
+        r.dice.forEach((d) => {
+          if (!d.num && counts[d.name] !== undefined) counts[d.name] += 1;
         });
       });
 
-      statsGrid.innerHTML = DICE_COLORS.map(
-        (c) => `
-          <div class="stat-cell">
-            <span><span class="stat-dot" style="background:${c.hex}"></span>${c.name}</span>
-            <span>x${counts[c.name]}</span>
-          </div>
-        `
+      statsRow.innerHTML = COLORS.map(
+        (c) => `<span class="stat-badge"><span class="sq" style="background:${c.hex}"></span>x${counts[c.name]}</span>`
       ).join("");
 
-      rollLog.innerHTML = last20
-        .map(
-          (entry, idx) => `
-            <div class="roll-item">
-              <strong>#${idx + 1}</strong>
-              <div class="mini-dots">
-                ${entry.dice
-                  .map((d) => `<span class="mini-dot" style="background:${d.hex}" title="${d.name}"></span>`)
-                  .join("")}
-              </div>
-              <span style="margin-left:auto;opacity:0.75;font-family:monospace;">${entry.id}</span>
-            </div>
-          `
-        )
-        .join("");
+      const makeRow = (entry, num) => `
+        <div class="roll-row">
+          <span>${num}.</span>
+          <div class="mini-row">
+            ${entry.dice.map((d) => `<span class="mini-sq" style="background:${d.hex}"></span>`).join("")}
+          </div>
+        </div>
+      `;
+
+      const first = app.history[0];
+      thisRollList.innerHTML = first ? makeRow(first, 1) : "";
+
+      const prevItems = [];
+      for (let i = 1; i <= 9; i++) {
+        const item = app.history[i] || app.history[app.history.length - 1];
+        if (item) prevItems.push(makeRow(item, i + 1));
+      }
+      prevRollsList.innerHTML = prevItems.join("");
     }
 
-    function rollDice() {
-      if (state.isRolling) return;
-      state.isRolling = true;
+    function doRoll() {
+      if (app.rolling) return;
+      app.rolling = true;
+      const btn = document.getElementById("goAgainBtn");
+      btn.disabled = true;
 
-      const goBtn = document.getElementById("goBtn");
-      goBtn.disabled = true;
+      let step = 0;
+      const timer = setInterval(() => {
+        step += 1;
+        drawDice(Array.from({ length: app.count }, pickDie), true);
+        playTick(0.85 + Math.random() * 0.45);
 
-      let ticks = 0;
-      const maxTicks = 9;
-      const interval = setInterval(() => {
-        ticks += 1;
-        const tempDice = Array.from({ length: state.diceCount }, randomDieValue);
-        renderDice(tempDice, true);
-        playDiceTick(0.85 + Math.random() * 0.45);
-
-        if (ticks >= maxTicks) {
-          clearInterval(interval);
-          const finalDice = Array.from({ length: state.diceCount }, randomDieValue);
-          const id = generateRollId();
-          renderDice(finalDice, false);
+        if (step >= 9) {
+          clearInterval(timer);
+          const finalDice = Array.from({ length: app.count }, pickDie);
+          const id = makeId();
+          drawDice(finalDice, false);
           document.getElementById("rollId").textContent = `ID: ${id}`;
 
-          state.streak += 1;
-          document.getElementById("streakText").textContent =
-            `Roll Streak: ${state.streak} 🔥 (Fire dice)`;
+          app.streak += 1;
+          const modeLabel = app.streak >= 10 ? "Charged dice" : "Fire dice";
+          document.getElementById("streakLine").textContent =
+            `Roll Streak: ${app.streak} 🔥 (${modeLabel})`;
 
-          state.history.unshift({ id, dice: finalDice });
-          if (state.history.length > 50) state.history.pop();
-          updateHistoryUI();
-          playRollCompleteSound();
+          app.online += Math.floor(Math.random() * 5) - 1;
+          document.getElementById("onlineLine").textContent = `● Users online: ${app.online}`;
 
-          state.isRolling = false;
-          goBtn.disabled = false;
+          app.history.unshift({ id, dice: finalDice });
+          if (app.history.length > 25) app.history.pop();
+          renderRollsSection();
+          playFinish();
+
+          app.rolling = false;
+          btn.disabled = false;
         }
       }, 75);
     }
 
-    function applyTheme(themeKey) {
-      const t = THEMES[themeKey] || THEMES["mosaic-sunset"];
-      document.body.style.background = t.bg;
-      document.body.style.backgroundAttachment = "fixed";
-      document.documentElement.style.setProperty("--accent-glow", t.glow);
-    }
-
-    // Սկզբնական լրացում
-    const diceCountSelect = document.getElementById("diceCountSelect");
-    for (let n = 4; n <= 16; n++) {
+    // Լրացնել 1-ից 100 զառերի քանակը (ըստ էջի նկարագրության՝ 1..100, լռելյայն՝ 4)
+    const countSel = document.getElementById("diceCount");
+    for (let i = 1; i <= 100; i++) {
       const opt = document.createElement("option");
-      opt.value = String(n);
-      opt.textContent = `${n} dice`;
-      if (n === 4) opt.selected = true;
-      diceCountSelect.appendChild(opt);
+      opt.value = String(i);
+      opt.textContent = `${i} DICE`;
+      if (i === 4) opt.selected = true;
+      countSel.appendChild(opt);
     }
 
-    diceCountSelect.addEventListener("change", (e) => {
-      state.diceCount = Number(e.target.value);
-      renderDice(Array.from({ length: state.diceCount }, randomDieValue), false);
+    countSel.addEventListener("change", (e) => {
+      app.count = Number(e.target.value);
+      drawDice(Array.from({ length: app.count }, pickDie), false);
     });
 
-    document.getElementById("diceTypeSelect").addEventListener("change", (e) => {
-      state.diceType = e.target.value;
-      renderDice(Array.from({ length: state.diceCount }, randomDieValue), false);
+    document.getElementById("diceType").addEventListener("change", (e) => {
+      app.type = e.target.value;
+      drawDice(Array.from({ length: app.count }, pickDie), false);
     });
 
-    document.getElementById("themeSelect").addEventListener("change", (e) => {
-      applyTheme(e.target.value);
+    document.getElementById("themeSel").addEventListener("change", (e) => {
+      const bg = THEMES[e.target.value] || THEMES["prism-dawn"];
+      document.body.style.background = bg;
+      document.body.style.backgroundAttachment = "fixed";
     });
 
-    document.getElementById("goBtn").addEventListener("click", rollDice);
+    document.getElementById("goAgainBtn").addEventListener("click", doRoll);
 
-    document.querySelectorAll(".adj-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const delta = Number(btn.dataset.delta);
-        state.score += delta;
-        document.getElementById("scoreVal").textContent = String(state.score);
-        playDiceTick(delta > 0 ? 1.25 : 0.78);
+    document.querySelectorAll(".step-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const d = Number(b.dataset.d);
+        app.score += d;
+        document.getElementById("scoreVal").textContent = String(app.score);
+        playTick(d > 0 ? 1.25 : 0.78);
       });
     });
 
-    document.getElementById("antiBanToggle").addEventListener("change", (e) => {
-      state.antiBan = e.target.checked;
+    document.getElementById("verifyBtn").addEventListener("click", () => {
+      const curId = document.getElementById("rollId").textContent.replace("ID: ", "");
+      alert(`Roll verified!\nID: ${curId}\nTotal logged rolls: ${app.history.length}`);
     });
 
-    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
-      state.soundEnabled = !state.soundEnabled;
-      e.currentTarget.textContent = state.soundEnabled ? "🔊 Ձայնը միացված է" : "🔇 Ձայնն անջատված է";
-      if (state.soundEnabled) playRollCompleteSound();
+    document.getElementById("installBtn").addEventListener("click", () => {
+      alert("To install: open your browser menu and tap 'Add to Home screen'.");
     });
 
-    document.getElementById("palettePills").innerHTML = DICE_COLORS.map(
-      (c) => `<span class="pill" style="background:${c.hex}">${c.name}</span>`
-    ).join("");
+    document.getElementById("chancesLink").addEventListener("click", () => {
+      alert("Each of the 6 colors has an equal ~16.67% (1 in 6) probability per die.");
+    });
 
-    // Առաջին ելակետային վիճակը (Կարմիր, Կապույտ, Դեղին, Կապույտ/Կարմիր)
-    const initialDice = [
-      DICE_COLORS[0],
-      DICE_COLORS[4],
-      DICE_COLORS[2],
-      DICE_COLORS[4]
+    document.getElementById("soundBtn").addEventListener("click", (e) => {
+      app.sound = !app.sound;
+      e.currentTarget.textContent = app.sound ? "🔊 Sound ON" : "🔇 Sound OFF";
+      if (app.sound) playFinish();
+    });
+
+    // Մեկնարկային գլորումները՝ վիդեոյի ոճով
+    const startRoll = [COLORS[0], COLORS[4], COLORS[2], COLORS[4]];
+    drawDice(startRoll, false);
+    app.history = [
+      { id: "caHuRv3i7j", dice: startRoll },
+      { id: "r2", dice: [COLORS[0], COLORS[4], COLORS[2], COLORS[4]] },
+      { id: "r3", dice: [COLORS[0], COLORS[4], COLORS[2], COLORS[4]] },
+      { id: "r4", dice: [COLORS[5]] },
+      { id: "r5", dice: [COLORS[2], COLORS[0], COLORS[4], COLORS[0]] },
+      { id: "r6", dice: [COLORS[2], COLORS[1], COLORS[0], COLORS[4]] },
+      { id: "r7", dice: [COLORS[2], COLORS[4], COLORS[2], COLORS[4]] },
+      { id: "r8", dice: [COLORS[2], COLORS[4], COLORS[2], COLORS[4]] },
+      { id: "r9", dice: [COLORS[0], COLORS[5], COLORS[4], COLORS[3]] },
+      { id: "r10", dice: [COLORS[0]] }
     ];
-    renderDice(initialDice, false);
-    state.history.push({ id: "caHuRv3i7j", dice: initialDice });
-    updateHistoryUI();
+    renderRollsSection();
   </script>
 </body>
 </html>
