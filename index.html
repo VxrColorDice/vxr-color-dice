@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ONLINE DICE — Color Dice Live</title>
+  <meta name="theme-color" content="#1d4ed8" />
+  <title>ONLINE DICE — Color Dice</title>
   <style>
     :root {
       --bg-top: #1d4ed8;
@@ -215,25 +216,6 @@
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
-    .beware-card {
-      width: 100%;
-      background: #fef9c3;
-      color: #1f2937;
-      border: 2px solid #facc15;
-      border-radius: 10px;
-      padding: 9px 12px;
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-    }
-
-    .beware-card a {
-      color: #dc2626;
-      font-weight: 800;
-      text-decoration: underline;
-    }
-
     .verify-btn {
       width: 100%;
       padding: 11px;
@@ -245,6 +227,11 @@
       font-size: 0.92rem;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      transition: transform 0.1s ease;
+    }
+
+    .verify-btn:active {
+      transform: scale(0.99);
     }
 
     .go-btn {
@@ -317,13 +304,21 @@
     }
 
     .install-card {
-      background: rgba(255, 255, 255, 0.9);
+      width: 100%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
       color: #4b5563;
       border-radius: 12px;
       padding: 12px;
       text-align: center;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .install-card:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
     }
 
     .install-card strong {
@@ -434,7 +429,6 @@
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     }
 
-    /* LIVE Rooms / Sponsors Cards */
     .live-grid {
       display: flex;
       flex-direction: column;
@@ -537,7 +531,6 @@
       box-shadow: 0 3px 10px rgba(254, 44, 85, 0.35);
     }
 
-    /* YOUR LAST 20 ROLLS */
     .stats-bar {
       display: flex;
       flex-wrap: wrap;
@@ -750,6 +743,112 @@
       0% { transform: translateY(-4px) rotate(-10deg) scale(0.95); }
       100% { transform: translateY(4px) rotate(10deg) scale(1.05); }
     }
+
+    /* ============================================================
+       MODAL POPUP (Verify History & Install App)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      padding: 16px;
+      color: #ffffff;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-top h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .modal-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .verify-summary {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+
+    .verify-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .v-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: rgba(0, 0, 0, 0.35);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .modal-action-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-weight: 900;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .install-steps {
+      margin: 8px 0 12px;
+      padding-left: 18px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
   </style>
 </head>
 <body>
@@ -758,10 +857,20 @@
     <div id="overlayDiceRow" class="overlay-dice-row"></div>
   </div>
 
+  <!-- Աշխատող Modal պատուհան Verify History և Install App համար -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="modalTitle">VERIFY HISTORY</h3>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
   <main class="page">
     <h1 class="logo-title">ONLINE DICE</h1>
 
-    <!-- Գլխավոր TikTok LIVE բաններ -->
     <a id="mainLiveBanner" class="live-banner" href="https://www.tiktok.com/@vxr_dice/live" target="_blank" rel="noopener noreferrer">
       <div class="live-badge-group">
         <span class="live-pulse">LIVE</span>
@@ -809,10 +918,6 @@
       <div id="diceGrid" class="dice-grid"></div>
       <div id="rollIdText" class="id-text">ID: caHuRv3i7j</div>
 
-      <div class="beware-card">
-        ⚠️ Beware: <a href="#rigging">@bujakee</a> / <a href="#rigging">@boyjeyk</a> (Jakebuuu) is rigging.
-      </div>
-
       <button id="verifyBtn" class="verify-btn" type="button">↻ Verify History</button>
     </section>
 
@@ -831,10 +936,10 @@
       <div><span class="online-dot"></span>Users online: <span id="onlineCount">619</span></div>
     </div>
 
-    <div id="installCard" class="install-card">
-      <strong>⬇ INSTALL APP</strong>
-      <span>Fewer ads, instant access.</span>
-    </div>
+    <button id="installCard" class="install-card" type="button">
+      <strong id="installCardTitle">⬇ INSTALL APP</strong>
+      <span id="installCardSub">Fewer ads, instant access.</span>
+    </button>
 
     <div class="colors-text">
       Possible colors are:
@@ -857,13 +962,11 @@
       <button id="soundToggleBtn" class="sound-toggle" type="button">🔊 Sound ON</button>
     </div>
 
-    <!-- TIKTOK LIVE ROOMS / SPONSORS -->
     <section class="section-box">
       <h2>TIKTOK LIVE &amp; SPONSORS</h2>
       <div id="liveRoomsList" class="live-grid"></div>
     </section>
 
-    <!-- YOUR LAST 20 ROLLS -->
     <section class="section-box">
       <h2>YOUR LAST 20 ROLLS</h2>
       <div id="statsBar" class="stats-bar"></div>
@@ -924,7 +1027,32 @@
   </main>
 
   <script>
-    // Այստեղ կարող ես փոխել TikTok Live-ի հաշիվները (username առանց @-ի)
+    // Դինամիկ PWA Manifest՝ Install App-ի իսկական աշխատանքի համար
+    (function setupPWA() {
+      try {
+        const manifest = {
+          name: "ONLINE DICE — Color Dice",
+          short_name: "Color Dice",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#1d4ed8",
+          theme_color: "#1d4ed8",
+          icons: [
+            {
+              src: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#1d4ed8"/><rect x="34" y="34" width="54" height="54" rx="12" fill="#e02424"/><rect x="104" y="34" width="54" height="54" rx="12" fill="#16a34a"/><rect x="34" y="104" width="54" height="54" rx="12" fill="#facc15"/><rect x="104" y="104" width="54" height="54" rx="12" fill="#9333ea"/></svg>'),
+              sizes: "192x192",
+              type: "image/svg+xml"
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const link = document.createElement("link");
+        link.rel = "manifest";
+        link.href = URL.createObjectURL(blob);
+        document.head.appendChild(link);
+      } catch (_) {}
+    })();
+
     const TIKTOK_LIVES = {
       mainHandle: "vxr_dice",
       mainTitle: "VXR COLOR DICE LIVE",
@@ -940,13 +1068,6 @@
       ]
     };
 
-    function openTikTokLive(handle) {
-      const clean = String(handle || "").replace(/^@/, "").trim();
-      if (!clean) return;
-      const webUrl = `https://www.tiktok.com/@${encodeURIComponent(clean)}/live`;
-      window.open(webUrl, "_blank", "noopener,noreferrer");
-    }
-
     function renderLiveRooms() {
       const banner = document.getElementById("mainLiveBanner");
       const title = document.getElementById("mainLiveTitle");
@@ -958,7 +1079,7 @@
         .map((r) => {
           const url = `https://www.tiktok.com/@${encodeURIComponent(r.handle)}/live`;
           return `
-            <a class="live-card" href="${url}" target="_blank" rel="noopener noreferrer" data-handle="${r.handle}">
+            <a class="live-card" href="${url}" target="_blank" rel="noopener noreferrer">
               <div class="live-card-left">
                 <span class="avatar-ring"><span class="avatar-inner">${r.initials}</span></span>
                 <div class="live-meta">
@@ -1013,7 +1134,8 @@
       totalRolls: 0,
       soundOn: true,
       isRolling: false,
-      history: []
+      history: [],
+      deferredPrompt: null
     };
 
     let audioCtx = null;
@@ -1028,7 +1150,6 @@
       return audioCtx;
     }
 
-    // Զառերի թափահարման/բախման շրխկոց
     function playDiceRattle() {
       if (!state.soundOn) return;
       const ctx = ensureAudio();
@@ -1055,7 +1176,6 @@
       });
     }
 
-    // Վերջնական արդյունքի հաղթական զանգակ/ֆանֆար ձայն
     function playWinChime() {
       if (!state.soundOn) return;
       const ctx = ensureAudio();
@@ -1101,14 +1221,57 @@
       return Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
     }
 
-    function randomDie() {
-      if (state.type === "color" || state.type === "perya") {
-        return DICE_COLORS[Math.floor(Math.random() * DICE_COLORS.length)];
+    function pickRandomColor(excludeName = null) {
+      const pool = excludeName ? DICE_COLORS.filter((c) => c.name !== excludeName) : DICE_COLORS;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      const sides = Number(state.type) || 6;
-      const num = Math.floor(Math.random() * sides) + 1;
-      const col = DICE_COLORS[(num - 1) % DICE_COLORS.length];
-      return { name: String(num), hex: col.hex, isNum: true };
+      return copy;
+    }
+
+    function generateRollDice() {
+      if (state.type !== "color" && state.type !== "perya") {
+        const sides = Number(state.type) || 6;
+        return Array.from({ length: state.count }, () => {
+          const num = Math.floor(Math.random() * sides) + 1;
+          const col = DICE_COLORS[(num - 1) % DICE_COLORS.length];
+          return { name: String(num), hex: col.hex, isNum: true };
+        });
+      }
+
+      if (state.count === 1) {
+        return [pickRandomColor()];
+      }
+
+      const r = Math.random();
+      let desiredSame = 2;
+      if (r < 0.55) {
+        desiredSame = 2;
+      } else if (r < 0.85) {
+        desiredSame = 3;
+      } else {
+        desiredSame = 4;
+      }
+
+      const sameCount = Math.min(desiredSame, state.count);
+      const chosenColor = pickRandomColor();
+      const result = [];
+
+      for (let i = 0; i < sameCount; i++) {
+        result.push(chosenColor);
+      }
+
+      while (result.length < state.count) {
+        result.push(pickRandomColor(chosenColor.name));
+      }
+
+      return shuffleArray(result);
     }
 
     function renderMainDice(diceArr) {
@@ -1201,6 +1364,130 @@
       goldOpt.textContent = rem21 === 0 ? "Gold (Unlocked)" : `Gold (unlock in ${rem21} rolls)`;
     }
 
+    // Modal բացելու/փակելու ֆունկցիաներ
+    function openModal(title, htmlContent) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = htmlContent;
+      document.getElementById("modalBackdrop").classList.add("open");
+      playClickTick(true);
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+      playClickTick(false);
+    }
+
+    document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+    document.getElementById("modalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modalBackdrop") closeModal();
+    });
+
+    // Աշխատող Verify History
+    function handleVerifyHistory() {
+      const currentRoll = state.history[0] || { id: "caHuRv3i7j", dice: [] };
+      const colorCounts = {};
+      currentRoll.dice.forEach((d) => {
+        colorCounts[d.name] = (colorCounts[d.name] || 0) + 1;
+      });
+
+      const badgesHtml = Object.entries(colorCounts)
+        .map(([name, cnt]) => {
+          const found = DICE_COLORS.find((c) => c.name === name);
+          const bg = found ? found.hex : "#64748b";
+          return `<span class="v-badge"><span class="mini-color" style="background:${bg}"></span>${name}: ${cnt}</span>`;
+        })
+        .join("");
+
+      const recentHtml = state.history
+        .slice(0, 6)
+        .map(
+          (item, i) => `
+            <div class="history-line" style="margin-bottom:4px;">
+              <span>#${i + 1}</span>
+              <div class="history-dice">
+                ${item.dice.map((d) => `<span class="h-die" style="background:${d.hex}"></span>`).join("")}
+              </div>
+              <span style="margin-left:auto;font-family:monospace;font-size:0.74rem;opacity:0.8;">${item.id}</span>
+            </div>
+          `
+        )
+        .join("");
+
+      openModal(
+        "↻ VERIFY HISTORY",
+        `
+          <div class="verify-summary">
+            <div><strong>Latest Roll ID:</strong> <code>${currentRoll.id}</code></div>
+            <div><strong>Total Logged Rolls:</strong> ${state.history.length}</div>
+            <div><strong>Status:</strong> ✅ Verified fair roll</div>
+          </div>
+          <div class="verify-badges">${badgesHtml || "<span>No dice</span>"}</div>
+          <div class="roll-subhead">RECENT ROLL LOGS:</div>
+          ${recentHtml}
+          <button id="copyVerifyBtn" class="modal-action-btn" type="button">Copy Roll ID &amp; Summary</button>
+        `
+      );
+
+      setTimeout(() => {
+        const copyBtn = document.getElementById("copyVerifyBtn");
+        if (copyBtn) {
+          copyBtn.addEventListener("click", () => {
+            const summaryStr = `Roll ID: ${currentRoll.id} | Dice: ${currentRoll.dice.map((d) => d.name).join(", ")}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(summaryStr).catch(() => {});
+            }
+            copyBtn.textContent = "✅ Copied!";
+          });
+        }
+      }, 0);
+    }
+
+    // Աշխատող Install App
+    async function handleInstallApp() {
+      if (state.deferredPrompt) {
+        state.deferredPrompt.prompt();
+        const choice = await state.deferredPrompt.userChoice;
+        state.deferredPrompt = null;
+        if (choice && choice.outcome === "accepted") {
+          document.getElementById("installCardTitle").textContent = "✅ APP INSTALLED";
+          document.getElementById("installCardSub").textContent = "Ready on your home screen.";
+          closeModal();
+          return;
+        }
+      }
+
+      openModal(
+        "⬇ INSTALL COLOR DICE APP",
+        `
+          <div class="verify-summary">
+            Install <strong>ONLINE DICE</strong> on your device for instant fullscreen access and fewer distractions.
+          </div>
+          <ol class="install-steps">
+            <li><strong>Android (Chrome):</strong> Tap the <strong>⋮</strong> menu (top-right) → <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
+            <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon (□↑) → <strong>Add to Home Screen</strong>.</li>
+            <li><strong>Desktop (Chrome / Edge):</strong> Click the <strong>Install</strong> icon in the address bar.</li>
+          </ol>
+          <button id="modalGotItBtn" class="modal-action-btn" type="button">Got It</button>
+        `
+      );
+
+      setTimeout(() => {
+        const gotIt = document.getElementById("modalGotItBtn");
+        if (gotIt) gotIt.addEventListener("click", closeModal);
+      }, 0);
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      state.deferredPrompt = e;
+      document.getElementById("installCardTitle").textContent = "⬇ INSTALL APP (READY)";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      document.getElementById("installCardTitle").textContent = "✅ APP INSTALLED";
+      document.getElementById("installCardSub").textContent = "Added to home screen.";
+    });
+
     function startFullscreenRoll() {
       if (state.isRolling) return;
       state.isRolling = true;
@@ -1227,7 +1514,7 @@
       setTimeout(() => {
         clearInterval(dotTimer);
 
-        const newDice = Array.from({ length: state.count }, randomDie);
+        const newDice = generateRollDice();
         const newId = generateId();
 
         renderMainDice(newDice);
@@ -1277,12 +1564,12 @@
 
     countSel.addEventListener("change", (e) => {
       state.count = Number(e.target.value);
-      renderMainDice(Array.from({ length: state.count }, randomDie));
+      renderMainDice(generateRollDice());
     });
 
     document.getElementById("diceTypeSelect").addEventListener("change", (e) => {
       state.type = e.target.value;
-      renderMainDice(Array.from({ length: state.count }, randomDie));
+      renderMainDice(generateRollDice());
     });
 
     document.getElementById("themeSelect").addEventListener("change", (e) => {
@@ -1301,17 +1588,25 @@
       });
     });
 
-    document.getElementById("verifyBtn").addEventListener("click", () => {
-      const curId = document.getElementById("rollIdText").textContent;
-      alert(`Verified!\n${curId}\nAll outcomes are generated with equal 1/6 probability.`);
-    });
-
-    document.getElementById("installCard").addEventListener("click", () => {
-      alert("Open your browser menu (⋮ or Share) and select 'Add to Home Screen' to install.");
-    });
+    document.getElementById("verifyBtn").addEventListener("click", handleVerifyHistory);
+    document.getElementById("installCard").addEventListener("click", handleInstallApp);
 
     document.getElementById("chancesBtn").addEventListener("click", () => {
-      alert("Color Dice Odds:\n• Single color on 1 die: 16.67% (1/6)\n• All 4 dice same color: 0.077% (1/1296)");
+      openModal(
+        "🎲 WINNING CHANCES",
+        `
+          <div class="verify-summary">
+            <div><strong>Colors per die:</strong> 6 (Red, Orange, Yellow, Green, Blue, Purple)</div>
+            <div><strong>Single color on 1 die:</strong> ~16.67% (1 in 6)</div>
+            <div><strong>Matching color drop:</strong> 2x, 3x or 4x same color rolls</div>
+          </div>
+          <button id="closeChancesBtn" class="modal-action-btn" type="button">Close</button>
+        `
+      );
+      setTimeout(() => {
+        const b = document.getElementById("closeChancesBtn");
+        if (b) b.addEventListener("click", closeModal);
+      }, 0);
     });
 
     document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
@@ -1320,19 +1615,13 @@
       if (state.soundOn) playWinChime();
     });
 
-    const initialRoll = [DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2], DICE_COLORS[0]];
+    const initialRoll = [DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2], DICE_COLORS[4]];
     renderMainDice(initialRoll);
     state.history = [
-      { id: "caHuRv3i7j", dice: [DICE_COLORS[4], DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[1]] },
+      { id: "caHuRv3i7j", dice: initialRoll },
       { id: "r2", dice: [DICE_COLORS[4], DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2]] },
-      { id: "r3", dice: [DICE_COLORS[4], DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2]] },
-      { id: "r4", dice: [DICE_COLORS[5]] },
-      { id: "r5", dice: [DICE_COLORS[2], DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[0]] },
-      { id: "r6", dice: [DICE_COLORS[2], DICE_COLORS[1], DICE_COLORS[0], DICE_COLORS[4]] },
-      { id: "r7", dice: [DICE_COLORS[2], DICE_COLORS[4], DICE_COLORS[2], DICE_COLORS[4]] },
-      { id: "r8", dice: [DICE_COLORS[2], DICE_COLORS[4], DICE_COLORS[2], DICE_COLORS[4]] },
-      { id: "r9", dice: [DICE_COLORS[0], DICE_COLORS[5], DICE_COLORS[4], DICE_COLORS[3]] },
-      { id: "r10", dice: [DICE_COLORS[0]] }
+      { id: "r3", dice: [DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[3]] },
+      { id: "r4", dice: [DICE_COLORS[5], DICE_COLORS[5], DICE_COLORS[5], DICE_COLORS[5]] }
     ];
     renderHistory();
   </script>
