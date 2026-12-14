@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ONLINE DICE — Color Dice</title>
+  <title>ONLINE DICE — Color Dice Live</title>
   <style>
     :root {
       --bg-top: #1d4ed8;
-      --bg-bottom: #7c3aed;
-      --pattern-opacity: 0.14;
+      --bg-mid: #4338ca;
+      --bg-bottom: #7e22ce;
+      --ctrl-bg: #1e40af;
+      --ctrl-border: rgba(255, 255, 255, 0.42);
       --btn-bg: #facc15;
       --btn-shadow: #ca8a04;
-      --btn-text: #1c1917;
-      --ctrl-bg: #2563eb;
-      --ctrl-border: rgba(255, 255, 255, 0.45);
-      --card-bg: rgba(255, 255, 255, 0.14);
-      --card-border: rgba(255, 255, 255, 0.28);
+      --btn-text: #18181b;
+      --card-bg: rgba(15, 23, 42, 0.34);
+      --card-border: rgba(255, 255, 255, 0.25);
       --text-main: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.88);
+      --text-sub: rgba(255, 255, 255, 0.9);
     }
 
     * {
@@ -31,24 +31,23 @@
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
       color: var(--text-main);
-      /* Կիսված/երկգույն անկյունային + շառավղային ֆոն, որ ֆոնի կեսը նույնը չլինի */
       background:
-        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.18), transparent 42%),
-        linear-gradient(155deg, var(--bg-top) 0%, var(--bg-top) 47%, var(--bg-bottom) 53%, var(--bg-bottom) 100%);
+        radial-gradient(circle at 15% 14%, rgba(255, 255, 255, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 26%, rgba(56, 189, 248, 0.22), transparent 45%),
+        linear-gradient(152deg, var(--bg-top) 0%, var(--bg-mid) 49%, var(--bg-bottom) 51%, var(--bg-bottom) 100%);
       background-attachment: fixed;
       transition: background 0.35s ease;
       position: relative;
       overflow-x: hidden;
     }
 
-    /* Ֆոնային խաղային նախշ (զառեր, ավազի ժամացույց, քարտեր, շախմատ) */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: var(--pattern-opacity);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%23ffffff' stroke-width='2.2'%3E%3Crect x='14' y='14' width='32' height='32' rx='6'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23ffffff'/%3E%3Ccircle cx='36' cy='36' r='2' fill='%23ffffff'/%3E%3Cpath d='M85 16h26l-13 15 13 15H85l13-15z'/%3E%3Crect x='20' y='82' width='26' height='36' rx='4'/%3E%3Cpath d='M28 96l5-6 5 6-5 6z'/%3E%3Ccircle cx='100' cy='100' r='16'/%3E%3Cpath d='M100 84v32M84 100h32'/%3E%3C/svg%3E");
+      opacity: 0.13;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%23ffffff' stroke-width='2.1'%3E%3Crect x='14' y='14' width='32' height='32' rx='6'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23ffffff'/%3E%3Ccircle cx='36' cy='36' r='2' fill='%23ffffff'/%3E%3Cpath d='M85 16h26l-13 15 13 15H85l13-15z'/%3E%3Crect x='20' y='82' width='26' height='36' rx='4'/%3E%3Cpath d='M28 96l5-6 5 6-5 6z'/%3E%3Ccircle cx='100' cy='100' r='16'/%3E%3Cpath d='M100 84v32M84 100h32'/%3E%3C/svg%3E");
       background-size: 140px 140px;
       z-index: 0;
     }
@@ -58,13 +57,12 @@
       z-index: 1;
       max-width: 440px;
       margin: 0 auto;
-      padding: 14px 12px 42px;
+      padding: 14px 12px 44px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    /* ONLINE DICE վերնագիր */
     .logo-title {
       text-align: center;
       font-size: 2rem;
@@ -76,7 +74,74 @@
       text-shadow: 0 4px 0 #1e3a8a, 0 8px 18px rgba(0, 0, 0, 0.35);
     }
 
-    /* 3 ընտրացանկերը (4 DICE | COLOR DICE | SELECT THEME) */
+    /* LIVE Quick Banner */
+    .live-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(225, 29, 72, 0.92), rgba(190, 24, 93, 0.88), rgba(37, 99, 235, 0.85));
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      text-decoration: none;
+      color: #fff;
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+
+    .live-banner:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .live-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.86rem;
+    }
+
+    .live-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      color: #e11d48;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .live-pulse::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e11d48;
+      animation: pulseDot 1s infinite alternate;
+    }
+
+    @keyframes pulseDot {
+      0% { transform: scale(0.8); opacity: 0.65; }
+      100% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .live-cta {
+      background: #fde047;
+      color: #18181b;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 0.76rem;
+      white-space: nowrap;
+      box-shadow: 0 2px 0 #ca8a04;
+    }
+
+    /* Top Selects */
     .top-selects {
       display: grid;
       grid-template-columns: 0.92fr 1.05fr 1.08fr;
@@ -91,11 +156,11 @@
       background: var(--ctrl-bg);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       text-transform: uppercase;
       cursor: pointer;
       outline: none;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
     }
 
     .top-selects select option {
@@ -103,7 +168,7 @@
       color: #ffffff;
     }
 
-    /* Զառերի բլոկ */
+    /* Dice Stage */
     .dice-stage {
       display: flex;
       flex-direction: column;
@@ -126,14 +191,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid rgba(255, 255, 255, 0.42);
+      border: 2px solid rgba(255, 255, 255, 0.44);
       box-shadow:
         inset 0 3px 5px rgba(255, 255, 255, 0.45),
-        inset 0 -5px 8px rgba(0, 0, 0, 0.32),
-        0 6px 14px rgba(0, 0, 0, 0.32);
+        inset 0 -5px 8px rgba(0, 0, 0, 0.34),
+        0 6px 14px rgba(0, 0, 0, 0.34);
       font-weight: 900;
       font-size: 1.25rem;
-      transition: transform 0.15s ease;
     }
 
     .die .pip {
@@ -151,7 +215,6 @@
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
 
-    /* Beware տուփ */
     .beware-card {
       width: 100%;
       background: #fef9c3;
@@ -162,7 +225,7 @@
       text-align: center;
       font-size: 0.85rem;
       font-weight: 700;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
 
     .beware-card a {
@@ -171,13 +234,12 @@
       text-decoration: underline;
     }
 
-    /* Verify History կոճակ */
     .verify-btn {
       width: 100%;
       padding: 11px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.65);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: #374151;
       font-weight: 800;
       font-size: 0.92rem;
@@ -185,7 +247,6 @@
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
     }
 
-    /* GO AGAIN ! կոճակ */
     .go-btn {
       width: 100%;
       padding: 16px;
@@ -206,13 +267,11 @@
       box-shadow: 0 2px 0 var(--btn-shadow);
     }
 
-    /* -1 / -10 / 0 / +10 / +1 հաշվիչ */
     .counter-row {
       display: grid;
       grid-template-columns: 1fr 1fr 1.2fr 1fr 1fr;
       gap: 8px;
       align-items: center;
-      margin-top: 2px;
     }
 
     .cnt-btn {
@@ -224,11 +283,11 @@
       font-weight: 800;
       font-size: 0.9rem;
       cursor: pointer;
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(5px);
     }
 
     .cnt-btn:active {
-      background: rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.28);
     }
 
     .cnt-display {
@@ -257,9 +316,8 @@
       margin-right: 5px;
     }
 
-    /* INSTALL APP կոճակ */
     .install-card {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       color: #4b5563;
       border-radius: 12px;
       padding: 12px;
@@ -278,7 +336,6 @@
       font-size: 0.78rem;
     }
 
-    /* Possible colors & Anti-Ban */
     .colors-text {
       text-align: center;
       font-size: 0.9rem;
@@ -359,13 +416,13 @@
       cursor: pointer;
     }
 
-    /* Բաժինների քարտեր */
     .section-box {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 14px 12px;
       backdrop-filter: blur(6px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
     }
 
     .section-box h2 {
@@ -377,52 +434,107 @@
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     }
 
-    /* TRUSTED SPONSORS */
-    .sponsor-list {
+    /* LIVE Rooms / Sponsors Cards */
+    .live-grid {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-    }
-
-    .sponsor-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
-
-    .sponsor-left {
-      display: flex;
-      align-items: center;
       gap: 8px;
     }
 
-    .avatar-badge {
-      width: 28px;
-      height: 28px;
+    .live-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      text-decoration: none;
+      color: #ffffff;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .live-card:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .live-card-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .avatar-ring {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #facc15, #f97316);
-      color: #111827;
+      padding: 2px;
+      background: linear-gradient(135deg, #fe2c55, #fde047, #25f4ee);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 900;
-      position: relative;
+      flex-shrink: 0;
     }
 
-    .live-tag {
-      background: #ef4444;
-      color: #fff;
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #111827;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .live-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .live-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 0.85rem;
+    }
+
+    .live-pill {
+      background: #fe2c55;
+      color: #ffffff;
       font-size: 0.62rem;
-      padding: 1px 5px;
+      font-weight: 900;
+      padding: 2px 6px;
       border-radius: 4px;
-      margin-left: 5px;
+      letter-spacing: 0.4px;
+    }
+
+    .live-handle {
+      font-size: 0.76rem;
+      color: var(--text-sub);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .join-live-btn {
+      background: linear-gradient(135deg, #fe2c55, #ff5f7e);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(254, 44, 85, 0.35);
     }
 
     /* YOUR LAST 20 ROLLS */
@@ -509,7 +621,6 @@
       display: none;
     }
 
-    /* Info & Footer */
     .info-text {
       font-size: 0.86rem;
       line-height: 1.5;
@@ -555,9 +666,7 @@
       opacity: 0.85;
     }
 
-    /* ============================================================
-       FULLSCREEN ROLLING OVERLAY (ինչպես վիդեոյի 0:16–0:19-ում)
-       ============================================================ */
+    /* Fullscreen Rolling Overlay */
     .roll-overlay {
       position: fixed;
       inset: 0;
@@ -569,7 +678,7 @@
       gap: 18px;
       background:
         radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.22), transparent 55%),
-        linear-gradient(155deg, var(--bg-top) 0%, var(--bg-top) 48%, var(--bg-bottom) 52%, var(--bg-bottom) 100%);
+        linear-gradient(152deg, var(--bg-top) 0%, var(--bg-mid) 49%, var(--bg-bottom) 51%, var(--bg-bottom) 100%);
     }
 
     .roll-overlay.active {
@@ -582,8 +691,8 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.18;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%23ffffff' stroke-width='2.2'%3E%3Crect x='14' y='14' width='32' height='32' rx='6'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23ffffff'/%3E%3Ccircle cx='36' cy='36' r='2' fill='%23ffffff'/%3E%3Cpath d='M85 16h26l-13 15 13 15H85l13-15z'/%3E%3Crect x='20' y='82' width='26' height='36' rx='4'/%3E%3Cpath d='M28 96l5-6 5 6-5 6z'/%3E%3Ccircle cx='100' cy='100' r='16'/%3E%3Cpath d='M100 84v32M84 100h32'/%3E%3C/svg%3E");
+      opacity: 0.16;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140' fill='none' stroke='%23ffffff' stroke-width='2.1'%3E%3Crect x='14' y='14' width='32' height='32' rx='6'/%3E%3Ccircle cx='24' cy='24' r='2' fill='%23ffffff'/%3E%3Ccircle cx='36' cy='36' r='2' fill='%23ffffff'/%3E%3Cpath d='M85 16h26l-13 15 13 15H85l13-15z'/%3E%3Crect x='20' y='82' width='26' height='36' rx='4'/%3E%3Cpath d='M28 96l5-6 5 6-5 6z'/%3E%3Ccircle cx='100' cy='100' r='16'/%3E%3Cpath d='M100 84v32M84 100h32'/%3E%3C/svg%3E");
       background-size: 140px 140px;
     }
 
@@ -617,7 +726,7 @@
       width: 68px;
       height: 68px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border: 2px solid #ffffff;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
       display: flex;
@@ -626,20 +735,15 @@
       animation: tumbleDie 0.22s infinite alternate ease-in-out;
     }
 
-    .overlay-die:nth-child(2n) {
-      animation-delay: 0.07s;
-    }
-
-    .overlay-die:nth-child(3n) {
-      animation-delay: 0.14s;
-    }
+    .overlay-die:nth-child(2n) { animation-delay: 0.07s; }
+    .overlay-die:nth-child(3n) { animation-delay: 0.14s; }
 
     .overlay-die::after {
       content: "";
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: rgba(148, 163, 184, 0.7);
+      background: rgba(148, 163, 184, 0.72);
     }
 
     @keyframes tumbleDie {
@@ -649,7 +753,6 @@
   </style>
 </head>
 <body>
-  <!-- Fullscreen Rolling Overlay (վիդեոյի 0:16–0:19 էֆեկտը) -->
   <div id="rollOverlay" class="roll-overlay" aria-hidden="true">
     <div id="rollingLabel" class="rolling-label">ROLLING..</div>
     <div id="overlayDiceRow" class="overlay-dice-row"></div>
@@ -657,6 +760,15 @@
 
   <main class="page">
     <h1 class="logo-title">ONLINE DICE</h1>
+
+    <!-- Գլխավոր TikTok LIVE բաններ -->
+    <a id="mainLiveBanner" class="live-banner" href="https://www.tiktok.com/@vxr_dice/live" target="_blank" rel="noopener noreferrer">
+      <div class="live-badge-group">
+        <span class="live-pulse">LIVE</span>
+        <span id="mainLiveTitle">VXR COLOR DICE LIVE</span>
+      </div>
+      <span class="live-cta">JOIN TIKTOK LIVE ▶</span>
+    </a>
 
     <div class="top-selects">
       <select id="diceCountSelect" aria-label="Dice count"></select>
@@ -745,47 +857,10 @@
       <button id="soundToggleBtn" class="sound-toggle" type="button">🔊 Sound ON</button>
     </div>
 
-    <!-- TRUSTED SPONSORS -->
+    <!-- TIKTOK LIVE ROOMS / SPONSORS -->
     <section class="section-box">
-      <h2>TRUSTED SPONSORS</h2>
-      <div class="sponsor-list">
-        <div class="sponsor-row">
-          <div class="sponsor-left"><span class="avatar-badge">FW</span><span>FAMILYWRLD <span class="live-tag">LIVE</span></span></div>
-          <span>@familywrld</span>
-        </div>
-        <div class="sponsor-row">
-          <div class="sponsor-left"><span class="avatar-badge">RW</span><span>RIKKYWRLD <span class="live-tag">LIVE</span></span></div>
-          <span>@rikkywrld</span>
-        </div>
-        <div class="sponsor-row">
-          <div class="sponsor-left"><span class="avatar-badge">LK</span><span>LIAMKING_4000</span></div>
-          <span>@liamking_4000</span>
-        </div>
-        <div class="sponsor-row">
-          <div class="sponsor-left"><span class="avatar-badge">BW</span><span>BRAINWANZEX</span></div>
-          <span>@brainwanzex</span>
-        </div>
-        <div class="sponsor-row">
-          <div class="sponsor-left"><span class="avatar-badge">VW</span><span>VINYYWS</span></div>
-          <span>@vinyyws</span>
-        </div>
-        <div class="sponsor-row">
-          <div class="sponsor-left"><span class="avatar-badge">MN</span><span>MINO</span></div>
-          <span>@minonehi</span>
-        </div>
-        <div class="sponsor-row">
-          <div class="sponsor-left"><span class="avatar-badge">SH</span><span>SHAOLIN</span></div>
-          <span>@shaolin.dices</span>
-        </div>
-        <div class="sponsor-row">
-          <div class="sponsor-left"><span class="avatar-badge">PW</span><span>PORUKEWRLD</span></div>
-          <span>@porukewrld</span>
-        </div>
-        <div class="sponsor-row">
-          <div class="sponsor-left"><span class="avatar-badge">NX</span><span>NANDOX</span></div>
-          <span>@nandox.ff1</span>
-        </div>
-      </div>
+      <h2>TIKTOK LIVE &amp; SPONSORS</h2>
+      <div id="liveRoomsList" class="live-grid"></div>
     </section>
 
     <!-- YOUR LAST 20 ROLLS -->
@@ -799,7 +874,6 @@
       <div id="prevRollsBox"></div>
     </section>
 
-    <!-- HOW DO THESE VIRTUAL DICE WORK? -->
     <section class="section-box">
       <h2>HOW DO THESE VIRTUAL DICE WORK?</h2>
       <p class="info-text">
@@ -816,7 +890,6 @@
       </p>
     </section>
 
-    <!-- ABOUT US -->
     <section class="section-box">
       <h2>ABOUT US</h2>
       <p class="info-text">
@@ -824,7 +897,6 @@
       </p>
     </section>
 
-    <!-- FOOTER -->
     <footer class="section-box">
       <nav class="footer-nav">
         <a href="#top">DICE ROLLER</a>
@@ -852,6 +924,58 @@
   </main>
 
   <script>
+    // Այստեղ կարող ես փոխել TikTok Live-ի հաշիվները (username առանց @-ի)
+    const TIKTOK_LIVES = {
+      mainHandle: "vxr_dice",
+      mainTitle: "VXR COLOR DICE LIVE",
+      rooms: [
+        { initials: "VX", name: "VXR DICE LIVE", handle: "vxr_dice", isLive: true },
+        { initials: "FW", name: "FAMILYWRLD", handle: "familywrld", isLive: true },
+        { initials: "RW", name: "RIKKYWRLD", handle: "rikkywrld", isLive: true },
+        { initials: "LK", name: "LIAMKING_4000", handle: "liamking_4000", isLive: false },
+        { initials: "BW", name: "BRAINWANZEX", handle: "brainwanzex", isLive: false },
+        { initials: "VW", name: "VINYYWS", handle: "vinyyws", isLive: false },
+        { initials: "MN", name: "MINO", handle: "minonehi", isLive: false },
+        { initials: "SH", name: "SHAOLIN", handle: "shaolin.dices", isLive: false }
+      ]
+    };
+
+    function openTikTokLive(handle) {
+      const clean = String(handle || "").replace(/^@/, "").trim();
+      if (!clean) return;
+      const webUrl = `https://www.tiktok.com/@${encodeURIComponent(clean)}/live`;
+      window.open(webUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function renderLiveRooms() {
+      const banner = document.getElementById("mainLiveBanner");
+      const title = document.getElementById("mainLiveTitle");
+      banner.href = `https://www.tiktok.com/@${encodeURIComponent(TIKTOK_LIVES.mainHandle)}/live`;
+      title.textContent = TIKTOK_LIVES.mainTitle;
+
+      const list = document.getElementById("liveRoomsList");
+      list.innerHTML = TIKTOK_LIVES.rooms
+        .map((r) => {
+          const url = `https://www.tiktok.com/@${encodeURIComponent(r.handle)}/live`;
+          return `
+            <a class="live-card" href="${url}" target="_blank" rel="noopener noreferrer" data-handle="${r.handle}">
+              <div class="live-card-left">
+                <span class="avatar-ring"><span class="avatar-inner">${r.initials}</span></span>
+                <div class="live-meta">
+                  <div class="live-name-row">
+                    <span>${r.name}</span>
+                    ${r.isLive ? '<span class="live-pill">LIVE</span>' : ""}
+                  </div>
+                  <span class="live-handle">@${r.handle}</span>
+                </div>
+              </div>
+              <span class="join-live-btn">TIKTOK LIVE ▶</span>
+            </a>
+          `;
+        })
+        .join("");
+    }
+
     const DICE_COLORS = [
       { name: "Red", hex: "#e02424" },
       { name: "Orange", hex: "#f97316" },
@@ -861,144 +985,24 @@
       { name: "Purple", hex: "#9333ea" }
     ];
 
-    // Բոլոր Theme-երը ճիշտ աշխատող երկգույն ֆոնային անցումներով
     const THEME_CONFIG = {
-      "default": {
-        top: "#2563eb",
-        bottom: "#6d28d9",
-        ctrl: "#1d4ed8",
-        btn: "#facc15",
-        btnShadow: "#ca8a04",
-        btnText: "#1c1917"
-      },
-      "Blue": {
-        top: "#1e40af",
-        bottom: "#0284c7",
-        ctrl: "#1d4ed8",
-        btn: "#facc15",
-        btnShadow: "#ca8a04",
-        btnText: "#1c1917"
-      },
-      "Sab-Blue": {
-        top: "#0f172a",
-        bottom: "#1e3a8a",
-        ctrl: "#1e40af",
-        btn: "#38bdf8",
-        btnShadow: "#0369a1",
-        btnText: "#082f49"
-      },
-      "Green": {
-        top: "#15803d",
-        bottom: "#0d9488",
-        ctrl: "#166534",
-        btn: "#fde047",
-        btnShadow: "#a16207",
-        btnText: "#1c1917"
-      },
-      "Sab-Green": {
-        top: "#052e16",
-        bottom: "#14532d",
-        ctrl: "#15803d",
-        btn: "#4ade80",
-        btnShadow: "#15803d",
-        btnText: "#052e16"
-      },
-      "Red": {
-        top: "#b91c1c",
-        bottom: "#be185d",
-        ctrl: "#991b1b",
-        btn: "#facc15",
-        btnShadow: "#a16207",
-        btnText: "#1c1917"
-      },
-      "Sab-Red": {
-        top: "#450a0a",
-        bottom: "#881337",
-        ctrl: "#991b1b",
-        btn: "#fb7185",
-        btnShadow: "#be123c",
-        btnText: "#4c0519"
-      },
-      "Pink": {
-        top: "#db2777",
-        bottom: "#9333ea",
-        ctrl: "#be185d",
-        btn: "#fef08a",
-        btnShadow: "#ca8a04",
-        btnText: "#1c1917"
-      },
-      "B&W": {
-        top: "#27272a",
-        bottom: "#52525b",
-        ctrl: "#18181b",
-        btn: "#f4f4f5",
-        btnShadow: "#71717a",
-        btnText: "#09090b"
-      },
-      "Sab-Black": {
-        top: "#09090b",
-        bottom: "#1e1b4b",
-        ctrl: "#18181b",
-        btn: "#e4e4e7",
-        btnShadow: "#52525b",
-        btnText: "#09090b"
-      },
-      "Heaven": {
-        top: "#38bdf8",
-        bottom: "#818cf8",
-        ctrl: "#0284c7",
-        btn: "#fef08a",
-        btnShadow: "#eab308",
-        btnText: "#1e293b"
-      },
-      "Hell": {
-        top: "#7f1d1d",
-        bottom: "#c2410c",
-        ctrl: "#991b1b",
-        btn: "#fb923c",
-        btnShadow: "#9a3412",
-        btnText: "#431407"
-      },
-      "Underwater": {
-        top: "#0e7490",
-        bottom: "#1d4ed8",
-        ctrl: "#155e75",
-        btn: "#67e8f9",
-        btnShadow: "#0891b2",
-        btnText: "#083344"
-      },
-      "Christmas": {
-        top: "#991b1b",
-        bottom: "#166534",
-        ctrl: "#b91c1c",
-        btn: "#fde047",
-        btnShadow: "#ca8a04",
-        btnText: "#1c1917"
-      },
-      "Bronze": {
-        top: "#78350f",
-        bottom: "#b45309",
-        ctrl: "#92400e",
-        btn: "#fcd34d",
-        btnShadow: "#b45309",
-        btnText: "#451a03"
-      },
-      "Silver": {
-        top: "#475569",
-        bottom: "#94a3b8",
-        ctrl: "#334155",
-        btn: "#f8fafc",
-        btnShadow: "#64748b",
-        btnText: "#0f172a"
-      },
-      "Gold": {
-        top: "#a16207",
-        bottom: "#eab308",
-        ctrl: "#854d0e",
-        btn: "#fef9c3",
-        btnShadow: "#ca8a04",
-        btnText: "#422006"
-      }
+      "default": { top: "#1d4ed8", mid: "#4338ca", bottom: "#7e22ce", ctrl: "#1e40af", btn: "#facc15", btnShadow: "#ca8a04", btnText: "#18181b" },
+      "Blue": { top: "#1e40af", mid: "#1d4ed8", bottom: "#0284c7", ctrl: "#1d4ed8", btn: "#facc15", btnShadow: "#ca8a04", btnText: "#18181b" },
+      "Sab-Blue": { top: "#0f172a", mid: "#172554", bottom: "#1e3a8a", ctrl: "#1e40af", btn: "#38bdf8", btnShadow: "#0369a1", btnText: "#082f49" },
+      "Green": { top: "#15803d", mid: "#15803d", bottom: "#0d9488", ctrl: "#166534", btn: "#fde047", btnShadow: "#a16207", btnText: "#18181b" },
+      "Sab-Green": { top: "#052e16", mid: "#064e3b", bottom: "#14532d", ctrl: "#15803d", btn: "#4ade80", btnShadow: "#15803d", btnText: "#052e16" },
+      "Red": { top: "#b91c1c", mid: "#991b1b", bottom: "#be185d", ctrl: "#991b1b", btn: "#facc15", btnShadow: "#a16207", btnText: "#18181b" },
+      "Sab-Red": { top: "#450a0a", mid: "#4c0519", bottom: "#881337", ctrl: "#991b1b", btn: "#fb7185", btnShadow: "#be123c", btnText: "#4c0519" },
+      "Pink": { top: "#db2777", mid: "#be185d", bottom: "#9333ea", ctrl: "#be185d", btn: "#fef08a", btnShadow: "#ca8a04", btnText: "#18181b" },
+      "B&W": { top: "#27272a", mid: "#3f3f46", bottom: "#52525b", ctrl: "#18181b", btn: "#f4f4f5", btnShadow: "#71717a", btnText: "#09090b" },
+      "Sab-Black": { top: "#09090b", mid: "#111827", bottom: "#1e1b4b", ctrl: "#18181b", btn: "#e4e4e7", btnShadow: "#52525b", btnText: "#09090b" },
+      "Heaven": { top: "#38bdf8", mid: "#60a5fa", bottom: "#818cf8", ctrl: "#0284c7", btn: "#fef08a", btnShadow: "#eab308", btnText: "#1e293b" },
+      "Hell": { top: "#7f1d1d", mid: "#9a3412", bottom: "#c2410c", ctrl: "#991b1b", btn: "#fb923c", btnShadow: "#9a3412", btnText: "#431407" },
+      "Underwater": { top: "#0e7490", mid: "#0369a1", bottom: "#1d4ed8", ctrl: "#155e75", btn: "#67e8f9", btnShadow: "#0891b2", btnText: "#083344" },
+      "Christmas": { top: "#991b1b", mid: "#3f3f46", bottom: "#166534", ctrl: "#b91c1c", btn: "#fde047", btnShadow: "#ca8a04", btnText: "#18181b" },
+      "Bronze": { top: "#78350f", mid: "#92400e", bottom: "#b45309", ctrl: "#92400e", btn: "#fcd34d", btnShadow: "#b45309", btnText: "#451a03" },
+      "Silver": { top: "#475569", mid: "#64748b", bottom: "#94a3b8", ctrl: "#334155", btn: "#f8fafc", btnShadow: "#64748b", btnText: "#0f172a" },
+      "Gold": { top: "#a16207", mid: "#ca8a04", bottom: "#eab308", ctrl: "#854d0e", btn: "#fef9c3", btnShadow: "#ca8a04", btnText: "#422006" }
     };
 
     const state = {
@@ -1012,9 +1016,6 @@
       history: []
     };
 
-    // ============================================================
-    // ՁԱՅՆԱՅԻՆ ՇԱՐԺԻՉ (վիդեոյի 0:16–0:19 զառերի շրխկոց + հաղթական զանգակ)
-    // ============================================================
     let audioCtx = null;
     function ensureAudio() {
       if (!audioCtx) {
@@ -1027,21 +1028,21 @@
       return audioCtx;
     }
 
-    // Զառերի բախման/թափահարման շրխկոց
+    // Զառերի թափահարման/բախման շրխկոց
     function playDiceRattle() {
       if (!state.soundOn) return;
       const ctx = ensureAudio();
       if (!ctx) return;
 
-      const hitOffsets = [0, 0.09, 0.17, 0.27, 0.36, 0.47, 0.58, 0.70, 0.82];
-      hitOffsets.forEach((offset, idx) => {
-        const t = ctx.currentTime + offset;
+      const offsets = [0, 0.085, 0.17, 0.265, 0.36, 0.465, 0.575, 0.69, 0.81];
+      offsets.forEach((off, idx) => {
+        const t = ctx.currentTime + off;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "triangle";
-        const baseFreq = 260 + (idx % 3) * 95 + Math.random() * 60;
-        osc.frequency.setValueAtTime(baseFreq, t);
-        osc.frequency.exponentialRampToValueAtTime(90, t + 0.055);
+        const freq = 255 + (idx % 3) * 90 + Math.random() * 55;
+        osc.frequency.setValueAtTime(freq, t);
+        osc.frequency.exponentialRampToValueAtTime(88, t + 0.055);
 
         gain.gain.setValueAtTime(0.001, t);
         gain.gain.linearRampToValueAtTime(0.18, t + 0.008);
@@ -1054,14 +1055,13 @@
       });
     }
 
-    // Վերջնական զառերի բացման հաղթական ֆանֆար/զանգակ (ինչպես 0:18.5-ում)
+    // Վերջնական արդյունքի հաղթական զանգակ/ֆանֆար ձայն
     function playWinChime() {
       if (!state.soundOn) return;
       const ctx = ensureAudio();
       if (!ctx) return;
 
-      const chord = [523.25, 659.25, 783.99, 1046.5];
-      chord.forEach((freq, i) => {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
         const start = ctx.currentTime + i * 0.055;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1087,7 +1087,7 @@
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
-      osc.frequency.setValueAtTime(up ? 520 : 340, t);
+      osc.frequency.setValueAtTime(up ? 540 : 350, t);
       gain.gain.setValueAtTime(0.1, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
       osc.connect(gain);
@@ -1096,9 +1096,6 @@
       osc.stop(t + 0.055);
     }
 
-    // ============================================================
-    // ԶԱՌԵՐԻ ԵՎ ՊԱՏՄՈՒԹՅԱՆ ՏՐԱՄԱԲԱՆՈՒԹՅՈՒՆ
-    // ============================================================
     function generateId() {
       const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
       return Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
@@ -1194,31 +1191,16 @@
       const rem11 = Math.max(0, 11 - state.totalRolls);
       const rem21 = Math.max(0, 21 - state.totalRolls);
 
-      if (rem1 === 0) {
-        bronzeOpt.disabled = false;
-        bronzeOpt.textContent = "Bronze (Unlocked)";
-      } else {
-        bronzeOpt.textContent = `Bronze (unlock in ${rem1} rolls)`;
-      }
+      bronzeOpt.disabled = rem1 > 0;
+      bronzeOpt.textContent = rem1 === 0 ? "Bronze (Unlocked)" : `Bronze (unlock in ${rem1} rolls)`;
 
-      if (rem11 === 0) {
-        silverOpt.disabled = false;
-        silverOpt.textContent = "Silver (Unlocked)";
-      } else {
-        silverOpt.textContent = `Silver (unlock in ${rem11} rolls)`;
-      }
+      silverOpt.disabled = rem11 > 0;
+      silverOpt.textContent = rem11 === 0 ? "Silver (Unlocked)" : `Silver (unlock in ${rem11} rolls)`;
 
-      if (rem21 === 0) {
-        goldOpt.disabled = false;
-        goldOpt.textContent = "Gold (Unlocked)";
-      } else {
-        goldOpt.textContent = `Gold (unlock in ${rem21} rolls)`;
-      }
+      goldOpt.disabled = rem21 > 0;
+      goldOpt.textContent = rem21 === 0 ? "Gold (Unlocked)" : `Gold (unlock in ${rem21} rolls)`;
     }
 
-    // ============================================================
-    // FULLSCREEN ROLLER (GO AGAIN !)
-    // ============================================================
     function startFullscreenRoll() {
       if (state.isRolling) return;
       state.isRolling = true;
@@ -1227,7 +1209,6 @@
       const overlayRow = document.getElementById("overlayDiceRow");
       const label = document.getElementById("rollingLabel");
 
-      // Սպիտակ զառերը մեջտեղում՝ ինչպես վիդեոյում
       const visualCount = Math.min(state.count, 16);
       overlayRow.innerHTML = Array.from({ length: visualCount })
         .map(() => `<div class="overlay-die"></div>`)
@@ -1275,6 +1256,7 @@
       const cfg = THEME_CONFIG[name] || THEME_CONFIG["default"];
       const root = document.documentElement;
       root.style.setProperty("--bg-top", cfg.top);
+      root.style.setProperty("--bg-mid", cfg.mid);
       root.style.setProperty("--bg-bottom", cfg.bottom);
       root.style.setProperty("--ctrl-bg", cfg.ctrl);
       root.style.setProperty("--btn-bg", cfg.btn);
@@ -1282,7 +1264,8 @@
       root.style.setProperty("--btn-text", cfg.btnText);
     }
 
-    // Լրացնել 1-ից 100 զառերի ընտրացանկը
+    renderLiveRooms();
+
     const countSel = document.getElementById("diceCountSelect");
     for (let i = 1; i <= 100; i++) {
       const opt = document.createElement("option");
@@ -1337,7 +1320,6 @@
       if (state.soundOn) playWinChime();
     });
 
-    // Սկզբնական վիճակը՝ վիդեոյի ճիշտ հերթականությամբ
     const initialRoll = [DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2], DICE_COLORS[0]];
     renderMainDice(initialRoll);
     state.history = [
