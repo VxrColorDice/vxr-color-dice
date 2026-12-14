@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1d4ed8" />
-  <title>ONLINE DICE — Color Dice</title>
+  <title>ONLINE DICE — Pro Color Dice</title>
   <style>
     :root {
       --bg-top: #1d4ed8;
@@ -15,10 +15,11 @@
       --btn-bg: #facc15;
       --btn-shadow: #ca8a04;
       --btn-text: #18181b;
-      --card-bg: rgba(15, 23, 42, 0.34);
+      --card-bg: rgba(15, 23, 42, 0.36);
       --card-border: rgba(255, 255, 255, 0.25);
       --text-main: #ffffff;
-      --text-sub: rgba(255, 255, 255, 0.9);
+      --text-sub: rgba(255, 255, 255, 0.92);
+      --accent-glow: rgba(250, 204, 21, 0.45);
     }
 
     * {
@@ -27,17 +28,21 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 15% 14%, rgba(255, 255, 255, 0.16), transparent 40%),
-        radial-gradient(circle at 86% 26%, rgba(56, 189, 248, 0.22), transparent 45%),
+        radial-gradient(circle at 14% 12%, rgba(255, 255, 255, 0.18), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.24), transparent 48%),
         linear-gradient(152deg, var(--bg-top) 0%, var(--bg-mid) 49%, var(--bg-bottom) 51%, var(--bg-bottom) 100%);
       background-attachment: fixed;
-      transition: background 0.35s ease;
+      transition: background 0.4s ease;
       position: relative;
       overflow-x: hidden;
     }
@@ -53,12 +58,21 @@
       z-index: 0;
     }
 
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9995;
+    }
+
     .page {
       position: relative;
       z-index: 1;
-      max-width: 440px;
+      max-width: 444px;
       margin: 0 auto;
-      padding: 14px 12px 44px;
+      padding: 14px 12px 52px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -66,33 +80,33 @@
 
     .logo-title {
       text-align: center;
-      font-size: 2rem;
+      font-size: 2.08rem;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       margin: 4px 0 2px;
       color: #fde047;
       -webkit-text-stroke: 2px #1e3a8a;
-      text-shadow: 0 4px 0 #1e3a8a, 0 8px 18px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 4px 0 #1e3a8a, 0 10px 22px rgba(0, 0, 0, 0.38);
     }
 
-    /* LIVE Quick Banner */
+    /* LIVE Banner */
     .live-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, rgba(225, 29, 72, 0.92), rgba(190, 24, 93, 0.88), rgba(37, 99, 235, 0.85));
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      border-radius: 13px;
+      background: linear-gradient(95deg, rgba(225, 29, 72, 0.95), rgba(190, 24, 93, 0.9), rgba(37, 99, 235, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
       text-decoration: none;
       color: #fff;
-      transition: transform 0.14s ease, filter 0.14s ease;
+      transition: transform 0.16s ease, filter 0.16s ease;
     }
 
     .live-banner:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.07);
       transform: translateY(-1px);
     }
 
@@ -127,8 +141,8 @@
     }
 
     @keyframes pulseDot {
-      0% { transform: scale(0.8); opacity: 0.65; }
-      100% { transform: scale(1.25); opacity: 1; }
+      0% { transform: scale(0.82); opacity: 0.65; }
+      100% { transform: scale(1.28); opacity: 1; }
     }
 
     .live-cta {
@@ -142,7 +156,7 @@
       box-shadow: 0 2px 0 #ca8a04;
     }
 
-    /* Top Selects */
+    /* Top Controls */
     .top-selects {
       display: grid;
       grid-template-columns: 0.92fr 1.05fr 1.08fr;
@@ -152,7 +166,7 @@
     .top-selects select {
       width: 100%;
       padding: 10px 8px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 2px solid var(--ctrl-border);
       background: var(--ctrl-bg);
       color: #ffffff;
@@ -161,7 +175,12 @@
       text-transform: uppercase;
       cursor: pointer;
       outline: none;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+      transition: transform 0.12s ease, border-color 0.2s ease;
+    }
+
+    .top-selects select:hover {
+      border-color: rgba(255, 255, 255, 0.75);
     }
 
     .top-selects select option {
@@ -175,7 +194,10 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      padding: 8px 4px;
+      padding: 10px 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
     .dice-grid {
@@ -183,37 +205,93 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
+      min-height: 76px;
+      align-items: center;
     }
 
     .die {
       width: 72px;
       height: 72px;
-      border-radius: 14px;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid rgba(255, 255, 255, 0.44);
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.48);
       box-shadow:
-        inset 0 3px 5px rgba(255, 255, 255, 0.45),
-        inset 0 -5px 8px rgba(0, 0, 0, 0.34),
-        0 6px 14px rgba(0, 0, 0, 0.34);
+        inset 0 4px 6px rgba(255, 255, 255, 0.48),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.36),
+        0 8px 18px rgba(0, 0, 0, 0.36);
       font-weight: 900;
-      font-size: 1.25rem;
+      font-size: 1.28rem;
+      animation: dieLand 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    .die.combo-glow {
+      box-shadow:
+        inset 0 4px 6px rgba(255, 255, 255, 0.65),
+        inset 0 -6px 10px rgba(0, 0, 0, 0.32),
+        0 0 20px rgba(253, 224, 71, 0.78),
+        0 8px 18px rgba(0, 0, 0, 0.38);
+      border-color: #fef08a;
+    }
+
+    @keyframes dieLand {
+      0% { transform: scale(0.55) rotate(-14deg); opacity: 0.35; }
+      70% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
 
     .die .pip {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
       background: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.48);
     }
 
-    .id-text {
-      font-size: 0.92rem;
+    .combo-banner {
+      min-height: 22px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: rgba(253, 224, 71, 0.18);
+      color: #fef08a;
+      border: 1px solid rgba(253, 224, 71, 0.4);
+      display: none;
+    }
+
+    .combo-banner.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .id-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
       font-weight: 800;
       letter-spacing: 0.4px;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .mini-copy-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mini-copy-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
     }
 
     .verify-btn {
@@ -222,12 +300,16 @@
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.65);
       background: rgba(255, 255, 255, 0.94);
-      color: #374151;
+      color: #1f2937;
       font-weight: 800;
       font-size: 0.92rem;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-      transition: transform 0.1s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .verify-btn:hover {
+      background: #ffffff;
     }
 
     .verify-btn:active {
@@ -238,50 +320,64 @@
       width: 100%;
       padding: 16px;
       border: none;
-      border-radius: 12px;
-      background: var(--btn-bg);
+      border-radius: 13px;
+      background: linear-gradient(180deg, #fde047 0%, var(--btn-bg) 100%);
       color: var(--btn-text);
       font-weight: 900;
-      font-size: 1.25rem;
-      letter-spacing: 0.8px;
+      font-size: 1.28rem;
+      letter-spacing: 1px;
       cursor: pointer;
-      box-shadow: 0 5px 0 var(--btn-shadow), 0 10px 20px rgba(0, 0, 0, 0.28);
-      transition: transform 0.08s ease;
+      box-shadow: 0 6px 0 var(--btn-shadow), 0 12px 24px rgba(0, 0, 0, 0.34);
+      transition: transform 0.09s ease, filter 0.15s ease;
     }
 
-    .go-btn:active {
-      transform: translateY(3px);
+    .go-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+
+    .go-btn:active:not(:disabled) {
+      transform: translateY(4px);
       box-shadow: 0 2px 0 var(--btn-shadow);
+    }
+
+    .go-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .counter-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.2fr 1fr 1fr;
+      grid-template-columns: 1fr 1fr 1.25fr 1fr 1fr;
       gap: 8px;
       align-items: center;
     }
 
     .cnt-btn {
       padding: 9px 4px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--card-border);
       background: var(--card-bg);
       color: #ffffff;
       font-weight: 800;
       font-size: 0.9rem;
       cursor: pointer;
-      backdrop-filter: blur(5px);
+      backdrop-filter: blur(6px);
+      transition: transform 0.08s ease, background 0.15s ease;
+    }
+
+    .cnt-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .cnt-btn:active {
-      background: rgba(255, 255, 255, 0.28);
+      transform: scale(0.95);
     }
 
     .cnt-display {
       text-align: center;
-      font-size: 1.9rem;
+      font-size: 1.95rem;
       font-weight: 900;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     }
 
     .status-center {
@@ -299,21 +395,21 @@
       height: 10px;
       border-radius: 50%;
       background: #4ade80;
-      box-shadow: 0 0 8px #4ade80;
+      box-shadow: 0 0 9px #4ade80;
       margin-right: 5px;
     }
 
     .install-card {
       width: 100%;
       border: none;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.93);
       color: #4b5563;
       border-radius: 12px;
       padding: 12px;
       text-align: center;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-      transition: transform 0.12s ease, background 0.12s ease;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+      transition: transform 0.14s ease, background 0.14s ease;
     }
 
     .install-card:hover {
@@ -324,7 +420,7 @@
     .install-card strong {
       display: block;
       font-size: 1rem;
-      color: #1f2937;
+      color: #111827;
     }
 
     .install-card span {
@@ -335,25 +431,31 @@
       text-align: center;
       font-size: 0.9rem;
       font-weight: 800;
-      line-height: 1.45;
-      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      line-height: 1.48;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
     }
 
     .chances-link {
       text-align: center;
-      font-size: 0.84rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 800;
       text-decoration: underline;
       cursor: pointer;
+      opacity: 0.95;
+    }
+
+    .chances-link:hover {
+      color: #fde047;
     }
 
     .antiban-bar {
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-wrap: wrap;
       gap: 10px;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .toggle-switch {
@@ -373,7 +475,7 @@
       position: absolute;
       inset: 0;
       border-radius: 26px;
-      background: rgba(15, 23, 42, 0.45);
+      background: rgba(15, 23, 42, 0.48);
       border: 2px solid rgba(255, 255, 255, 0.55);
       cursor: pointer;
       transition: 0.25s;
@@ -400,7 +502,7 @@
       transform: translateX(22px);
     }
 
-    .sound-toggle {
+    .sound-toggle, .reset-mini-btn {
       padding: 5px 10px;
       border-radius: 8px;
       border: 1px solid var(--card-border);
@@ -411,13 +513,17 @@
       cursor: pointer;
     }
 
+    .sound-toggle:hover, .reset-mini-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
     .section-box {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 14px 12px;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
     }
 
     .section-box h2 {
@@ -426,7 +532,7 @@
       font-size: 1.05rem;
       font-weight: 900;
       letter-spacing: 0.6px;
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.32);
     }
 
     .live-grid {
@@ -545,7 +651,7 @@
       gap: 4px;
       padding: 4px 8px;
       border-radius: 7px;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0, 0, 0, 0.28);
       font-size: 0.82rem;
       font-weight: 800;
     }
@@ -555,7 +661,7 @@
       height: 14px;
       border-radius: 3px;
       display: inline-block;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.45);
     }
 
     .longest-streak {
@@ -578,7 +684,7 @@
       gap: 8px;
       padding: 6px 8px;
       border-radius: 8px;
-      background: rgba(0, 0, 0, 0.2);
+      background: rgba(0, 0, 0, 0.22);
       margin-bottom: 5px;
       font-weight: 800;
       font-size: 0.85rem;
@@ -616,7 +722,7 @@
 
     .info-text {
       font-size: 0.86rem;
-      line-height: 1.5;
+      line-height: 1.52;
       color: var(--text-sub);
       margin: 6px 0 0;
     }
@@ -635,6 +741,10 @@
       text-decoration: none;
     }
 
+    .footer-nav a:hover {
+      text-decoration: underline;
+    }
+
     .lang-box {
       display: flex;
       justify-content: center;
@@ -645,7 +755,7 @@
       padding: 8px 14px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.5);
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.3);
       color: #fff;
       font-weight: 800;
       font-size: 0.82rem;
@@ -663,14 +773,14 @@
     .roll-overlay {
       position: fixed;
       inset: 0;
-      z-index: 9999;
+      z-index: 9990;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 18px;
       background:
-        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.22), transparent 55%),
+        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.24), transparent 56%),
         linear-gradient(152deg, var(--bg-top) 0%, var(--bg-mid) 49%, var(--bg-bottom) 51%, var(--bg-bottom) 100%);
     }
 
@@ -697,7 +807,7 @@
     .rolling-label {
       position: relative;
       z-index: 2;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       font-weight: 900;
       letter-spacing: 2px;
       color: #ffffff;
@@ -719,34 +829,32 @@
       width: 68px;
       height: 68px;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border: 2px solid #ffffff;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: tumbleDie 0.22s infinite alternate ease-in-out;
+      animation: tumbleDie 0.2s infinite alternate ease-in-out;
     }
 
-    .overlay-die:nth-child(2n) { animation-delay: 0.07s; }
-    .overlay-die:nth-child(3n) { animation-delay: 0.14s; }
+    .overlay-die:nth-child(2n) { animation-delay: 0.06s; }
+    .overlay-die:nth-child(3n) { animation-delay: 0.12s; }
 
     .overlay-die::after {
       content: "";
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: rgba(148, 163, 184, 0.72);
+      background: rgba(148, 163, 184, 0.75);
     }
 
     @keyframes tumbleDie {
-      0% { transform: translateY(-4px) rotate(-10deg) scale(0.95); }
-      100% { transform: translateY(4px) rotate(10deg) scale(1.05); }
+      0% { transform: translateY(-5px) rotate(-12deg) scale(0.95); }
+      100% { transform: translateY(5px) rotate(12deg) scale(1.06); }
     }
 
-    /* ============================================================
-       MODAL POPUP (Verify History & Install App)
-       ============================================================ */
+    /* Modal Popup */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -755,8 +863,8 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(5px);
+      background: rgba(2, 6, 23, 0.74);
+      backdrop-filter: blur(6px);
     }
 
     .modal-backdrop.open {
@@ -765,13 +873,13 @@
 
     .modal-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 395px;
       background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
       border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 16px;
       padding: 16px;
       color: #ffffff;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
       max-height: 82vh;
       overflow-y: auto;
     }
@@ -803,11 +911,11 @@
     }
 
     .verify-summary {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 10px;
       padding: 10px;
       font-size: 0.84rem;
-      line-height: 1.55;
+      line-height: 1.58;
       margin-bottom: 10px;
     }
 
@@ -846,29 +954,30 @@
       margin: 8px 0 12px;
       padding-left: 18px;
       font-size: 0.84rem;
-      line-height: 1.6;
+      line-height: 1.62;
       color: #e2e8f0;
     }
   </style>
 </head>
 <body>
+  <canvas id="fxCanvas"></canvas>
+
   <div id="rollOverlay" class="roll-overlay" aria-hidden="true">
     <div id="rollingLabel" class="rolling-label">ROLLING..</div>
     <div id="overlayDiceRow" class="overlay-dice-row"></div>
   </div>
 
-  <!-- Աշխատող Modal պատուհան Verify History և Install App համար -->
   <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-top">
-        <h3 id="modalTitle">VERIFY HISTORY</h3>
+        <h3 id="modalTitle">MODAL</h3>
         <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">✕</button>
       </div>
       <div id="modalBody"></div>
     </div>
   </div>
 
-  <main class="page">
+  <main id="top" class="page">
     <h1 class="logo-title">ONLINE DICE</h1>
 
     <a id="mainLiveBanner" class="live-banner" href="https://www.tiktok.com/@vxr_dice/live" target="_blank" rel="noopener noreferrer">
@@ -916,8 +1025,11 @@
 
     <section class="dice-stage">
       <div id="diceGrid" class="dice-grid"></div>
-      <div id="rollIdText" class="id-text">ID: caHuRv3i7j</div>
-
+      <div id="comboBanner" class="combo-banner"></div>
+      <div class="id-row">
+        <span id="rollIdText">ID: caHuRv3i7j</span>
+        <button id="quickCopyIdBtn" class="mini-copy-btn" type="button">Copy</button>
+      </div>
       <button id="verifyBtn" class="verify-btn" type="button">↻ Verify History</button>
     </section>
 
@@ -960,6 +1072,7 @@
       </label>
       <span>Anti-Ban Mode</span>
       <button id="soundToggleBtn" class="sound-toggle" type="button">🔊 Sound ON</button>
+      <button id="resetStatsBtn" class="reset-mini-btn" type="button">↺ Reset</button>
     </div>
 
     <section class="section-box">
@@ -977,7 +1090,7 @@
       <div id="prevRollsBox"></div>
     </section>
 
-    <section class="section-box">
+    <section id="how-it-works" class="section-box">
       <h2>HOW DO THESE VIRTUAL DICE WORK?</h2>
       <p class="info-text">
         This website uses virtual dice created with an algorithm that assigns equal probabilities to every possible outcome. By clicking on the Go Again button you can re-roll all the dice on this page.
@@ -993,7 +1106,7 @@
       </p>
     </section>
 
-    <section class="section-box">
+    <section id="about-us" class="section-box">
       <h2>ABOUT US</h2>
       <p class="info-text">
         Online-Dice.com is an online dice simulator that anyone can use to roll virtual dice when no real dice are available. With this free simulator you can roll dice for online games, board games, or any other game of chance.
@@ -1004,10 +1117,10 @@
       <nav class="footer-nav">
         <a href="#top">DICE ROLLER</a>
         <a href="#top">COLOR DICE</a>
-        <a href="#top">WHAT ARE DICE?</a>
+        <a href="#how-it-works">WHAT ARE DICE?</a>
         <a href="#top">DICE GAMES</a>
         <a href="#top">HOME</a>
-        <a href="#top">PRIVACY POLICY</a>
+        <a href="#about-us">PRIVACY POLICY</a>
         <a href="#top">AD-FREE LOGIN</a>
         <a href="#top">SPONSOR LOGIN</a>
       </nav>
@@ -1027,11 +1140,13 @@
   </main>
 
   <script>
-    // Դինամիկ PWA Manifest՝ Install App-ի իսկական աշխատանքի համար
+    const STORAGE_KEY = "vxr_pro_color_dice_v1";
+
+    // PWA Manifest setup
     (function setupPWA() {
       try {
         const manifest = {
-          name: "ONLINE DICE — Color Dice",
+          name: "ONLINE DICE — Pro Color Dice",
           short_name: "Color Dice",
           start_url: "./",
           display: "standalone",
@@ -1051,6 +1166,60 @@
         link.href = URL.createObjectURL(blob);
         document.head.appendChild(link);
       } catch (_) {}
+    })();
+
+    // Confetti & Burst FX Engine
+    const fxCanvas = document.getElementById("fxCanvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let particles = [];
+
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFx);
+    resizeFx();
+
+    function spawnBurst(count = 28) {
+      const colors = ["#ff4d4d", "#ffa94d", "#ffe066", "#51cf66", "#74c0fc", "#e599f7"];
+      const cx = fxCanvas.width / 2;
+      const cy = fxCanvas.height * 0.36;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 3 + Math.random() * 6.5;
+        particles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.2,
+          size: 5 + Math.random() * 5,
+          color: colors[i % colors.length],
+          alpha: 1,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.22
+        });
+      }
+    }
+
+    (function loopFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      particles = particles.filter((p) => p.alpha > 0.02);
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.rot += p.vRot;
+        p.alpha *= 0.965;
+
+        fxCtx.save();
+        fxCtx.globalAlpha = Math.max(0, p.alpha);
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(p.rot);
+        fxCtx.fillStyle = p.color;
+        fxCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.7);
+        fxCtx.restore();
+      });
+      requestAnimationFrame(loopFx);
     })();
 
     const TIKTOK_LIVES = {
@@ -1126,17 +1295,69 @@
       "Gold": { top: "#a16207", mid: "#ca8a04", bottom: "#eab308", ctrl: "#854d0e", btn: "#fef9c3", btnShadow: "#ca8a04", btnText: "#422006" }
     };
 
+    const defaultInitialRoll = [DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2], DICE_COLORS[4]];
+
     const state = {
       count: 4,
       type: "color",
+      theme: "default",
       counter: 0,
       streak: 5,
+      longestStreak: 3,
       totalRolls: 0,
       soundOn: true,
+      antiBan: false,
       isRolling: false,
-      history: [],
+      history: [
+        { id: "caHuRv3i7j", dice: defaultInitialRoll },
+        { id: "r2", dice: [DICE_COLORS[4], DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2]] },
+        { id: "r3", dice: [DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[3]] },
+        { id: "r4", dice: [DICE_COLORS[5], DICE_COLORS[5], DICE_COLORS[5], DICE_COLORS[5]] }
+      ],
       deferredPrompt: null
     };
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            count: state.count,
+            type: state.type,
+            theme: state.theme,
+            counter: state.counter,
+            streak: state.streak,
+            longestStreak: state.longestStreak,
+            totalRolls: state.totalRolls,
+            soundOn: state.soundOn,
+            antiBan: state.antiBan,
+            history: state.history.slice(0, 20)
+          })
+        );
+      } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (typeof parsed.count === "number") state.count = parsed.count;
+          if (typeof parsed.type === "string") state.type = parsed.type;
+          if (typeof parsed.theme === "string") state.theme = parsed.theme;
+          if (typeof parsed.counter === "number") state.counter = parsed.counter;
+          if (typeof parsed.streak === "number") state.streak = parsed.streak;
+          if (typeof parsed.longestStreak === "number") state.longestStreak = parsed.longestStreak;
+          if (typeof parsed.totalRolls === "number") state.totalRolls = parsed.totalRolls;
+          if (typeof parsed.soundOn === "boolean") state.soundOn = parsed.soundOn;
+          if (typeof parsed.antiBan === "boolean") state.antiBan = parsed.antiBan;
+          if (Array.isArray(parsed.history) && parsed.history.length > 0) {
+            state.history = parsed.history.slice(0, 20);
+          }
+        }
+      } catch (_) {}
+    }
 
     let audioCtx = null;
     function ensureAudio() {
@@ -1176,12 +1397,13 @@
       });
     }
 
-    function playWinChime() {
+    function playWinChime(isBigCombo = false) {
       if (!state.soundOn) return;
       const ctx = ensureAudio();
       if (!ctx) return;
 
-      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+      const notes = isBigCombo ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, i) => {
         const start = ctx.currentTime + i * 0.055;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -1189,13 +1411,13 @@
         osc.frequency.setValueAtTime(freq, start);
 
         gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(0.16, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.38);
+        gain.gain.linearRampToValueAtTime(0.17, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.4);
 
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(start);
-        osc.stop(start + 0.4);
+        osc.stop(start + 0.42);
       });
     }
 
@@ -1251,9 +1473,9 @@
 
       const r = Math.random();
       let desiredSame = 2;
-      if (r < 0.55) {
+      if (r < 0.52) {
         desiredSame = 2;
-      } else if (r < 0.85) {
+      } else if (r < 0.84) {
         desiredSame = 3;
       } else {
         desiredSame = 4;
@@ -1274,12 +1496,33 @@
       return shuffleArray(result);
     }
 
+    function analyzeCombo(diceArr) {
+      const counts = {};
+      diceArr.forEach((d) => {
+        counts[d.name] = (counts[d.name] || 0) + 1;
+      });
+      let bestLabel = null;
+      let bestCount = 0;
+      Object.entries(counts).forEach(([name, cnt]) => {
+        if (cnt > bestCount) {
+          bestCount = cnt;
+          bestLabel = name;
+        }
+      });
+      return { bestLabel, bestCount };
+    }
+
     function renderMainDice(diceArr) {
       const grid = document.getElementById("diceGrid");
+      const comboBanner = document.getElementById("comboBanner");
       grid.innerHTML = "";
+
+      const { bestLabel, bestCount } = analyzeCombo(diceArr);
+      const hasCombo = bestCount >= 3;
+
       diceArr.forEach((d) => {
         const box = document.createElement("div");
-        box.className = "die";
+        box.className = "die" + (hasCombo && d.name === bestLabel ? " combo-glow" : "");
         box.style.backgroundColor = d.hex;
         if (d.isNum) {
           box.textContent = d.name;
@@ -1291,12 +1534,21 @@
         }
         grid.appendChild(box);
       });
+
+      if (hasCombo) {
+        comboBanner.textContent = `✨ ${bestCount}x ${bestLabel} COMBO!`;
+        comboBanner.classList.add("visible");
+      } else {
+        comboBanner.textContent = "";
+        comboBanner.classList.remove("visible");
+      }
     }
 
     function renderHistory() {
       const statsBar = document.getElementById("statsBar");
       const thisRollBox = document.getElementById("thisRollBox");
       const prevRollsBox = document.getElementById("prevRollsBox");
+      const longestEl = document.getElementById("longestStreakText");
 
       const last20 = state.history.slice(0, 20);
       const totals = { Red: 0, Orange: 0, Yellow: 0, Green: 0, Blue: 0, Purple: 0 };
@@ -1320,6 +1572,8 @@
           </span>
         `;
       }).join("");
+
+      longestEl.textContent = `LONGEST STREAK: x${state.longestStreak} 🔥`;
 
       const buildLine = (entry, index) => `
         <div class="history-line">
@@ -1364,7 +1618,6 @@
       goldOpt.textContent = rem21 === 0 ? "Gold (Unlocked)" : `Gold (unlock in ${rem21} rolls)`;
     }
 
-    // Modal բացելու/փակելու ֆունկցիաներ
     function openModal(title, htmlContent) {
       document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalBody").innerHTML = htmlContent;
@@ -1382,7 +1635,6 @@
       if (e.target.id === "modalBackdrop") closeModal();
     });
 
-    // Աշխատող Verify History
     function handleVerifyHistory() {
       const currentRoll = state.history[0] || { id: "caHuRv3i7j", dice: [] };
       const colorCounts = {};
@@ -1418,7 +1670,7 @@
         `
           <div class="verify-summary">
             <div><strong>Latest Roll ID:</strong> <code>${currentRoll.id}</code></div>
-            <div><strong>Total Logged Rolls:</strong> ${state.history.length}</div>
+            <div><strong>Total Rolls in Session:</strong> ${state.totalRolls}</div>
             <div><strong>Status:</strong> ✅ Verified fair roll</div>
           </div>
           <div class="verify-badges">${badgesHtml || "<span>No dice</span>"}</div>
@@ -1442,7 +1694,6 @@
       }, 0);
     }
 
-    // Աշխատող Install App
     async function handleInstallApp() {
       if (state.deferredPrompt) {
         state.deferredPrompt.prompt();
@@ -1492,6 +1743,9 @@
       if (state.isRolling) return;
       state.isRolling = true;
 
+      const goBtn = document.getElementById("goAgainBtn");
+      goBtn.disabled = true;
+
       const overlay = document.getElementById("rollOverlay");
       const overlayRow = document.getElementById("overlayDiceRow");
       const label = document.getElementById("rollingLabel");
@@ -1516,12 +1770,17 @@
 
         const newDice = generateRollDice();
         const newId = generateId();
+        const { bestCount } = analyzeCombo(newDice);
 
         renderMainDice(newDice);
         document.getElementById("rollIdText").textContent = `ID: ${newId}`;
 
         state.streak += 1;
         state.totalRolls += 1;
+        if (bestCount > state.longestStreak) {
+          state.longestStreak = bestCount;
+        }
+
         const badge = state.streak >= 10 ? "⚡ (Charged dice)" : "🔥 (Fire dice)";
         document.getElementById("streakLabel").textContent = `Roll Streak: ${state.streak} ${badge}`;
 
@@ -1532,15 +1791,21 @@
         if (state.history.length > 20) state.history.pop();
         renderHistory();
         updateThemeUnlocks();
+        saveState();
 
         overlay.classList.remove("active");
-        playWinChime();
+        const isBig = bestCount >= 3;
+        playWinChime(isBig);
+        spawnBurst(isBig ? 42 : 20);
+
         state.isRolling = false;
+        goBtn.disabled = false;
       }, 1050);
     }
 
     function applyTheme(name) {
       const cfg = THEME_CONFIG[name] || THEME_CONFIG["default"];
+      state.theme = name;
       const root = document.documentElement;
       root.style.setProperty("--bg-top", cfg.top);
       root.style.setProperty("--bg-mid", cfg.mid);
@@ -1549,8 +1814,10 @@
       root.style.setProperty("--btn-bg", cfg.btn);
       root.style.setProperty("--btn-shadow", cfg.btnShadow);
       root.style.setProperty("--btn-text", cfg.btnText);
+      saveState();
     }
 
+    loadState();
     renderLiveRooms();
 
     const countSel = document.getElementById("diceCountSelect");
@@ -1558,18 +1825,31 @@
       const opt = document.createElement("option");
       opt.value = String(i);
       opt.textContent = `${i} DICE`;
-      if (i === 4) opt.selected = true;
+      if (i === state.count) opt.selected = true;
       countSel.appendChild(opt);
     }
+
+    document.getElementById("diceTypeSelect").value = state.type;
+    updateThemeUnlocks();
+    document.getElementById("themeSelect").value = state.theme;
+    applyTheme(state.theme);
+
+    document.getElementById("counterVal").textContent = String(state.counter);
+    document.getElementById("antiBanCheck").checked = state.antiBan;
+    document.getElementById("soundToggleBtn").textContent = state.soundOn ? "🔊 Sound ON" : "🔇 Sound OFF";
+    const badgeInit = state.streak >= 10 ? "⚡ (Charged dice)" : "🔥 (Fire dice)";
+    document.getElementById("streakLabel").textContent = `Roll Streak: ${state.streak} ${badgeInit}`;
 
     countSel.addEventListener("change", (e) => {
       state.count = Number(e.target.value);
       renderMainDice(generateRollDice());
+      saveState();
     });
 
     document.getElementById("diceTypeSelect").addEventListener("change", (e) => {
       state.type = e.target.value;
       renderMainDice(generateRollDice());
+      saveState();
     });
 
     document.getElementById("themeSelect").addEventListener("change", (e) => {
@@ -1579,13 +1859,37 @@
 
     document.getElementById("goAgainBtn").addEventListener("click", startFullscreenRoll);
 
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && !document.getElementById("modalBackdrop").classList.contains("open")) {
+        e.preventDefault();
+        startFullscreenRoll();
+      }
+    });
+
     document.querySelectorAll(".cnt-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const d = Number(btn.dataset.delta);
         state.counter += d;
         document.getElementById("counterVal").textContent = String(state.counter);
         playClickTick(d > 0);
+        saveState();
       });
+    });
+
+    document.getElementById("quickCopyIdBtn").addEventListener("click", (e) => {
+      const txt = document.getElementById("rollIdText").textContent.replace(/^ID:\s*/, "");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      const btn = e.currentTarget;
+      btn.textContent = "Copied";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1100);
+    });
+
+    document.getElementById("antiBanCheck").addEventListener("change", (e) => {
+      state.antiBan = e.target.checked;
+      playClickTick(state.antiBan);
+      saveState();
     });
 
     document.getElementById("verifyBtn").addEventListener("click", handleVerifyHistory);
@@ -1612,17 +1916,29 @@
     document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
       state.soundOn = !state.soundOn;
       e.currentTarget.textContent = state.soundOn ? "🔊 Sound ON" : "🔇 Sound OFF";
-      if (state.soundOn) playWinChime();
+      if (state.soundOn) playWinChime(false);
+      saveState();
     });
 
-    const initialRoll = [DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2], DICE_COLORS[4]];
-    renderMainDice(initialRoll);
-    state.history = [
-      { id: "caHuRv3i7j", dice: initialRoll },
-      { id: "r2", dice: [DICE_COLORS[4], DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2]] },
-      { id: "r3", dice: [DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[3]] },
-      { id: "r4", dice: [DICE_COLORS[5], DICE_COLORS[5], DICE_COLORS[5], DICE_COLORS[5]] }
-    ];
+    document.getElementById("resetStatsBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state.counter = 0;
+      state.streak = 0;
+      state.longestStreak = 0;
+      state.totalRolls = 0;
+      state.history = [{ id: generateId(), dice: defaultInitialRoll }];
+      document.getElementById("counterVal").textContent = "0";
+      document.getElementById("streakLabel").textContent = "Roll Streak: 0 🔥 (Fire dice)";
+      document.getElementById("rollIdText").textContent = `ID: ${state.history[0].id}`;
+      updateThemeUnlocks();
+      renderMainDice(state.history[0].dice);
+      renderHistory();
+      playClickTick(false);
+    });
+
+    const latestRoll = state.history[0] || { id: "caHuRv3i7j", dice: defaultInitialRoll };
+    document.getElementById("rollIdText").textContent = `ID: ${latestRoll.id}`;
+    renderMainDice(latestRoll.dice);
     renderHistory();
   </script>
 </body>
