@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1678ed">
+<title>Onyx Color Dice</title>
+<style>
+:root{--blue:#1678ed;--blue2:#0758c8;--ink:#10213d;--muted:#60718c;--panel:#fff;--line:#dce8f8;--bg:#edf5ff;--shadow:0 18px 50px #164b8917}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#d8ebff 0,transparent 30%),radial-gradient(circle at 90% 80%,#dceaff 0,transparent 28%),var(--bg)}
+button,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:28px 22px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#3da0ff,#0758c8);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 8px 20px #1678ed44}.brand h1{font-size:20px;margin:0;letter-spacing:.2px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{background:#e0efff;color:#0758c8;border:1px solid #c7e0ff;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800}
+.hero{text-align:center;padding:20px 10px 26px}.eyebrow{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:10px 0;color:#102d57}.hero p{margin:0;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.main-card{padding:24px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field label{display:block;font-size:11px;font-weight:900;letter-spacing:.7px;color:#6b7d98;text-transform:uppercase;margin:0 0 8px}.field select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;color:#16345c;background:#f8fbff;font-weight:750;outline:none}.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1678ed18}
+.dice-area{min-height:270px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:16px;padding:28px 8px}.die{width:clamp(78px,13vw,112px);aspect-ratio:1;border-radius:22px;border:7px solid #fff;box-shadow:0 8px 24px #142d4a20, inset 0 -5px 0 #00000012;display:grid;place-items:center;position:relative;transition:transform .18s}.die.rolling{animation:bounce .55s ease-in-out infinite alternate}.pip{width:18%;aspect-ratio:1;background:white;border-radius:50%;box-shadow:0 1px 3px #0003}.die .num{position:absolute;right:8px;bottom:5px;color:#ffffffd9;font-size:11px;font-weight:900;text-shadow:0 1px 3px #0006}
+@keyframes bounce{from{transform:rotate(-8deg) translateY(-5px)}to{transform:rotate(8deg) translateY(5px)}}
+.roll-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.roll{border:0;border-radius:14px;padding:15px 36px;background:linear-gradient(135deg,#248fff,#0759cf);color:white;font-size:15px;font-weight:950;letter-spacing:.7px;box-shadow:0 9px 22px #1678ed44}.roll:hover{filter:brightness(1.06);transform:translateY(-1px)}.secondary{border:1px solid var(--line);background:#f6faff;color:#345276;border-radius:14px;padding:14px 18px;font-weight:800}.status{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0;min-height:18px}
+.side{padding:20px}.side h3{font-size:14px;margin:0 0 15px}.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.swatch{height:42px;border-radius:12px;border:3px solid white;box-shadow:0 0 0 1px #dce6f2;position:relative}.swatch.active{outline:3px solid #1678ed;outline-offset:2px}.swatch:after{content:"✓";position:absolute;inset:0;display:none;place-items:center;color:white;font-weight:1000;text-shadow:0 1px 3px #0008}.swatch.active:after{display:grid}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:13px 0 20px}.side-divider{height:1px;background:var(--line);margin:18px 0}.history-head{display:flex;justify-content:space-between;align-items:center}.clear{border:0;background:transparent;color:#6b7d98;font-size:11px;font-weight:800}.history{display:flex;flex-direction:column;gap:9px;max-height:245px;overflow:auto}.history-item{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;background:#f7faff;border:1px solid #e8f0fb;border-radius:11px}.mini-dice{display:flex;gap:5px}.mini{width:15px;height:15px;border-radius:5px;border:1px solid #00000012}.history-time{font-size:10px;color:#8493a9}.empty{font-size:12px;color:#8998ad;text-align:center;padding:18px 0}
+.footer{text-align:center;color:#8a9bb2;font-size:11px;margin-top:20px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.side{order:2}.top{margin-bottom:10px}.app{padding:18px 13px 30px}.main-card{padding:17px}.controls{gap:8px}.field select{padding:0 7px;font-size:12px}.dice-area{min-height:230px}.pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">🎲</div><div><h1>ONYX COLOR DICE</h1><p>Live color dice roller</p></div></div>
+    <div class="pill">● READY TO ROLL</div>
+  </header>
+  <section class="hero"><div class="eyebrow">Color Dice • Live Edition</div><h2>ROLL YOUR COLORS</h2><p>Choose your dice, pick your colors and roll.</p></section>
+  <div class="layout">
+    <main class="card main-card">
+      <div class="controls">
+        <div class="field"><label for="count">Dice amount</label><select id="count"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></div>
+        <div class="field"><label for="mode">Dice style</label><select id="mode"><option value="color" selected>Color dice</option><option value="number">Number dice</option><option value="mixed">Color + number</option></select></div>
+        <div class="field"><label for="palette">Color set</label><select id="palette"><option value="classic" selected>Classic</option><option value="bright">Bright</option><option value="pastel">Pastel</option><option value="dark">Neon</option></select></div>
+      </div>
+      <div class="dice-area" id="diceArea" aria-live="polite"></div>
+      <div class="roll-row"><button class="roll" id="rollBtn">🎲 ROLL DICE</button><button class="secondary" id="resetBtn">Reset</button></div>
+      <p class="status" id="status">Ready! Press ROLL DICE to start.</p>
+    </main>
+    <aside class="card side">
+      <h3>Color palette</h3><div class="palette" id="paletteView"></div>
+      <p class="hint">The selected color set controls the colors that can appear when you roll.</p>
+      <div class="side-divider"></div>
+      <div class="history-head"><h3>Recent rolls</h3><button class="clear" id="clearBtn">CLEAR</button></div>
+      <div class="history" id="history"><div class="empty">Your rolls will appear here.</div></div>
+    </aside>
+  </div>
+  <div class="footer">ONYX COLOR DICE · Made for your live stream</div>
+</div>
+<script>
+const sets={
+ classic:[['Red','#f01818'],['Orange','#ff970d'],['Yellow','#ffd51d'],['Green','#18b95b'],['Blue','#1685ed'],['Purple','#922bd0']],
+ bright:[['Red','#ff1744'],['Orange','#ff6d00'],['Yellow','#ffea00'],['Lime','#76ff03'],['Cyan','#00e5ff'],['Pink','#f500a8']],
+ pastel:[['Rose','#f6a6b7'],['Peach','#ffc39a'],['Lemon','#f8e69a'],['Mint','#a7e8c1'],['Sky','#a9d9f7'],['Lilac','#c9b3ef']],
+ dark:[['Red','#ff334f'],['Orange','#ff8c32'],['Yellow','#f6e34a'],['Green','#3bea91'],['Blue','#38a5ff'],['Purple','#c36bff']]
+};
+const $=id=>document.getElementById(id);let history=[];
+function palette(){return sets[$('palette').value]}
+function renderPalette(){ $('paletteView').innerHTML=palette().map(([name,color])=>`<div class="swatch" title="${name}" style="background:${color}"></div>`).join('')}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function drawDice(values,rolling=false){
+ $('diceArea').innerHTML=values.map((v,i)=>{let [name,color]=v;let mode=$('mode').value;let face=mode==='number'?String(i+1):mode==='mixed'?name:name;return `<div class="die ${rolling?'rolling':''}" style="background:${color}" title="${name}"><span class="pip"></span>${mode!=='color'?`<span class="num">${face}</span>`:''}</div>`}).join('');
+}
+function saveHistory(values){history.unshift({values,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})});history=history.slice(0,12);renderHistory()}
+function renderHistory(){ $('history').innerHTML=history.length?history.map(item=>`<div class="history-item"><div class="mini-dice">${item.values.map(v=>`<span class="mini" style="background:${v[1]}" title="${v[0]}"></span>`).join('')}</div><span class="history-time">${item.time}</span></div>`).join(''):'<div class="empty">Your rolls will appear here.</div>'}
+function roll(){let n=Number($('count').value),vals=Array.from({length:n},()=>pick(palette()));$('rollBtn').disabled=true;$('status').textContent='Rolling...';let ticks=0;let timer=setInterval(()=>{drawDice(Array.from({length:n},()=>pick(palette())),true);ticks++;if(ticks>=7){clearInterval(timer);drawDice(vals);saveHistory(vals);$('status').textContent='Result: '+vals.map(v=>v[0]).join(' · ');$('rollBtn').disabled=false}},90)}
+$('rollBtn').addEventListener('click',roll);
+$('resetBtn').addEventListener('click',()=>{$('diceArea').innerHTML='';$('status').textContent='Ready! Press ROLL DICE to start.'});
+$('clearBtn').addEventListener('click',()=>{history=[];renderHistory()});
+$('palette').addEventListener('change',renderPalette);
+$('count').addEventListener('change',()=>{$('status').textContent='Dice amount updated. Press ROLL DICE.'});
+renderPalette();drawDice(Array.from({length:4},()=>palette()[0]));
+</script>
+</body>
+</html>
