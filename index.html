@@ -1,75 +1,790 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="hy">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1678ed">
-<title>Onyx Color Dice</title>
-<style>
-:root{--blue:#1678ed;--blue2:#0758c8;--ink:#10213d;--muted:#60718c;--panel:#fff;--line:#dce8f8;--bg:#edf5ff;--shadow:0 18px 50px #164b8917}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#d8ebff 0,transparent 30%),radial-gradient(circle at 90% 80%,#dceaff 0,transparent 28%),var(--bg)}
-button,select{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;padding:28px 22px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#3da0ff,#0758c8);display:grid;place-items:center;color:white;font-size:25px;box-shadow:0 8px 20px #1678ed44}.brand h1{font-size:20px;margin:0;letter-spacing:.2px}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}.pill{background:#e0efff;color:#0758c8;border:1px solid #c7e0ff;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800}
-.hero{text-align:center;padding:20px 10px 26px}.eyebrow{color:var(--blue);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:10px 0;color:#102d57}.hero p{margin:0;color:var(--muted);font-size:14px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}.main-card{padding:24px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.field label{display:block;font-size:11px;font-weight:900;letter-spacing:.7px;color:#6b7d98;text-transform:uppercase;margin:0 0 8px}.field select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;color:#16345c;background:#f8fbff;font-weight:750;outline:none}.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1678ed18}
-.dice-area{min-height:270px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:16px;padding:28px 8px}.die{width:clamp(78px,13vw,112px);aspect-ratio:1;border-radius:22px;border:7px solid #fff;box-shadow:0 8px 24px #142d4a20, inset 0 -5px 0 #00000012;display:grid;place-items:center;position:relative;transition:transform .18s}.die.rolling{animation:bounce .55s ease-in-out infinite alternate}.pip{width:18%;aspect-ratio:1;background:white;border-radius:50%;box-shadow:0 1px 3px #0003}.die .num{position:absolute;right:8px;bottom:5px;color:#ffffffd9;font-size:11px;font-weight:900;text-shadow:0 1px 3px #0006}
-@keyframes bounce{from{transform:rotate(-8deg) translateY(-5px)}to{transform:rotate(8deg) translateY(5px)}}
-.roll-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.roll{border:0;border-radius:14px;padding:15px 36px;background:linear-gradient(135deg,#248fff,#0759cf);color:white;font-size:15px;font-weight:950;letter-spacing:.7px;box-shadow:0 9px 22px #1678ed44}.roll:hover{filter:brightness(1.06);transform:translateY(-1px)}.secondary{border:1px solid var(--line);background:#f6faff;color:#345276;border-radius:14px;padding:14px 18px;font-weight:800}.status{text-align:center;color:var(--muted);font-size:12px;margin:14px 0 0;min-height:18px}
-.side{padding:20px}.side h3{font-size:14px;margin:0 0 15px}.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.swatch{height:42px;border-radius:12px;border:3px solid white;box-shadow:0 0 0 1px #dce6f2;position:relative}.swatch.active{outline:3px solid #1678ed;outline-offset:2px}.swatch:after{content:"✓";position:absolute;inset:0;display:none;place-items:center;color:white;font-weight:1000;text-shadow:0 1px 3px #0008}.swatch.active:after{display:grid}.hint{font-size:11px;color:var(--muted);line-height:1.5;margin:13px 0 20px}.side-divider{height:1px;background:var(--line);margin:18px 0}.history-head{display:flex;justify-content:space-between;align-items:center}.clear{border:0;background:transparent;color:#6b7d98;font-size:11px;font-weight:800}.history{display:flex;flex-direction:column;gap:9px;max-height:245px;overflow:auto}.history-item{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;background:#f7faff;border:1px solid #e8f0fb;border-radius:11px}.mini-dice{display:flex;gap:5px}.mini{width:15px;height:15px;border-radius:5px;border:1px solid #00000012}.history-time{font-size:10px;color:#8493a9}.empty{font-size:12px;color:#8998ad;text-align:center;padding:18px 0}
-.footer{text-align:center;color:#8a9bb2;font-size:11px;margin-top:20px}
-@media(max-width:780px){.layout{grid-template-columns:1fr}.side{order:2}.top{margin-bottom:10px}.app{padding:18px 13px 30px}.main-card{padding:17px}.controls{gap:8px}.field select{padding:0 7px;font-size:12px}.dice-area{min-height:230px}.pill{display:none}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONLINE DICE — Color Dice</title>
+  <style>
+    :root {
+      --bg-top: #161b33;
+      --bg-mid: #281946;
+      --bg-low: #133844;
+      --accent-glow: rgba(255, 196, 61, 0.22);
+      --panel-bg: rgba(18, 22, 42, 0.78);
+      --panel-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f7f9ff;
+      --text-muted: #b8c2df;
+      --go-btn: #f5b727;
+      --go-btn-dark: #c98a07;
+      --go-text: #1b1608;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 94, 138, 0.34), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(34, 211, 238, 0.32), transparent 45%),
+        radial-gradient(circle at 72% 78%, rgba(250, 204, 21, 0.24), transparent 46%),
+        linear-gradient(155deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-low) 100%);
+      background-attachment: fixed;
+      transition: background 0.45s ease;
+      display: flex;
+      justify-content: center;
+      padding: 12px 10px 48px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-brand {
+      text-align: center;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--panel-border);
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      font-size: 1.15rem;
+      color: #ffd859;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .selectors-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: 6px;
+    }
+
+    select.ctrl-select {
+      width: 100%;
+      padding: 9px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(14, 18, 36, 0.88);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .dice-stage {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 0 24px var(--accent-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .die {
+      width: 66px;
+      height: 66px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.32),
+        0 6px 14px rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s ease, background-color 0.16s ease;
+    }
+
+    .die.rolling {
+      animation: dieShake 0.16s infinite alternate ease-in-out;
+    }
+
+    @keyframes dieShake {
+      0% { transform: rotate(-9deg) scale(0.96); }
+      100% { transform: rotate(9deg) scale(1.04); }
+    }
+
+    .pip {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .roll-id {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      letter-spacing: 0.6px;
+      font-family: monospace;
+    }
+
+    .warn-banner {
+      background: rgba(255, 193, 7, 0.16);
+      border: 1px solid rgba(255, 193, 7, 0.55);
+      color: #ffe28a;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .go-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #ffd15c 0%, var(--go-btn) 100%);
+      color: var(--go-text);
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--go-btn-dark), 0 10px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.08s ease;
+    }
+
+    .go-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--go-btn-dark), 0 5px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .counter-panel {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .counter-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .adj-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .adj-btn:active {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .score-val {
+      text-align: center;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #ffd859;
+    }
+
+    .streak-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .colors-info-box {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .palette-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .antiban-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(255, 255, 255, 0.25);
+      transition: 0.25s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.25s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #ef4444;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    .history-card {
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .history-card h3 {
+      margin: 0 0 10px;
+      font-size: 0.92rem;
+      text-align: center;
+      letter-spacing: 0.8px;
+      color: #ffd859;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .stat-cell {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .roll-log {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .roll-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+    }
+
+    .mini-dots {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .mini-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .sound-btn {
+      margin-left: auto;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-<div class="app">
-  <header class="top">
-    <div class="brand"><div class="logo">🎲</div><div><h1>ONYX COLOR DICE</h1><p>Live color dice roller</p></div></div>
-    <div class="pill">● READY TO ROLL</div>
-  </header>
-  <section class="hero"><div class="eyebrow">Color Dice • Live Edition</div><h2>ROLL YOUR COLORS</h2><p>Choose your dice, pick your colors and roll.</p></section>
-  <div class="layout">
-    <main class="card main-card">
-      <div class="controls">
-        <div class="field"><label for="count">Dice amount</label><select id="count"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option><option>10</option></select></div>
-        <div class="field"><label for="mode">Dice style</label><select id="mode"><option value="color" selected>Color dice</option><option value="number">Number dice</option><option value="mixed">Color + number</option></select></div>
-        <div class="field"><label for="palette">Color set</label><select id="palette"><option value="classic" selected>Classic</option><option value="bright">Bright</option><option value="pastel">Pastel</option><option value="dark">Neon</option></select></div>
+  <div class="app">
+    <div class="top-brand">ONLINE DICE</div>
+
+    <div class="selectors-bar">
+      <select id="diceCountSelect" class="ctrl-select" aria-label="Dice count"></select>
+      <select id="diceTypeSelect" class="ctrl-select" aria-label="Dice type">
+        <option value="color" selected>Color Dice</option>
+        <option value="4">4-sided</option>
+        <option value="6">6-sided</option>
+        <option value="8">8-sided</option>
+        <option value="10">10-sided</option>
+        <option value="12">12-sided</option>
+        <option value="20">20-sided</option>
+        <option value="perya">Perya Dice</option>
+      </select>
+      <select id="themeSelect" class="ctrl-select" aria-label="Theme">
+        <option value="mosaic-sunset" selected>Mosaic Sunset</option>
+        <option value="neon-cyber">Neon Cyber</option>
+        <option value="emerald-reef">Emerald Reef</option>
+        <option value="berry-prism">Berry Prism</option>
+        <option value="amber-dune">Amber Dune</option>
+        <option value="mint-indigo">Mint Indigo</option>
+        <option value="crimson-teal">Crimson Teal</option>
+        <option value="violet-lime">Violet Lime</option>
+      </select>
+    </div>
+
+    <div class="dice-stage">
+      <div id="diceGrid" class="dice-grid"></div>
+      <div id="rollId" class="roll-id">ID: caHuRv3i7j</div>
+    </div>
+
+    <div class="warn-banner">
+      ⚠️ Զգուշացում․ հնարավոր խաբեբայություններից զերծ մնացեք ստուգելով գլորման ID-ն և հաշվիչը։
+    </div>
+
+    <button id="goBtn" class="go-btn">GO AGAIN !</button>
+
+    <div class="counter-panel">
+      <div class="counter-row">
+        <button class="adj-btn" data-delta="-1">-1</button>
+        <button class="adj-btn" data-delta="-10">-10</button>
+        <div id="scoreVal" class="score-val">0</div>
+        <button class="adj-btn" data-delta="10">+10</button>
+        <button class="adj-btn" data-delta="1">+1</button>
       </div>
-      <div class="dice-area" id="diceArea" aria-live="polite"></div>
-      <div class="roll-row"><button class="roll" id="rollBtn">🎲 ROLL DICE</button><button class="secondary" id="resetBtn">Reset</button></div>
-      <p class="status" id="status">Ready! Press ROLL DICE to start.</p>
-    </main>
-    <aside class="card side">
-      <h3>Color palette</h3><div class="palette" id="paletteView"></div>
-      <p class="hint">The selected color set controls the colors that can appear when you roll.</p>
-      <div class="side-divider"></div>
-      <div class="history-head"><h3>Recent rolls</h3><button class="clear" id="clearBtn">CLEAR</button></div>
-      <div class="history" id="history"><div class="empty">Your rolls will appear here.</div></div>
-    </aside>
+      <div id="streakText" class="streak-text">Roll Streak: 0 🔥 (Fire dice)</div>
+    </div>
+
+    <div class="colors-info-box">
+      <div class="palette-pills" id="palettePills"></div>
+      <div class="antiban-row">
+        <label class="switch">
+          <input type="checkbox" id="antiBanToggle" />
+          <span class="slider"></span>
+        </label>
+        <span>Anti-Ban Mode</span>
+        <button id="soundToggleBtn" class="sound-btn" type="button">🔊 Ձայնը միացված է</button>
+      </div>
+    </div>
+
+    <div class="history-card">
+      <h3>LAST 20 ROLLS</h3>
+      <div id="statsGrid" class="stats-grid"></div>
+      <div id="rollLog" class="roll-log"></div>
+    </div>
   </div>
-  <div class="footer">ONYX COLOR DICE · Made for your live stream</div>
-</div>
-<script>
-const sets={
- classic:[['Red','#f01818'],['Orange','#ff970d'],['Yellow','#ffd51d'],['Green','#18b95b'],['Blue','#1685ed'],['Purple','#922bd0']],
- bright:[['Red','#ff1744'],['Orange','#ff6d00'],['Yellow','#ffea00'],['Lime','#76ff03'],['Cyan','#00e5ff'],['Pink','#f500a8']],
- pastel:[['Rose','#f6a6b7'],['Peach','#ffc39a'],['Lemon','#f8e69a'],['Mint','#a7e8c1'],['Sky','#a9d9f7'],['Lilac','#c9b3ef']],
- dark:[['Red','#ff334f'],['Orange','#ff8c32'],['Yellow','#f6e34a'],['Green','#3bea91'],['Blue','#38a5ff'],['Purple','#c36bff']]
-};
-const $=id=>document.getElementById(id);let history=[];
-function palette(){return sets[$('palette').value]}
-function renderPalette(){ $('paletteView').innerHTML=palette().map(([name,color])=>`<div class="swatch" title="${name}" style="background:${color}"></div>`).join('')}
-function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
-function drawDice(values,rolling=false){
- $('diceArea').innerHTML=values.map((v,i)=>{let [name,color]=v;let mode=$('mode').value;let face=mode==='number'?String(i+1):mode==='mixed'?name:name;return `<div class="die ${rolling?'rolling':''}" style="background:${color}" title="${name}"><span class="pip"></span>${mode!=='color'?`<span class="num">${face}</span>`:''}</div>`}).join('');
-}
-function saveHistory(values){history.unshift({values,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'})});history=history.slice(0,12);renderHistory()}
-function renderHistory(){ $('history').innerHTML=history.length?history.map(item=>`<div class="history-item"><div class="mini-dice">${item.values.map(v=>`<span class="mini" style="background:${v[1]}" title="${v[0]}"></span>`).join('')}</div><span class="history-time">${item.time}</span></div>`).join(''):'<div class="empty">Your rolls will appear here.</div>'}
-function roll(){let n=Number($('count').value),vals=Array.from({length:n},()=>pick(palette()));$('rollBtn').disabled=true;$('status').textContent='Rolling...';let ticks=0;let timer=setInterval(()=>{drawDice(Array.from({length:n},()=>pick(palette())),true);ticks++;if(ticks>=7){clearInterval(timer);drawDice(vals);saveHistory(vals);$('status').textContent='Result: '+vals.map(v=>v[0]).join(' · ');$('rollBtn').disabled=false}},90)}
-$('rollBtn').addEventListener('click',roll);
-$('resetBtn').addEventListener('click',()=>{$('diceArea').innerHTML='';$('status').textContent='Ready! Press ROLL DICE to start.'});
-$('clearBtn').addEventListener('click',()=>{history=[];renderHistory()});
-$('palette').addEventListener('change',renderPalette);
-$('count').addEventListener('change',()=>{$('status').textContent='Dice amount updated. Press ROLL DICE.'});
-renderPalette();drawDice(Array.from({length:4},()=>palette()[0]));
-</script>
+
+  <script>
+    const DICE_COLORS = [
+      { name: "Red", hex: "#e53935" },
+      { name: "Orange", hex: "#fb8c00" },
+      { name: "Yellow", hex: "#fdd835" },
+      { name: "Green", hex: "#43a047" },
+      { name: "Blue", hex: "#1e88e5" },
+      { name: "Purple", hex: "#8e24aa" }
+    ];
+
+    // Փոխված ֆոնային գրադիենտներ՝ բազմաշերտ անկյունային ու շառավղային անցումներով
+    const THEMES = {
+      "mosaic-sunset": {
+        bg: `
+          radial-gradient(circle at 12% 14%, rgba(255, 87, 115, 0.42), transparent 40%),
+          radial-gradient(circle at 85% 22%, rgba(56, 189, 248, 0.36), transparent 44%),
+          radial-gradient(circle at 68% 78%, rgba(250, 204, 21, 0.28), transparent 46%),
+          linear-gradient(135deg, #1a1438 0%, #3b1846 48%, #0f3d4c 100%)
+        `,
+        glow: "rgba(255, 184, 77, 0.25)"
+      },
+      "neon-cyber": {
+        bg: `
+          radial-gradient(circle at 80% 15%, rgba(236, 72, 153, 0.38), transparent 42%),
+          radial-gradient(circle at 18% 70%, rgba(16, 185, 129, 0.34), transparent 45%),
+          linear-gradient(125deg, #0d1b3e 0%, #24124d 50%, #093647 100%)
+        `,
+        glow: "rgba(34, 211, 238, 0.24)"
+      },
+      "emerald-reef": {
+        bg: `
+          radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.32), transparent 40%),
+          radial-gradient(circle at 82% 68%, rgba(168, 85, 247, 0.34), transparent 45%),
+          linear-gradient(148deg, #0b3b36 0%, #162a4a 52%, #3b1c32 100%)
+        `,
+        glow: "rgba(52, 211, 153, 0.22)"
+      },
+      "berry-prism": {
+        bg: `
+          radial-gradient(circle at 75% 18%, rgba(251, 146, 60, 0.36), transparent 42%),
+          radial-gradient(circle at 22% 80%, rgba(59, 130, 246, 0.36), transparent 44%),
+          linear-gradient(160deg, #38103b 0%, #18234a 50%, #134e4a 100%)
+        `,
+        glow: "rgba(244, 114, 182, 0.25)"
+      },
+      "amber-dune": {
+        bg: `
+          radial-gradient(circle at 15% 25%, rgba(139, 92, 246, 0.36), transparent 42%),
+          radial-gradient(circle at 85% 75%, rgba(20, 184, 166, 0.34), transparent 44%),
+          linear-gradient(140deg, #3b2314 0%, #28173d 52%, #113447 100%)
+        `,
+        glow: "rgba(251, 191, 36, 0.26)"
+      },
+      "mint-indigo": {
+        bg: `
+          radial-gradient(circle at 82% 20%, rgba(244, 63, 94, 0.34), transparent 42%),
+          radial-gradient(circle at 20% 75%, rgba(234, 179, 8, 0.28), transparent 45%),
+          linear-gradient(130deg, #113a3d 0%, #1e1b4b 52%, #421938 100%)
+        `,
+        glow: "rgba(45, 212, 191, 0.24)"
+      },
+      "crimson-teal": {
+        bg: `
+          radial-gradient(circle at 18% 18%, rgba(56, 189, 248, 0.35), transparent 42%),
+          radial-gradient(circle at 80% 72%, rgba(250, 204, 21, 0.28), transparent 44%),
+          linear-gradient(142deg, #421324 0%, #152b47 50%, #0f3d36 100%)
+        `,
+        glow: "rgba(248, 113, 113, 0.24)"
+      },
+      "violet-lime": {
+        bg: `
+          radial-gradient(circle at 78% 16%, rgba(163, 230, 53, 0.28), transparent 40%),
+          radial-gradient(circle at 22% 78%, rgba(236, 72, 153, 0.34), transparent 45%),
+          linear-gradient(150deg, #271347 0%, #103547 52%, #3b2712 100%)
+        `,
+        glow: "rgba(192, 132, 252, 0.25)"
+      }
+    };
+
+    const state = {
+      diceCount: 4,
+      diceType: "color",
+      score: 0,
+      streak: 0,
+      soundEnabled: true,
+      antiBan: false,
+      history: [],
+      isRolling: false
+    };
+
+    // Web Audio ձայնային շարժիչ (գլորման շրխկոց + ավարտական հնչյուն)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playDiceTick(pitchMultiplier = 1) {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(240 * pitchMultiplier, now);
+      osc.frequency.exponentialRampToValueAtTime(95 * pitchMultiplier, now + 0.045);
+
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    }
+
+    function playRollCompleteSound() {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      const notes = [523.25, 659.25, 783.99];
+      notes.forEach((freq, idx) => {
+        const start = ctx.currentTime + idx * 0.065;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, start);
+
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.13, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.17);
+      });
+    }
+
+    function generateRollId() {
+      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+      let out = "";
+      for (let i = 0; i < 10; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function randomDieValue() {
+      if (state.diceType === "color" || state.diceType === "perya") {
+        return DICE_COLORS[Math.floor(Math.random() * DICE_COLORS.length)];
+      }
+      const sides = Number(state.diceType) || 6;
+      const val = Math.floor(Math.random() * sides) + 1;
+      const color = DICE_COLORS[(val - 1) % DICE_COLORS.length];
+      return { name: String(val), hex: color.hex, isNumber: true };
+    }
+
+    function renderDice(items, rolling = false) {
+      const grid = document.getElementById("diceGrid");
+      grid.innerHTML = "";
+      items.forEach((item) => {
+        const el = document.createElement("div");
+        el.className = "die" + (rolling ? " rolling" : "");
+        el.style.backgroundColor = item.hex;
+        if (item.isNumber) {
+          el.textContent = item.name;
+          el.style.color = "#ffffff";
+          el.style.textShadow = "0 1px 3px rgba(0,0,0,0.7)";
+        } else {
+          const pip = document.createElement("span");
+          pip.className = "pip";
+          el.appendChild(pip);
+        }
+        grid.appendChild(el);
+      });
+    }
+
+    function updateHistoryUI() {
+      const statsGrid = document.getElementById("statsGrid");
+      const rollLog = document.getElementById("rollLog");
+      const last20 = state.history.slice(0, 20);
+
+      const counts = {};
+      DICE_COLORS.forEach((c) => (counts[c.name] = 0));
+      last20.forEach((entry) => {
+        entry.dice.forEach((d) => {
+          if (!d.isNumber && counts[d.name] !== undefined) {
+            counts[d.name] += 1;
+          }
+        });
+      });
+
+      statsGrid.innerHTML = DICE_COLORS.map(
+        (c) => `
+          <div class="stat-cell">
+            <span><span class="stat-dot" style="background:${c.hex}"></span>${c.name}</span>
+            <span>x${counts[c.name]}</span>
+          </div>
+        `
+      ).join("");
+
+      rollLog.innerHTML = last20
+        .map(
+          (entry, idx) => `
+            <div class="roll-item">
+              <strong>#${idx + 1}</strong>
+              <div class="mini-dots">
+                ${entry.dice
+                  .map((d) => `<span class="mini-dot" style="background:${d.hex}" title="${d.name}"></span>`)
+                  .join("")}
+              </div>
+              <span style="margin-left:auto;opacity:0.75;font-family:monospace;">${entry.id}</span>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function rollDice() {
+      if (state.isRolling) return;
+      state.isRolling = true;
+
+      const goBtn = document.getElementById("goBtn");
+      goBtn.disabled = true;
+
+      let ticks = 0;
+      const maxTicks = 9;
+      const interval = setInterval(() => {
+        ticks += 1;
+        const tempDice = Array.from({ length: state.diceCount }, randomDieValue);
+        renderDice(tempDice, true);
+        playDiceTick(0.85 + Math.random() * 0.45);
+
+        if (ticks >= maxTicks) {
+          clearInterval(interval);
+          const finalDice = Array.from({ length: state.diceCount }, randomDieValue);
+          const id = generateRollId();
+          renderDice(finalDice, false);
+          document.getElementById("rollId").textContent = `ID: ${id}`;
+
+          state.streak += 1;
+          document.getElementById("streakText").textContent =
+            `Roll Streak: ${state.streak} 🔥 (Fire dice)`;
+
+          state.history.unshift({ id, dice: finalDice });
+          if (state.history.length > 50) state.history.pop();
+          updateHistoryUI();
+          playRollCompleteSound();
+
+          state.isRolling = false;
+          goBtn.disabled = false;
+        }
+      }, 75);
+    }
+
+    function applyTheme(themeKey) {
+      const t = THEMES[themeKey] || THEMES["mosaic-sunset"];
+      document.body.style.background = t.bg;
+      document.body.style.backgroundAttachment = "fixed";
+      document.documentElement.style.setProperty("--accent-glow", t.glow);
+    }
+
+    // Սկզբնական լրացում
+    const diceCountSelect = document.getElementById("diceCountSelect");
+    for (let n = 4; n <= 16; n++) {
+      const opt = document.createElement("option");
+      opt.value = String(n);
+      opt.textContent = `${n} dice`;
+      if (n === 4) opt.selected = true;
+      diceCountSelect.appendChild(opt);
+    }
+
+    diceCountSelect.addEventListener("change", (e) => {
+      state.diceCount = Number(e.target.value);
+      renderDice(Array.from({ length: state.diceCount }, randomDieValue), false);
+    });
+
+    document.getElementById("diceTypeSelect").addEventListener("change", (e) => {
+      state.diceType = e.target.value;
+      renderDice(Array.from({ length: state.diceCount }, randomDieValue), false);
+    });
+
+    document.getElementById("themeSelect").addEventListener("change", (e) => {
+      applyTheme(e.target.value);
+    });
+
+    document.getElementById("goBtn").addEventListener("click", rollDice);
+
+    document.querySelectorAll(".adj-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const delta = Number(btn.dataset.delta);
+        state.score += delta;
+        document.getElementById("scoreVal").textContent = String(state.score);
+        playDiceTick(delta > 0 ? 1.25 : 0.78);
+      });
+    });
+
+    document.getElementById("antiBanToggle").addEventListener("change", (e) => {
+      state.antiBan = e.target.checked;
+    });
+
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      state.soundEnabled = !state.soundEnabled;
+      e.currentTarget.textContent = state.soundEnabled ? "🔊 Ձայնը միացված է" : "🔇 Ձայնն անջատված է";
+      if (state.soundEnabled) playRollCompleteSound();
+    });
+
+    document.getElementById("palettePills").innerHTML = DICE_COLORS.map(
+      (c) => `<span class="pill" style="background:${c.hex}">${c.name}</span>`
+    ).join("");
+
+    // Առաջին ելակետային վիճակը (Կարմիր, Կապույտ, Դեղին, Կապույտ/Կարմիր)
+    const initialDice = [
+      DICE_COLORS[0],
+      DICE_COLORS[4],
+      DICE_COLORS[2],
+      DICE_COLORS[4]
+    ];
+    renderDice(initialDice, false);
+    state.history.push({ id: "caHuRv3i7j", dice: initialDice });
+    updateHistoryUI();
+  </script>
 </body>
 </html>
