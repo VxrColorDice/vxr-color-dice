@@ -1139,16 +1139,16 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "vxr_pro_color_dice_v2";
+    const STORAGE_KEY = "vxr_pro_color_dice_v4";
 
-    // Հավանականությունների բաշխում (քո նշած տոկոսներով)
-    // 2 նույն գույն -> 50% (0.00 - 0.50)
-    // 3 նույն գույն -> 25% (0.50 - 0.75)
-    // 4 նույն գույն -> 15% (0.75 - 0.90)
-    // Մնացած 10% (0.90 - 1.00) -> 1 նույն գույն (տարբեր գույներ)
-    const CHANCE_2_SAME = 0.50;
-    const CHANCE_3_SAME = 0.25;
-    const CHANCE_4_SAME = 0.15;
+    // Հավանականությունների բաշխում․
+    // 1 գույն (տարբեր գույներ) -> 50% (0.00 - 0.50)
+    // 2 նույն գույն -> 25% (0.50 - 0.75)
+    // 3 նույն գույն -> 15% (0.75 - 0.90)
+    // 4 նույն գույն -> 10% (0.90 - 1.00)
+    const CHANCE_1_COLOR = 0.50;
+    const CHANCE_2_SAME  = 0.25;
+    const CHANCE_3_SAME  = 0.15;
 
     (function setupPWA() {
       try {
@@ -1477,17 +1477,17 @@
         return [pickRandomColor()];
       }
 
-      // 50% -> 2 նույն գույն, 25% -> 3 նույն գույն, 15% -> 4 նույն գույն, 10% -> խառը (1-ական)
+      // 50% -> 1-ական (տարբեր գույներ), 25% -> 2 նույն գույն, 15% -> 3 նույն գույն, 10% -> 4 նույն գույն
       const r = Math.random();
       let desiredSame = 1;
-      if (r < CHANCE_2_SAME) {
-        desiredSame = 2;
-      } else if (r < CHANCE_2_SAME + CHANCE_3_SAME) {
-        desiredSame = 3;
-      } else if (r < CHANCE_2_SAME + CHANCE_3_SAME + CHANCE_4_SAME) {
-        desiredSame = 4;
-      } else {
+      if (r < CHANCE_1_COLOR) {
         desiredSame = 1;
+      } else if (r < CHANCE_1_COLOR + CHANCE_2_SAME) {
+        desiredSame = 2;
+      } else if (r < CHANCE_1_COLOR + CHANCE_2_SAME + CHANCE_3_SAME) {
+        desiredSame = 3;
+      } else {
+        desiredSame = 4;
       }
 
       const sameCount = Math.min(desiredSame, state.count);
@@ -1917,10 +1917,10 @@
         "🎲 WINNING CHANCES",
         `
           <div class="verify-summary">
-            <div><strong>2 Matching Colors:</strong> 50%</div>
-            <div><strong>3 Matching Colors:</strong> 25%</div>
-            <div><strong>4 Matching Colors:</strong> 15%</div>
-            <div><strong>Mixed / Single Drop:</strong> 10%</div>
+            <div><strong>1 Color (Single / No Combo):</strong> 50%</div>
+            <div><strong>2 Matching Colors:</strong> 25%</div>
+            <div><strong>3 Matching Colors:</strong> 15%</div>
+            <div><strong>4 Matching Colors:</strong> 10%</div>
           </div>
           <button id="closeChancesBtn" class="modal-action-btn" type="button">Close</button>
         `
