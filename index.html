@@ -19,7 +19,6 @@
       --card-border: rgba(255, 255, 255, 0.25);
       --text-main: #ffffff;
       --text-sub: rgba(255, 255, 255, 0.92);
-      --accent-glow: rgba(250, 204, 21, 0.45);
     }
 
     * {
@@ -1140,9 +1139,17 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "vxr_pro_color_dice_v1";
+    const STORAGE_KEY = "vxr_pro_color_dice_v2";
 
-    // PWA Manifest setup
+    // Հավանականությունների բաշխում (քո նշած տոկոսներով)
+    // 2 նույն գույն -> 50% (0.00 - 0.50)
+    // 3 նույն գույն -> 25% (0.50 - 0.75)
+    // 4 նույն գույն -> 15% (0.75 - 0.90)
+    // Մնացած 10% (0.90 - 1.00) -> 1 նույն գույն (տարբեր գույներ)
+    const CHANCE_2_SAME = 0.50;
+    const CHANCE_3_SAME = 0.25;
+    const CHANCE_4_SAME = 0.15;
+
     (function setupPWA() {
       try {
         const manifest = {
@@ -1168,7 +1175,6 @@
       } catch (_) {}
     })();
 
-    // Confetti & Burst FX Engine
     const fxCanvas = document.getElementById("fxCanvas");
     const fxCtx = fxCanvas.getContext("2d");
     let particles = [];
@@ -1471,14 +1477,17 @@
         return [pickRandomColor()];
       }
 
+      // 50% -> 2 նույն գույն, 25% -> 3 նույն գույն, 15% -> 4 նույն գույն, 10% -> խառը (1-ական)
       const r = Math.random();
-      let desiredSame = 2;
-      if (r < 0.52) {
+      let desiredSame = 1;
+      if (r < CHANCE_2_SAME) {
         desiredSame = 2;
-      } else if (r < 0.84) {
+      } else if (r < CHANCE_2_SAME + CHANCE_3_SAME) {
         desiredSame = 3;
-      } else {
+      } else if (r < CHANCE_2_SAME + CHANCE_3_SAME + CHANCE_4_SAME) {
         desiredSame = 4;
+      } else {
+        desiredSame = 1;
       }
 
       const sameCount = Math.min(desiredSame, state.count);
@@ -1489,8 +1498,16 @@
         result.push(chosenColor);
       }
 
+      const usedNames = new Set([chosenColor.name]);
       while (result.length < state.count) {
-        result.push(pickRandomColor(chosenColor.name));
+        if (desiredSame === 1 && usedNames.size < DICE_COLORS.length) {
+          const available = DICE_COLORS.filter((c) => !usedNames.has(c.name));
+          const nextCol = available[Math.floor(Math.random() * available.length)];
+          usedNames.add(nextCol.name);
+          result.push(nextCol);
+        } else {
+          result.push(pickRandomColor(chosenColor.name));
+        }
       }
 
       return shuffleArray(result);
@@ -1900,9 +1917,10 @@
         "🎲 WINNING CHANCES",
         `
           <div class="verify-summary">
-            <div><strong>Colors per die:</strong> 6 (Red, Orange, Yellow, Green, Blue, Purple)</div>
-            <div><strong>Single color on 1 die:</strong> ~16.67% (1 in 6)</div>
-            <div><strong>Matching color drop:</strong> 2x, 3x or 4x same color rolls</div>
+            <div><strong>2 Matching Colors:</strong> 50%</div>
+            <div><strong>3 Matching Colors:</strong> 25%</div>
+            <div><strong>4 Matching Colors:</strong> 15%</div>
+            <div><strong>Mixed / Single Drop:</strong> 10%</div>
           </div>
           <button id="closeChancesBtn" class="modal-action-btn" type="button">Close</button>
         `
