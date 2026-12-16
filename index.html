@@ -3,24 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090d16" />
-  <title>ONLINE DICE — Obsidian Gold Edition</title>
+  <meta name="theme-color" content="#070913" />
+  <title>VXR — Pro Prism Dice</title>
   <style>
     :root {
-      --bg-top: #090d16;
-      --bg-mid: #111827;
-      --bg-bottom: #1e1b4b;
-      --ctrl-bg: rgba(15, 23, 42, 0.85);
-      --ctrl-border: rgba(250, 204, 21, 0.35);
-      --btn-bg: #f59e0b;
-      --btn-top: #fde047;
-      --btn-shadow: #92400e;
-      --btn-text: #0f172a;
-      --card-bg: rgba(15, 23, 42, 0.58);
-      --card-border: rgba(255, 255, 255, 0.14);
-      --accent-glow: rgba(250, 204, 21, 0.32);
+      --bg-1: #070913;
+      --bg-2: #11162a;
+      --bg-3: #1e1338;
+      --glass: rgba(15, 23, 42, 0.66);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --gold-1: #fef08a;
+      --gold-2: #f59e0b;
+      --gold-shadow: #92400e;
+      --cyan: #38bdf8;
+      --rose: #fb7185;
+      --emerald: #34d399;
       --text-main: #f8fafc;
-      --text-sub: rgba(226, 232, 240, 0.84);
+      --text-muted: #94a3b8;
     }
 
     * {
@@ -39,14 +38,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 18% 10%, rgba(250, 204, 21, 0.14), transparent 38%),
-        radial-gradient(circle at 84% 22%, rgba(99, 102, 241, 0.22), transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.14), transparent 50%),
-        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+        radial-gradient(circle at 15% 10%, rgba(250, 204, 21, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(168, 85, 247, 0.18), transparent 50%),
+        linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
       background-attachment: fixed;
-      transition: background 0.45s ease;
-      position: relative;
       overflow-x: hidden;
+      position: relative;
     }
 
     body::before {
@@ -54,9 +52,10 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.06;
-      background-image: radial-gradient(#ffffff 1px, transparent 1px);
-      background-size: 22px 22px;
+      opacity: 0.07;
+      background-image: linear-gradient(rgba(255,255,255,0.22) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.22) 1px, transparent 1px);
+      background-size: 28px 28px;
       z-index: 0;
     }
 
@@ -72,42 +71,49 @@
     .page {
       position: relative;
       z-index: 1;
-      max-width: 444px;
+      max-width: 446px;
       margin: 0 auto;
-      padding: 16px 13px 56px;
+      padding: 14px 12px 56px;
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 11px;
     }
 
-    .header-wrap {
+    /* Big VXR Header */
+    .vxr-hero {
       text-align: center;
+      padding: 4px 0 2px;
+      position: relative;
+    }
+
+    .vxr-sub {
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--cyan);
+      text-transform: uppercase;
       margin-bottom: 2px;
     }
 
-    .edition-tag {
-      display: inline-block;
-      font-size: 0.66rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #fde047;
-      background: rgba(250, 204, 21, 0.12);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 4px;
-    }
-
-    .logo-title {
-      font-size: 2.18rem;
-      font-weight: 900;
-      letter-spacing: 1.8px;
+    .vxr-big-logo {
       margin: 0;
-      background: linear-gradient(180deg, #ffffff 0%, #fde047 55%, #f59e0b 100%);
+      font-size: 3.4rem;
+      line-height: 0.98;
+      font-weight: 950;
+      letter-spacing: 4px;
+      background: linear-gradient(180deg, #ffffff 0%, #fde047 45%, #f59e0b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 14px rgba(245, 158, 11, 0.32));
+      filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.36)) drop-shadow(0 6px 0 rgba(120, 53, 15, 0.65));
+    }
+
+    .vxr-caption {
+      margin-top: 4px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: #e2e8f0;
+      opacity: 0.88;
     }
 
     /* LIVE Banner */
@@ -116,113 +122,107 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       border-radius: 14px;
-      background: linear-gradient(100deg, rgba(225, 29, 72, 0.25), rgba(15, 23, 42, 0.78) 55%, rgba(250, 204, 21, 0.18));
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(95deg, rgba(244, 63, 94, 0.25), rgba(15, 23, 42, 0.82), rgba(250, 204, 21, 0.2));
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      backdrop-filter: blur(10px);
       text-decoration: none;
       color: #fff;
-      transition: transform 0.16s ease, border-color 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
     .live-banner:hover {
-      border-color: #fb7185;
       transform: translateY(-1px);
+      border-color: #fda4af;
     }
 
-    .live-badge-group {
+    .live-left {
       display: flex;
       align-items: center;
       gap: 8px;
       font-weight: 900;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
     }
 
-    .live-pulse {
+    .live-dot-badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       background: #f43f5e;
-      color: #ffffff;
+      color: #fff;
       padding: 3px 8px;
       border-radius: 999px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 900;
-      letter-spacing: 0.6px;
-      box-shadow: 0 0 12px rgba(244, 63, 94, 0.65);
+      letter-spacing: 0.5px;
     }
 
-    .live-pulse::before {
+    .live-dot-badge::before {
       content: "";
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #ffffff;
-      animation: pulseDot 0.9s infinite alternate;
+      background: #fff;
+      animation: pulseLive 0.9s infinite alternate;
     }
 
-    @keyframes pulseDot {
+    @keyframes pulseLive {
       0% { transform: scale(0.8); opacity: 0.6; }
       100% { transform: scale(1.3); opacity: 1; }
     }
 
-    .live-cta {
-      background: linear-gradient(180deg, #fde047, #f59e0b);
-      color: #0f172a;
-      padding: 6px 11px;
+    .live-btn-pill {
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2));
+      color: #090d16;
+      padding: 6px 10px;
       border-radius: 9px;
+      font-size: 0.72rem;
       font-weight: 900;
-      font-size: 0.74rem;
       white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
     }
 
-    /* Top Controls */
+    /* Top Selects */
     .top-selects {
       display: grid;
-      grid-template-columns: 0.92fr 1.05fr 1.08fr;
-      gap: 8px;
+      grid-template-columns: 0.9fr 1.05fr 1.1fr;
+      gap: 7px;
     }
 
     .top-selects select {
       width: 100%;
       padding: 10px 8px;
       border-radius: 10px;
-      border: 1px solid var(--ctrl-border);
-      background: var(--ctrl-bg);
-      color: #f8fafc;
+      border: 1px solid var(--glass-border);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
       font-weight: 800;
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       cursor: pointer;
       outline: none;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-      transition: border-color 0.2s ease, transform 0.12s ease;
     }
 
     .top-selects select:hover {
-      border-color: #fde047;
+      border-color: var(--gold-1);
     }
 
     .top-selects select option {
       background: #0f172a;
-      color: #ffffff;
+      color: #fff;
     }
 
     /* Dice Stage */
     .dice-stage {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.62), rgba(15, 23, 42, 0.82));
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 14px 10px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding: 16px 10px 12px;
-      border-radius: 18px;
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.55) 0%, rgba(15, 23, 42, 0.72) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 14px 32px rgba(0, 0, 0, 0.36);
+      gap: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
       backdrop-filter: blur(12px);
     }
 
@@ -230,109 +230,119 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 13px;
+      gap: 12px;
       min-height: 78px;
       align-items: center;
     }
 
-    .die {
+    /* New Prism Color Die Design */
+    .prism-die {
       width: 74px;
       height: 74px;
-      border-radius: 17px;
+      border-radius: 20px;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border: 2px solid rgba(255, 255, 255, 0.58);
       box-shadow:
-        inset 0 5px 8px rgba(255, 255, 255, 0.52),
-        inset 0 -7px 12px rgba(0, 0, 0, 0.45),
-        0 10px 22px rgba(0, 0, 0, 0.45);
-      font-weight: 900;
-      font-size: 1.32rem;
-      animation: dieLand 0.36s cubic-bezier(0.22, 1.38, 0.36, 1);
+        inset 0 4px 10px rgba(255, 255, 255, 0.52),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.45),
+        0 10px 22px rgba(0, 0, 0, 0.48);
+      animation: prismPop 0.34s cubic-bezier(0.22, 1.38, 0.36, 1);
+      overflow: hidden;
     }
 
-    .die::after {
+    .prism-die::before {
       content: "";
       position: absolute;
-      top: 5px;
-      left: 8px;
-      right: 8px;
-      height: 18px;
-      border-radius: 12px 12px 50% 50%;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), transparent);
+      inset: 4px;
+      border-radius: 16px;
+      border: 1px dashed rgba(255, 255, 255, 0.34);
       pointer-events: none;
     }
 
-    .die.combo-glow {
-      box-shadow:
-        inset 0 5px 8px rgba(255, 255, 255, 0.7),
-        inset 0 -7px 12px rgba(0, 0, 0, 0.38),
-        0 0 24px rgba(250, 204, 21, 0.85),
-        0 10px 22px rgba(0, 0, 0, 0.45);
-      border-color: #fef08a;
+    .prism-die::after {
+      content: "";
+      position: absolute;
+      top: -18px;
+      left: -18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      pointer-events: none;
     }
 
-    @keyframes dieLand {
-      0% { transform: scale(0.5) rotate(-16deg); opacity: 0.25; }
-      70% { transform: scale(1.09) rotate(3deg); opacity: 1; }
+    .prism-die.combo-ring {
+      border-color: #fde047;
+      box-shadow:
+        inset 0 4px 10px rgba(255, 255, 255, 0.7),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.38),
+        0 0 24px rgba(250, 204, 21, 0.85),
+        0 10px 22px rgba(0, 0, 0, 0.48);
+    }
+
+    @keyframes prismPop {
+      0% { transform: scale(0.45) rotate(-18deg); opacity: 0.2; }
+      72% { transform: scale(1.08) rotate(3deg); opacity: 1; }
       100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
 
-    .die .pip {
-      width: 17px;
-      height: 17px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #ffffff, #e2e8f0);
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
-      z-index: 1;
+    .prism-core {
+      width: 20px;
+      height: 20px;
+      border-radius: 7px;
+      transform: rotate(45deg);
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      z-index: 2;
     }
 
-    .combo-banner {
-      min-height: 24px;
-      font-size: 0.78rem;
-      font-weight: 900;
-      letter-spacing: 0.8px;
+    .prism-num {
+      font-size: 1.35rem;
+      font-weight: 950;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+      z-index: 2;
+    }
+
+    .combo-badge {
+      display: none;
       padding: 3px 12px;
       border-radius: 999px;
       background: rgba(250, 204, 21, 0.16);
-      color: #fde047;
       border: 1px solid rgba(250, 204, 21, 0.45);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.2);
-      display: none;
+      color: #fde047;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.7px;
     }
 
-    .combo-banner.visible {
+    .combo-badge.show {
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
 
-    .id-row {
+    .id-bar {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: #cbd5e1;
-      letter-spacing: 0.5px;
     }
 
-    .mini-copy-btn {
-      border: 1px solid rgba(255, 255, 255, 0.24);
+    .copy-chip {
+      border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
+      color: #fff;
       border-radius: 7px;
       padding: 2px 8px;
       font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
-    }
-
-    .mini-copy-btn:hover {
-      background: rgba(250, 204, 21, 0.2);
-      border-color: #fde047;
     }
 
     .verify-btn {
@@ -345,36 +355,37 @@
       font-weight: 800;
       font-size: 0.88rem;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .verify-btn:hover {
       background: rgba(255, 255, 255, 0.15);
-      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Main Action + Turbo */
+    .roll-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: stretch;
     }
 
     .go-btn {
-      width: 100%;
-      padding: 17px;
+      padding: 16px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(180deg, var(--btn-top) 0%, var(--btn-bg) 100%);
-      color: var(--btn-text);
-      font-weight: 900;
-      font-size: 1.28rem;
-      letter-spacing: 1.4px;
+      background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 100%);
+      color: #090d16;
+      font-weight: 950;
+      font-size: 1.24rem;
+      letter-spacing: 1.2px;
       cursor: pointer;
-      box-shadow: 0 6px 0 var(--btn-shadow), 0 14px 28px var(--accent-glow);
-      transition: transform 0.09s ease, filter 0.15s ease;
-    }
-
-    .go-btn:hover:not(:disabled) {
-      filter: brightness(1.05);
+      box-shadow: 0 6px 0 var(--gold-shadow), 0 12px 24px rgba(245, 158, 11, 0.32);
+      transition: transform 0.08s ease;
     }
 
     .go-btn:active:not(:disabled) {
       transform: translateY(4px);
-      box-shadow: 0 2px 0 var(--btn-shadow);
+      box-shadow: 0 2px 0 var(--gold-shadow);
     }
 
     .go-btn:disabled {
@@ -382,51 +393,95 @@
       cursor: not-allowed;
     }
 
+    .turbo-btn {
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: rgba(14, 165, 233, 0.18);
+      color: #7dd3fc;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .turbo-btn:hover {
+      background: rgba(14, 165, 233, 0.28);
+    }
+
+    /* Counter & Win/Loss Tracker */
     .counter-row {
       display: grid;
       grid-template-columns: 1fr 1fr 1.25fr 1fr 1fr;
-      gap: 8px;
+      gap: 7px;
       align-items: center;
     }
 
     .cnt-btn {
       padding: 10px 4px;
       border-radius: 10px;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: #f8fafc;
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      color: #fff;
       font-weight: 800;
       font-size: 0.88rem;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
     .cnt-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(250, 204, 21, 0.45);
-    }
-
-    .cnt-btn:active {
-      transform: scale(0.95);
+      border-color: var(--gold-1);
     }
 
     .cnt-display {
       text-align: center;
-      font-size: 1.95rem;
-      font-weight: 900;
+      font-size: 1.9rem;
+      font-weight: 950;
       color: #fde047;
-      text-shadow: 0 2px 12px rgba(250, 204, 21, 0.35);
     }
 
+    .wl-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .wl-btn {
+      padding: 9px 10px;
+      border-radius: 11px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .win-btn {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+    }
+
+    .loss-btn {
+      background: rgba(244, 63, 94, 0.16);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #fda4af;
+    }
+
+    /* Status & Anti-Ban */
     .status-center {
       text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       font-size: 0.88rem;
       font-weight: 800;
-      color: #e2e8f0;
     }
 
     .online-dot {
@@ -439,40 +494,11 @@
       margin-right: 6px;
     }
 
-    .install-card {
-      width: 100%;
-      border: 1px solid rgba(250, 204, 21, 0.32);
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.9));
-      color: #cbd5e1;
-      border-radius: 13px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-
-    .install-card:hover {
-      border-color: #fde047;
-      transform: translateY(-1px);
-    }
-
-    .install-card strong {
-      display: block;
-      font-size: 0.96rem;
-      color: #fde047;
-      letter-spacing: 0.4px;
-    }
-
-    .install-card span {
-      font-size: 0.77rem;
-    }
-
     .colors-text {
       text-align: center;
       font-size: 0.88rem;
       font-weight: 800;
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .chances-link {
@@ -484,20 +510,36 @@
       color: #fde047;
     }
 
-    .antiban-bar {
+    .antiban-panel {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .antiban-panel.active-shield {
+      border-color: rgba(52, 211, 153, 0.65);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.2);
+    }
+
+    .antiban-top {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
     .toggle-switch {
       position: relative;
-      width: 48px;
-      height: 26px;
+      width: 46px;
+      height: 25px;
       display: inline-block;
     }
 
@@ -510,8 +552,8 @@
     .toggle-track {
       position: absolute;
       inset: 0;
-      border-radius: 26px;
-      background: rgba(15, 23, 42, 0.75);
+      border-radius: 25px;
+      background: rgba(30, 41, 59, 0.9);
       border: 1.5px solid rgba(255, 255, 255, 0.35);
       cursor: pointer;
       transition: 0.25s;
@@ -520,54 +562,64 @@
     .toggle-track::before {
       content: "";
       position: absolute;
-      width: 18px;
-      height: 18px;
+      width: 17px;
+      height: 17px;
       left: 3px;
       top: 2.5px;
       border-radius: 50%;
-      background: #ffffff;
+      background: #fff;
       transition: 0.25s;
     }
 
     .toggle-switch input:checked + .toggle-track {
-      background: #e11d48;
-      border-color: #fda4af;
+      background: #10b981;
+      border-color: #6ee7b7;
     }
 
     .toggle-switch input:checked + .toggle-track::before {
       transform: translateX(21px);
     }
 
-    .sound-toggle, .reset-mini-btn {
-      padding: 6px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: #f8fafc;
-      font-size: 0.78rem;
+    .shield-status {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .shield-status.on {
+      color: #6ee7b7;
+    }
+
+    .mini-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
     }
 
-    .sound-toggle:hover, .reset-mini-btn:hover {
-      border-color: rgba(250, 204, 21, 0.45);
-    }
-
+    /* Sections */
     .section-box {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
       border-radius: 16px;
-      padding: 15px 13px;
+      padding: 14px 12px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
     }
 
     .section-box h2 {
-      margin: 0 0 11px;
+      margin: 0 0 10px;
       text-align: center;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 900;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.7px;
       color: #fde047;
     }
 
@@ -587,17 +639,15 @@
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.1);
       text-decoration: none;
-      color: #ffffff;
-      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      color: #fff;
     }
 
     .live-card:hover {
-      background: rgba(255, 255, 255, 0.1);
       border-color: rgba(250, 204, 21, 0.35);
-      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.09);
     }
 
-    .live-card-left {
+    .live-left-card {
       display: flex;
       align-items: center;
       gap: 10px;
@@ -605,8 +655,8 @@
     }
 
     .avatar-ring {
-      width: 35px;
-      height: 35px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       padding: 2px;
       background: linear-gradient(135deg, #f43f5e, #fde047, #38bdf8);
@@ -621,11 +671,11 @@
       height: 100%;
       border-radius: 50%;
       background: #090d16;
-      color: #ffffff;
+      color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 900;
     }
 
@@ -645,33 +695,30 @@
 
     .live-pill {
       background: #f43f5e;
-      color: #ffffff;
+      color: #fff;
       font-size: 0.6rem;
       font-weight: 900;
       padding: 2px 6px;
       border-radius: 4px;
-      letter-spacing: 0.4px;
     }
 
     .live-handle {
       font-size: 0.75rem;
-      color: var(--text-sub);
+      color: var(--text-muted);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .join-live-btn {
+    .join-btn {
       background: linear-gradient(135deg, #f43f5e, #e11d48);
-      color: #ffffff;
+      color: #fff;
       border: none;
       border-radius: 8px;
       padding: 6px 10px;
       font-size: 0.72rem;
       font-weight: 900;
-      cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(244, 63, 94, 0.35);
     }
 
     .stats-bar {
@@ -679,17 +726,16 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     .stat-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 8px;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.36);
       font-size: 0.8rem;
       font-weight: 800;
     }
@@ -697,25 +743,23 @@
     .mini-color {
       width: 13px;
       height: 13px;
-      border-radius: 3px;
+      border-radius: 4px;
       display: inline-block;
       border: 1px solid rgba(255, 255, 255, 0.45);
     }
 
     .longest-streak {
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 900;
-      margin-bottom: 10px;
-      color: #f8fafc;
+      margin-bottom: 8px;
     }
 
     .roll-subhead {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 900;
+      color: var(--text-muted);
       margin: 8px 0 5px;
-      color: #94a3b8;
-      letter-spacing: 0.5px;
     }
 
     .history-line {
@@ -724,11 +768,15 @@
       gap: 8px;
       padding: 6px 9px;
       border-radius: 9px;
-      background: rgba(0, 0, 0, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(0, 0, 0, 0.28);
       margin-bottom: 5px;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .history-line:hover {
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .history-dice {
@@ -738,33 +786,21 @@
     }
 
     .h-die {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border-radius: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.45);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 900;
-    }
-
-    .h-die::after {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #fff;
-    }
-
-    .h-die.num::after {
-      display: none;
     }
 
     .info-text {
       font-size: 0.84rem;
-      line-height: 1.56;
-      color: var(--text-sub);
+      line-height: 1.54;
+      color: #cbd5e1;
       margin: 6px 0 0;
     }
 
@@ -782,35 +818,15 @@
       text-decoration: none;
     }
 
-    .footer-nav a:hover {
-      color: #fde047;
-    }
-
-    .lang-box {
-      display: flex;
-      justify-content: center;
-      margin-top: 10px;
-    }
-
-    .lang-box select {
-      padding: 8px 14px;
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(0, 0, 0, 0.4);
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.8rem;
-    }
-
     .copyright {
       text-align: center;
       font-size: 0.74rem;
-      font-weight: 700;
+      color: var(--text-muted);
       margin-top: 8px;
-      color: #94a3b8;
+      font-weight: 700;
     }
 
-    /* Fullscreen Rolling Overlay */
+    /* Rolling Overlay */
     .roll-overlay {
       position: fixed;
       inset: 0;
@@ -822,32 +838,21 @@
       gap: 18px;
       background:
         radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.16), transparent 56%),
-        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+        linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
     }
 
     .roll-overlay.active {
       display: flex;
-      animation: overlayFadeIn 0.14s ease-out;
-    }
-
-    @keyframes overlayFadeIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
     }
 
     .rolling-label {
-      position: relative;
-      z-index: 2;
       font-size: 1.7rem;
-      font-weight: 900;
-      letter-spacing: 2.5px;
+      font-weight: 950;
+      letter-spacing: 2px;
       color: #fde047;
-      text-shadow: 0 4px 18px rgba(250, 204, 21, 0.45);
     }
 
     .overlay-dice-row {
-      position: relative;
-      z-index: 2;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
@@ -856,35 +861,32 @@
     }
 
     .overlay-die {
-      width: 68px;
-      height: 68px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #1e293b, #0f172a);
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: rgba(30, 41, 59, 0.92);
       border: 2px solid #fde047;
-      box-shadow: 0 8px 22px rgba(250, 204, 21, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      animation: tumbleDie 0.2s infinite alternate ease-in-out;
+      animation: tumble 0.2s infinite alternate ease-in-out;
     }
-
-    .overlay-die:nth-child(2n) { animation-delay: 0.06s; }
-    .overlay-die:nth-child(3n) { animation-delay: 0.12s; }
 
     .overlay-die::after {
       content: "";
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      transform: rotate(45deg);
       background: #fde047;
     }
 
-    @keyframes tumbleDie {
+    @keyframes tumble {
       0% { transform: translateY(-5px) rotate(-12deg) scale(0.95); }
       100% { transform: translateY(5px) rotate(12deg) scale(1.06); }
     }
 
-    /* Modal Popup */
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -903,13 +905,12 @@
 
     .modal-card {
       width: 100%;
-      max-width: 395px;
+      max-width: 392px;
       background: linear-gradient(160deg, #1e293b 0%, #090d16 100%);
-      border: 1px solid rgba(250, 204, 21, 0.28);
+      border: 1px solid rgba(250, 204, 21, 0.3);
       border-radius: 18px;
       padding: 16px;
-      color: #ffffff;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      color: #fff;
       max-height: 82vh;
       overflow-y: auto;
     }
@@ -918,7 +919,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       margin-bottom: 12px;
     }
 
@@ -942,30 +942,11 @@
 
     .verify-summary {
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 11px;
-      padding: 11px;
+      padding: 10px;
       font-size: 0.84rem;
-      line-height: 1.62;
+      line-height: 1.6;
       margin-bottom: 10px;
-    }
-
-    .verify-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .v-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 8px;
-      border-radius: 7px;
-      background: rgba(0, 0, 0, 0.42);
-      font-size: 0.78rem;
-      font-weight: 800;
     }
 
     .modal-action-btn {
@@ -973,20 +954,12 @@
       padding: 11px;
       border: none;
       border-radius: 10px;
-      background: linear-gradient(180deg, var(--btn-top), var(--btn-bg));
-      color: var(--btn-text);
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2));
+      color: #090d16;
       font-weight: 900;
       font-size: 0.9rem;
       cursor: pointer;
       margin-top: 8px;
-    }
-
-    .install-steps {
-      margin: 8px 0 12px;
-      padding-left: 18px;
-      font-size: 0.84rem;
-      line-height: 1.62;
-      color: #e2e8f0;
     }
   </style>
 </head>
@@ -1002,24 +975,25 @@
     <div class="modal-card">
       <div class="modal-top">
         <h3 id="modalTitle">MODAL</h3>
-        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">✕</button>
+        <button id="modalCloseBtn" class="modal-close" type="button">✕</button>
       </div>
       <div id="modalBody"></div>
     </div>
   </div>
 
   <main id="top" class="page">
-    <div class="header-wrap">
-      <div class="edition-tag">✦ OBSIDIAN GOLD EDITION ✦</div>
-      <h1 class="logo-title">ONLINE DICE</h1>
-    </div>
+    <header class="vxr-hero">
+      <div class="vxr-sub">✦ PRISM DICE STUDIO ✦</div>
+      <h1 class="vxr-big-logo">VXR</h1>
+      <div class="vxr-caption">COLOR DICE &amp; LIVE ROLLER</div>
+    </header>
 
     <a id="mainLiveBanner" class="live-banner" href="https://www.tiktok.com/@vxr_dice/live" target="_blank" rel="noopener noreferrer">
-      <div class="live-badge-group">
-        <span class="live-pulse">LIVE</span>
-        <span id="mainLiveTitle">VXR COLOR DICE LIVE</span>
+      <div class="live-left">
+        <span class="live-dot-badge">LIVE</span>
+        <span id="mainLiveTitle">VXR PRISM DICE LIVE</span>
       </div>
-      <span class="live-cta">JOIN TIKTOK LIVE ▶</span>
+      <span class="live-btn-pill">TIKTOK LIVE ▶</span>
     </a>
 
     <div class="top-selects">
@@ -1032,17 +1006,16 @@
         <option value="10">10-sided</option>
         <option value="12">12-sided</option>
         <option value="20">20-sided</option>
-        <option value="color" selected>Color Dice</option>
+        <option value="color" selected>Prism Dice</option>
         <option value="perya">Perya Dice</option>
       </select>
 
       <select id="themeSelect" aria-label="Select Theme">
-        <option value="default" selected>Obsidian Gold</option>
-        <option value="Royal-Blue">Royal Blue</option>
-        <option value="Emerald-Lux">Emerald Lux</option>
-        <option value="Crimson-VIP">Crimson VIP</option>
-        <option value="Cyber-Pink">Cyber Pink</option>
-        <option value="Midnight">Midnight</option>
+        <option value="default" selected>VXR Gold</option>
+        <option value="Aurora">Aurora Cyan</option>
+        <option value="Neon-Rose">Neon Rose</option>
+        <option value="Emerald">Emerald Pro</option>
+        <option value="Royal-Violet">Royal Violet</option>
         <option value="Bronze" disabled>Bronze (unlock in 1 rolls)</option>
         <option value="Silver" disabled>Silver (unlock in 11 rolls)</option>
         <option value="Gold" disabled>Gold (unlock in 21 rolls)</option>
@@ -1051,15 +1024,21 @@
 
     <section class="dice-stage">
       <div id="diceGrid" class="dice-grid"></div>
-      <div id="comboBanner" class="combo-banner"></div>
-      <div class="id-row">
-        <span id="rollIdText">ID: caHuRv3i7j</span>
-        <button id="quickCopyIdBtn" class="mini-copy-btn" type="button">Copy</button>
+      <div id="comboBadge" class="combo-badge"></div>
+      <div class="id-bar">
+        <span id="rollIdText">ID: vxrPrism88</span>
+        <button id="quickCopyIdBtn" class="copy-chip" type="button">Copy</button>
       </div>
       <button id="verifyBtn" class="verify-btn" type="button">↻ Verify History</button>
     </section>
 
-    <button id="goAgainBtn" class="go-btn" type="button">GO AGAIN !</button>
+    <div class="roll-actions">
+      <button id="goAgainBtn" class="go-btn" type="button">GO AGAIN !</button>
+      <button id="turboBtn" class="turbo-btn" type="button" title="Instant Roll">
+        <span>⚡ TURBO</span>
+        <span style="font-size:0.65rem;opacity:0.85;">INSTANT</span>
+      </button>
+    </div>
 
     <div class="counter-row">
       <button class="cnt-btn" data-delta="-1" type="button">-1</button>
@@ -1069,36 +1048,46 @@
       <button class="cnt-btn" data-delta="1" type="button">+1</button>
     </div>
 
+    <div class="wl-bar">
+      <button id="winBtn" class="wl-btn win-btn" type="button">🏆 WIN: <span id="winCount">0</span></button>
+      <button id="lossBtn" class="wl-btn loss-btn" type="button">💀 LOSS: <span id="lossCount">0</span></button>
+    </div>
+
     <div class="status-center">
       <div id="streakLabel">Roll Streak: 5 🔥 (Fire dice)</div>
       <div><span class="online-dot"></span>Users online: <span id="onlineCount">619</span></div>
     </div>
 
-    <button id="installCard" class="install-card" type="button">
-      <strong id="installCardTitle">⬇ INSTALL APP</strong>
-      <span id="installCardSub">Fewer ads, instant access.</span>
-    </button>
-
     <div class="colors-text">
-      Possible colors are:
-      <span style="color:#fb7185">Red</span>
-      <span style="color:#fb923c">Orange</span>
-      <span style="color:#fde047">Yellow</span>
-      <span style="color:#4ade80">Green</span>
-      <span style="color:#38bdf8">Blue</span> and
-      <span style="color:#c084fc">Purple</span>
+      Prism colors:
+      <span style="color:#fb7185">Ruby</span>
+      <span style="color:#fb923c">Amber</span>
+      <span style="color:#fde047">Solar</span>
+      <span style="color:#4ade80">Emerald</span>
+      <span style="color:#38bdf8">Sapphire</span> &amp;
+      <span style="color:#c084fc">Violet</span>
     </div>
 
     <div id="chancesBtn" class="chances-link">See your chances of winning ...</div>
 
-    <div class="antiban-bar">
-      <label class="toggle-switch">
-        <input id="antiBanCheck" type="checkbox" />
-        <span class="toggle-track"></span>
-      </label>
-      <span>Anti-Ban Mode</span>
-      <button id="soundToggleBtn" class="sound-toggle" type="button">🔊 Sound ON</button>
-      <button id="resetStatsBtn" class="reset-mini-btn" type="button">↺ Reset</button>
+    <div id="antiBanPanel" class="antiban-panel">
+      <div class="antiban-top">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <label class="toggle-switch">
+            <input id="antiBanCheck" type="checkbox" />
+            <span class="toggle-track"></span>
+          </label>
+          <span>Anti-Ban Mode</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="soundToggleBtn" class="mini-btn" type="button">🔊 Sound ON</button>
+          <button id="resetStatsBtn" class="mini-btn" type="button">↺ Reset</button>
+        </div>
+      </div>
+      <div id="shieldStatusText" class="shield-status">
+        <span>🛡️ Shield: STANDBY (Standard roll pace)</span>
+        <span id="shieldCodeText">KEY: OFF</span>
+      </div>
     </div>
 
     <section class="section-box">
@@ -1110,102 +1099,150 @@
       <h2>YOUR LAST 20 ROLLS</h2>
       <div id="statsBar" class="stats-bar"></div>
       <div id="longestStreakText" class="longest-streak">LONGEST STREAK: x3 🔥</div>
-      <div class="roll-subhead">THIS ROLL:</div>
+      <div class="roll-subhead">THIS ROLL (TAP TO INSPECT):</div>
       <div id="thisRollBox"></div>
       <div class="roll-subhead">PREVIOUS ROLLS:</div>
       <div id="prevRollsBox"></div>
     </section>
 
     <section id="how-it-works" class="section-box">
-      <h2>HOW DO THESE VIRTUAL DICE WORK?</h2>
+      <h2>HOW VXR PRISM DICE WORK</h2>
       <p class="info-text">
-        This simulator uses balanced probability distributions across 6 vibrant colors. Click <strong>GO AGAIN !</strong> or press <strong>Space</strong> to roll your dice.
-      </p>
-      <p class="info-text">
-        Choose anywhere from 1 to 100 dice across 6 colors:
-        <strong style="color:#fb7185">Red</strong>,
-        <strong style="color:#fb923c">Orange</strong>,
-        <strong style="color:#fde047">Yellow</strong>,
-        <strong style="color:#4ade80">Green</strong>,
-        <strong style="color:#38bdf8">Blue</strong> and
-        <strong style="color:#c084fc">Purple</strong>.
+        Roll between 1 and 100 Prism Dice with custom combo weights, toggle <strong>Anti-Ban Mode</strong> for randomized roll pacing and shield IDs, or hit <strong>⚡ TURBO</strong> for instant rolls during live sessions.
       </p>
     </section>
 
-    <section id="about-us" class="section-box">
-      <h2>ABOUT US</h2>
-      <p class="info-text">
-        Online-Dice.com is an online dice simulator built for fast streams, games, and live challenges with instant history verification.
-      </p>
-    </section>
-
-    <footer class="section-box">
+    <footer id="about-us" class="section-box">
       <nav class="footer-nav">
-        <a href="#top">DICE ROLLER</a>
-        <a href="#top">COLOR DICE</a>
-        <a href="#how-it-works">WHAT ARE DICE?</a>
-        <a href="#top">DICE GAMES</a>
-        <a href="#top">HOME</a>
-        <a href="#about-us">PRIVACY POLICY</a>
-        <a href="#top">AD-FREE LOGIN</a>
-        <a href="#top">SPONSOR LOGIN</a>
+        <a href="#top">VXR TOP</a>
+        <a href="#how-it-works">HOW IT WORKS</a>
+        <a href="#about-us">ABOUT</a>
       </nav>
-      <div class="lang-box">
-        <select id="langSelect" aria-label="Change Language">
-          <option value="en" selected>CHANGE LANGUAGE</option>
-          <option value="de">Deutsch</option>
-          <option value="en2">English</option>
-          <option value="es">Español</option>
-          <option value="fr">Français</option>
-          <option value="pl">Polski</option>
-          <option value="pt">Português</option>
-        </select>
-      </div>
-      <div class="copyright">© 2026 ONLINE-DICE.COM</div>
+      <div class="copyright">© 2026 VXR PRISM DICE</div>
     </footer>
   </main>
 
   <script>
-    const STORAGE_KEY = "vxr_obsidian_gold_v1";
+    const STORAGE_KEY = "vxr_prism_studio_v1";
 
-    // Հավասարակշռված խաղային բաշխում․
-    // 1 գույն (բոլորը տարբեր) -> 45%
-    // 2 նույն գույն -> 32%
-    // 3 նույն գույն -> 16%
-    // 4 նույն գույն (Jackpot) -> 7%
-    const CHANCE_1_COLOR = 0.45;
-    const CHANCE_2_SAME  = 0.32;
-    const CHANCE_3_SAME  = 0.16;
+    // Հավանականությունների բաշխում․
+    // 1 գույն (տարբեր գույներ) -> 50%
+    // 2 նույն գույն -> 25%
+    // 3 նույն գույն -> 15%
+    // 4 նույն գույն -> 10%
+    const CHANCE_1_COLOR = 0.50;
+    const CHANCE_2_SAME  = 0.25;
+    const CHANCE_3_SAME  = 0.15;
 
-    (function setupPWA() {
+    const DICE_COLORS = [
+      { name: "Ruby",     hex: "#e11d48", grad: "linear-gradient(145deg, #fb7185, #be123c)" },
+      { name: "Amber",    hex: "#ea580c", grad: "linear-gradient(145deg, #fdba74, #c2410c)" },
+      { name: "Solar",    hex: "#eab308", grad: "linear-gradient(145deg, #fef08a, #ca8a04)" },
+      { name: "Emerald",  hex: "#16a34a", grad: "linear-gradient(145deg, #6ee7b7, #15803d)" },
+      { name: "Sapphire", hex: "#2563eb", grad: "linear-gradient(145deg, #7dd3fc, #1d4ed8)" },
+      { name: "Violet",   hex: "#9333ea", grad: "linear-gradient(145deg, #d8b4fe, #7e22ce)" }
+    ];
+
+    const THEMES = {
+      "default":      { bg1: "#070913", bg2: "#11162a", bg3: "#1e1338", gold1: "#fef08a", gold2: "#f59e0b", shadow: "#92400e" },
+      "Aurora":       { bg1: "#04131c", bg2: "#082f49", bg3: "#0f172a", gold1: "#bae6fd", gold2: "#0284c7", shadow: "#0369a1" },
+      "Neon-Rose":    { bg1: "#180510", bg2: "#3b0724", bg3: "#1e1035", gold1: "#fecdd3", gold2: "#f43f5e", shadow: "#9f1239" },
+      "Emerald":      { bg1: "#031712", bg2: "#064e3b", bg3: "#0f172a", gold1: "#a7f3d0", gold2: "#10b981", shadow: "#047857" },
+      "Royal-Violet": { bg1: "#0c051c", bg2: "#2e1065", bg3: "#172554", gold1: "#e9d5ff", gold2: "#9333ea", shadow: "#6b21a8" },
+      "Bronze":       { bg1: "#1a0c04", bg2: "#451a03", bg3: "#291509", gold1: "#fcd34d", gold2: "#d97706", shadow: "#78350f" },
+      "Silver":       { bg1: "#0b0f17", bg2: "#1e293b", bg3: "#334155", gold1: "#f8fafc", gold2: "#94a3b8", shadow: "#475569" },
+      "Gold":         { bg1: "#1a1302", bg2: "#422006", bg3: "#713f12", gold1: "#fef08a", gold2: "#eab308", shadow: "#854d0e" }
+    };
+
+    const TIKTOK_LIVES = {
+      mainHandle: "vxr_dice",
+      mainTitle: "VXR PRISM DICE LIVE",
+      rooms: [
+        { initials: "VX", name: "VXR PRISM LIVE", handle: "vxr_dice", isLive: true },
+        { initials: "FW", name: "FAMILYWRLD", handle: "familywrld", isLive: true },
+        { initials: "RW", name: "RIKKYWRLD", handle: "rikkywrld", isLive: true },
+        { initials: "LK", name: "LIAMKING_4000", handle: "liamking_4000", isLive: false },
+        { initials: "BW", name: "BRAINWANZEX", handle: "brainwanzex", isLive: false }
+      ]
+    };
+
+    const initialRoll = [DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2], DICE_COLORS[4]];
+
+    const state = {
+      count: 4,
+      type: "color",
+      theme: "default",
+      counter: 0,
+      wins: 0,
+      losses: 0,
+      streak: 5,
+      longestStreak: 3,
+      totalRolls: 0,
+      soundOn: true,
+      antiBan: false,
+      shieldKey: "OFF",
+      isRolling: false,
+      history: [
+        { id: "vxrPrism88", dice: initialRoll, shielded: false },
+        { id: "vxrRoll02", dice: [DICE_COLORS[4], DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2]], shielded: false },
+        { id: "vxrRoll03", dice: [DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[3]], shielded: false }
+      ]
+    };
+
+    function saveState() {
       try {
-        const manifest = {
-          name: "ONLINE DICE — Obsidian Gold",
-          short_name: "Color Dice",
-          start_url: "./",
-          display: "standalone",
-          background_color: "#090d16",
-          theme_color: "#090d16",
-          icons: [
-            {
-              src: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#090d16"/><rect x="34" y="34" width="54" height="54" rx="12" fill="#f43f5e"/><rect x="104" y="34" width="54" height="54" rx="12" fill="#22c55e"/><rect x="34" y="104" width="54" height="54" rx="12" fill="#facc15"/><rect x="104" y="104" width="54" height="54" rx="12" fill="#a855f7"/></svg>'),
-              sizes: "192x192",
-              type: "image/svg+xml"
-            }
-          ]
-        };
-        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        const link = document.createElement("link");
-        link.rel = "manifest";
-        link.href = URL.createObjectURL(blob);
-        document.head.appendChild(link);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          count: state.count,
+          type: state.type,
+          theme: state.theme,
+          counter: state.counter,
+          wins: state.wins,
+          losses: state.losses,
+          streak: state.streak,
+          longestStreak: state.longestStreak,
+          totalRolls: state.totalRolls,
+          soundOn: state.soundOn,
+          antiBan: state.antiBan,
+          shieldKey: state.shieldKey,
+          history: state.history.slice(0, 20)
+        }));
       } catch (_) {}
-    })();
+    }
 
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const p = JSON.parse(raw);
+        if (!p || typeof p !== "object") return;
+        if (typeof p.count === "number") state.count = p.count;
+        if (typeof p.type === "string") state.type = p.type;
+        if (typeof p.theme === "string") state.theme = p.theme;
+        if (typeof p.counter === "number") state.counter = p.counter;
+        if (typeof p.wins === "number") state.wins = p.wins;
+        if (typeof p.losses === "number") state.losses = p.losses;
+        if (typeof p.streak === "number") state.streak = p.streak;
+        if (typeof p.longestStreak === "number") state.longestStreak = p.longestStreak;
+        if (typeof p.totalRolls === "number") state.totalRolls = p.totalRolls;
+        if (typeof p.soundOn === "boolean") state.soundOn = p.soundOn;
+        if (typeof p.antiBan === "boolean") state.antiBan = p.antiBan;
+        if (typeof p.shieldKey === "string") state.shieldKey = p.shieldKey;
+        if (Array.isArray(p.history) && p.history.length > 0) {
+          state.history = p.history.slice(0, 20).map((item) => ({
+            ...item,
+            dice: item.dice.map((d) => {
+              const found = DICE_COLORS.find((c) => c.name === d.name);
+              return found ? { ...found, isNum: d.isNum } : d;
+            })
+          }));
+        }
+      } catch (_) {}
+    }
+
+    // Confetti FX
     const fxCanvas = document.getElementById("fxCanvas");
     const fxCtx = fxCanvas.getContext("2d");
     let particles = [];
-
     function resizeFx() {
       fxCanvas.width = window.innerWidth;
       fxCanvas.height = window.innerHeight;
@@ -1213,20 +1250,19 @@
     window.addEventListener("resize", resizeFx);
     resizeFx();
 
-    function spawnBurst(count = 28) {
-      const colors = ["#fde047", "#f59e0b", "#fb7185", "#4ade80", "#38bdf8", "#c084fc"];
+    function spawnBurst(count = 26) {
+      const palette = ["#fde047", "#fb7185", "#38bdf8", "#4ade80", "#c084fc", "#fb923c"];
       const cx = fxCanvas.width / 2;
-      const cy = fxCanvas.height * 0.36;
+      const cy = fxCanvas.height * 0.34;
       for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
-        const speed = 3.2 + Math.random() * 6.8;
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+        const speed = 3 + Math.random() * 6.5;
         particles.push({
-          x: cx,
-          y: cy,
+          x: cx, y: cy,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 2.3,
+          vy: Math.sin(angle) * speed - 2.2,
           size: 5 + Math.random() * 5,
-          color: colors[i % colors.length],
+          color: palette[i % palette.length],
           alpha: 1,
           rot: Math.random() * Math.PI * 2,
           vRot: (Math.random() - 0.5) * 0.22
@@ -1243,7 +1279,6 @@
         p.vy += 0.16;
         p.rot += p.vRot;
         p.alpha *= 0.965;
-
         fxCtx.save();
         fxCtx.globalAlpha = Math.max(0, p.alpha);
         fxCtx.translate(p.x, p.y);
@@ -1255,135 +1290,7 @@
       requestAnimationFrame(loopFx);
     })();
 
-    const TIKTOK_LIVES = {
-      mainHandle: "vxr_dice",
-      mainTitle: "VXR COLOR DICE LIVE",
-      rooms: [
-        { initials: "VX", name: "VXR DICE LIVE", handle: "vxr_dice", isLive: true },
-        { initials: "FW", name: "FAMILYWRLD", handle: "familywrld", isLive: true },
-        { initials: "RW", name: "RIKKYWRLD", handle: "rikkywrld", isLive: true },
-        { initials: "LK", name: "LIAMKING_4000", handle: "liamking_4000", isLive: false },
-        { initials: "BW", name: "BRAINWANZEX", handle: "brainwanzex", isLive: false },
-        { initials: "VW", name: "VINYYWS", handle: "vinyyws", isLive: false },
-        { initials: "MN", name: "MINO", handle: "minonehi", isLive: false },
-        { initials: "SH", name: "SHAOLIN", handle: "shaolin.dices", isLive: false }
-      ]
-    };
-
-    function renderLiveRooms() {
-      const banner = document.getElementById("mainLiveBanner");
-      const title = document.getElementById("mainLiveTitle");
-      banner.href = `https://www.tiktok.com/@${encodeURIComponent(TIKTOK_LIVES.mainHandle)}/live`;
-      title.textContent = TIKTOK_LIVES.mainTitle;
-
-      const list = document.getElementById("liveRoomsList");
-      list.innerHTML = TIKTOK_LIVES.rooms
-        .map((r) => {
-          const url = `https://www.tiktok.com/@${encodeURIComponent(r.handle)}/live`;
-          return `
-            <a class="live-card" href="${url}" target="_blank" rel="noopener noreferrer">
-              <div class="live-card-left">
-                <span class="avatar-ring"><span class="avatar-inner">${r.initials}</span></span>
-                <div class="live-meta">
-                  <div class="live-name-row">
-                    <span>${r.name}</span>
-                    ${r.isLive ? '<span class="live-pill">LIVE</span>' : ""}
-                  </div>
-                  <span class="live-handle">@${r.handle}</span>
-                </div>
-              </div>
-              <span class="join-live-btn">TIKTOK LIVE ▶</span>
-            </a>
-          `;
-        })
-        .join("");
-    }
-
-    const DICE_COLORS = [
-      { name: "Red", hex: "#e11d48" },
-      { name: "Orange", hex: "#ea580c" },
-      { name: "Yellow", hex: "#eab308" },
-      { name: "Green", hex: "#16a34a" },
-      { name: "Blue", hex: "#2563eb" },
-      { name: "Purple", hex: "#9333ea" }
-    ];
-
-    const THEME_CONFIG = {
-      "default": { top: "#090d16", mid: "#111827", bottom: "#1e1b4b", ctrl: "rgba(15,23,42,0.85)", btnTop: "#fde047", btn: "#f59e0b", btnShadow: "#92400e", btnText: "#0f172a" },
-      "Royal-Blue": { top: "#020617", mid: "#0f172a", bottom: "#1d4ed8", ctrl: "rgba(15,23,42,0.85)", btnTop: "#7dd3fc", btn: "#0284c7", btnShadow: "#075985", btnText: "#f8fafc" },
-      "Emerald-Lux": { top: "#022c22", mid: "#064e3b", bottom: "#065f46", ctrl: "rgba(6,78,59,0.85)", btnTop: "#6ee7b7", btn: "#10b981", btnShadow: "#065f46", btnText: "#022c22" },
-      "Crimson-VIP": { top: "#190409", mid: "#4c0519", bottom: "#881337", ctrl: "rgba(76,5,25,0.85)", btnTop: "#fda4af", btn: "#f43f5e", btnShadow: "#9f1239", btnText: "#ffffff" },
-      "Cyber-Pink": { top: "#180424", mid: "#3b0764", bottom: "#831843", ctrl: "rgba(59,7,100,0.85)", btnTop: "#f9a8d4", btn: "#ec4899", btnShadow: "#9d174d", btnText: "#ffffff" },
-      "Midnight": { top: "#000000", mid: "#09090b", bottom: "#18181b", ctrl: "rgba(24,24,27,0.9)", btnTop: "#f4f4f5", btn: "#d4d4d8", btnShadow: "#52525b", btnText: "#09090b" },
-      "Bronze": { top: "#1c0d04", mid: "#451a03", bottom: "#78350f", ctrl: "rgba(69,26,3,0.85)", btnTop: "#fcd34d", btn: "#d97706", btnShadow: "#78350f", btnText: "#1c0d04" },
-      "Silver": { top: "#0f172a", mid: "#334155", bottom: "#475569", ctrl: "rgba(30,41,59,0.85)", btnTop: "#f8fafc", btn: "#cbd5e1", btnShadow: "#475569", btnText: "#0f172a" },
-      "Gold": { top: "#1f1602", mid: "#422006", bottom: "#713f12", ctrl: "rgba(66,32,6,0.85)", btnTop: "#fef08a", btn: "#eab308", btnShadow: "#854d0e", btnText: "#1f1602" }
-    };
-
-    const defaultInitialRoll = [DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2], DICE_COLORS[4]];
-
-    const state = {
-      count: 4,
-      type: "color",
-      theme: "default",
-      counter: 0,
-      streak: 5,
-      longestStreak: 3,
-      totalRolls: 0,
-      soundOn: true,
-      antiBan: false,
-      isRolling: false,
-      history: [
-        { id: "caHuRv3i7j", dice: defaultInitialRoll },
-        { id: "r2", dice: [DICE_COLORS[4], DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2]] },
-        { id: "r3", dice: [DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[3]] },
-        { id: "r4", dice: [DICE_COLORS[5], DICE_COLORS[5], DICE_COLORS[5], DICE_COLORS[5]] }
-      ],
-      deferredPrompt: null
-    };
-
-    function saveState() {
-      try {
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({
-            count: state.count,
-            type: state.type,
-            theme: state.theme,
-            counter: state.counter,
-            streak: state.streak,
-            longestStreak: state.longestStreak,
-            totalRolls: state.totalRolls,
-            soundOn: state.soundOn,
-            antiBan: state.antiBan,
-            history: state.history.slice(0, 20)
-          })
-        );
-      } catch (_) {}
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === "object") {
-          if (typeof parsed.count === "number") state.count = parsed.count;
-          if (typeof parsed.type === "string") state.type = parsed.type;
-          if (typeof parsed.theme === "string") state.theme = parsed.theme;
-          if (typeof parsed.counter === "number") state.counter = parsed.counter;
-          if (typeof parsed.streak === "number") state.streak = parsed.streak;
-          if (typeof parsed.longestStreak === "number") state.longestStreak = parsed.longestStreak;
-          if (typeof parsed.totalRolls === "number") state.totalRolls = parsed.totalRolls;
-          if (typeof parsed.soundOn === "boolean") state.soundOn = parsed.soundOn;
-          if (typeof parsed.antiBan === "boolean") state.antiBan = parsed.antiBan;
-          if (Array.isArray(parsed.history) && parsed.history.length > 0) {
-            state.history = parsed.history.slice(0, 20);
-          }
-        }
-      } catch (_) {}
-    }
-
+    // Web Audio
     let audioCtx = null;
     function ensureAudio() {
       if (!audioCtx) {
@@ -1396,57 +1303,49 @@
       return audioCtx;
     }
 
-    function playDiceRattle() {
+    function playRattle() {
       if (!state.soundOn) return;
       const ctx = ensureAudio();
       if (!ctx) return;
-
-      const offsets = [0, 0.085, 0.17, 0.265, 0.36, 0.465, 0.575, 0.69, 0.81];
-      offsets.forEach((off, idx) => {
+      [0, 0.08, 0.16, 0.25, 0.34, 0.44, 0.55].forEach((off, idx) => {
         const t = ctx.currentTime + off;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "triangle";
-        const freq = 260 + (idx % 3) * 95 + Math.random() * 50;
-        osc.frequency.setValueAtTime(freq, t);
-        osc.frequency.exponentialRampToValueAtTime(90, t + 0.055);
-
+        osc.frequency.setValueAtTime(260 + (idx % 3) * 90 + Math.random() * 45, t);
+        osc.frequency.exponentialRampToValueAtTime(90, t + 0.05);
         gain.gain.setValueAtTime(0.001, t);
-        gain.gain.linearRampToValueAtTime(0.16, t + 0.008);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
-
+        gain.gain.linearRampToValueAtTime(0.15, t + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(t);
-        osc.stop(t + 0.065);
+        osc.stop(t + 0.06);
       });
     }
 
-    function playWinChime(isBigCombo = false) {
+    function playChime(big = false) {
       if (!state.soundOn) return;
       const ctx = ensureAudio();
       if (!ctx) return;
-
-      const notes = isBigCombo ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
+      const notes = big ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99];
       notes.forEach((freq, i) => {
-        const start = ctx.currentTime + i * 0.055;
+        const start = ctx.currentTime + i * 0.05;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = "triangle";
         osc.frequency.setValueAtTime(freq, start);
-
         gain.gain.setValueAtTime(0.001, start);
-        gain.gain.linearRampToValueAtTime(0.16, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.4);
-
+        gain.gain.linearRampToValueAtTime(0.15, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.35);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(start);
-        osc.stop(start + 0.42);
+        osc.stop(start + 0.38);
       });
     }
 
-    function playClickTick(up = true) {
+    function playTick(up = true) {
       if (!state.soundOn) return;
       const ctx = ensureAudio();
       if (!ctx) return;
@@ -1463,17 +1362,18 @@
       osc.stop(t + 0.055);
     }
 
-    function generateId() {
-      const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-      return Array.from({ length: 10 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+    function makeId(prefix = "vxr") {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
+      const rand = Array.from({ length: 7 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      return `${prefix}_${rand}`;
     }
 
-    function pickRandomColor(excludeName = null) {
+    function pickColor(excludeName = null) {
       const pool = excludeName ? DICE_COLORS.filter((c) => c.name !== excludeName) : DICE_COLORS;
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
-    function shuffleArray(arr) {
+    function shuffle(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -1482,189 +1382,198 @@
       return copy;
     }
 
-    function generateRollDice() {
+    function generateDice() {
       if (state.type !== "color" && state.type !== "perya") {
         const sides = Number(state.type) || 6;
         return Array.from({ length: state.count }, () => {
           const num = Math.floor(Math.random() * sides) + 1;
           const col = DICE_COLORS[(num - 1) % DICE_COLORS.length];
-          return { name: String(num), hex: col.hex, isNum: true };
+          return { ...col, label: String(num), isNum: true };
         });
       }
 
-      if (state.count === 1) {
-        return [pickRandomColor()];
-      }
+      if (state.count === 1) return [pickColor()];
 
       const r = Math.random();
-      let desiredSame = 1;
-      if (r < CHANCE_1_COLOR) {
-        desiredSame = 1;
-      } else if (r < CHANCE_1_COLOR + CHANCE_2_SAME) {
-        desiredSame = 2;
-      } else if (r < CHANCE_1_COLOR + CHANCE_2_SAME + CHANCE_3_SAME) {
-        desiredSame = 3;
-      } else {
-        desiredSame = 4;
-      }
+      let sameTarget = 1;
+      if (r < CHANCE_1_COLOR) sameTarget = 1;
+      else if (r < CHANCE_1_COLOR + CHANCE_2_SAME) sameTarget = 2;
+      else if (r < CHANCE_1_COLOR + CHANCE_2_SAME + CHANCE_3_SAME) sameTarget = 3;
+      else sameTarget = 4;
 
-      const sameCount = Math.min(desiredSame, state.count);
-      const chosenColor = pickRandomColor();
-      const result = [];
+      const sameCount = Math.min(sameTarget, state.count);
+      const primary = pickColor();
+      const out = [];
+      for (let i = 0; i < sameCount; i++) out.push(primary);
 
-      for (let i = 0; i < sameCount; i++) {
-        result.push(chosenColor);
-      }
-
-      const usedNames = new Set([chosenColor.name]);
-      while (result.length < state.count) {
-        if (desiredSame === 1 && usedNames.size < DICE_COLORS.length) {
-          const available = DICE_COLORS.filter((c) => !usedNames.has(c.name));
-          const nextCol = available[Math.floor(Math.random() * available.length)];
-          usedNames.add(nextCol.name);
-          result.push(nextCol);
+      const used = new Set([primary.name]);
+      while (out.length < state.count) {
+        if (sameTarget === 1 && used.size < DICE_COLORS.length) {
+          const avail = DICE_COLORS.filter((c) => !used.has(c.name));
+          const next = avail[Math.floor(Math.random() * avail.length)];
+          used.add(next.name);
+          out.push(next);
         } else {
-          result.push(pickRandomColor(chosenColor.name));
+          out.push(pickColor(primary.name));
         }
       }
-
-      return shuffleArray(result);
+      return shuffle(out);
     }
 
-    function analyzeCombo(diceArr) {
-      const counts = {};
+    function getCombo(diceArr) {
+      const map = {};
       diceArr.forEach((d) => {
-        counts[d.name] = (counts[d.name] || 0) + 1;
+        const key = d.isNum ? d.label : d.name;
+        map[key] = (map[key] || 0) + 1;
       });
-      let bestLabel = null;
+      let bestName = null;
       let bestCount = 0;
-      Object.entries(counts).forEach(([name, cnt]) => {
-        if (cnt > bestCount) {
-          bestCount = cnt;
-          bestLabel = name;
-        }
+      Object.entries(map).forEach(([k, v]) => {
+        if (v > bestCount) { bestCount = v; bestName = k; }
       });
-      return { bestLabel, bestCount };
+      return { bestName, bestCount };
     }
 
-    function renderMainDice(diceArr) {
+    function renderDice(diceArr) {
       const grid = document.getElementById("diceGrid");
-      const comboBanner = document.getElementById("comboBanner");
+      const badge = document.getElementById("comboBadge");
       grid.innerHTML = "";
-
-      const { bestLabel, bestCount } = analyzeCombo(diceArr);
-      const hasCombo = bestCount >= 3;
+      const { bestName, bestCount } = getCombo(diceArr);
+      const isCombo = bestCount >= 3;
 
       diceArr.forEach((d) => {
-        const box = document.createElement("div");
-        box.className = "die" + (hasCombo && d.name === bestLabel ? " combo-glow" : "");
-        box.style.backgroundColor = d.hex;
+        const die = document.createElement("div");
+        const key = d.isNum ? d.label : d.name;
+        die.className = "prism-die" + (isCombo && key === bestName ? " combo-ring" : "");
+        die.style.background = d.grad || d.hex;
+
         if (d.isNum) {
-          box.textContent = d.name;
-          box.style.textShadow = "0 2px 4px rgba(0,0,0,0.75)";
+          const span = document.createElement("span");
+          span.className = "prism-num";
+          span.textContent = d.label;
+          die.appendChild(span);
         } else {
-          const pip = document.createElement("span");
-          pip.className = "pip";
-          box.appendChild(pip);
+          const core = document.createElement("span");
+          core.className = "prism-core";
+          die.appendChild(core);
         }
-        grid.appendChild(box);
+        grid.appendChild(die);
       });
 
-      if (hasCombo) {
-        comboBanner.textContent = bestCount >= 4
-          ? `👑 ${bestCount}x ${bestLabel.toUpperCase()} JACKPOT!`
-          : `✨ ${bestCount}x ${bestLabel.toUpperCase()} COMBO!`;
-        comboBanner.classList.add("visible");
+      if (isCombo) {
+        badge.textContent = `✦ ${bestCount}x ${bestName.toUpperCase()} COMBO`;
+        badge.classList.add("show");
       } else {
-        comboBanner.textContent = "";
-        comboBanner.classList.remove("visible");
+        badge.textContent = "";
+        badge.classList.remove("show");
       }
     }
 
     function renderHistory() {
       const statsBar = document.getElementById("statsBar");
-      const thisRollBox = document.getElementById("thisRollBox");
-      const prevRollsBox = document.getElementById("prevRollsBox");
+      const thisBox = document.getElementById("thisRollBox");
+      const prevBox = document.getElementById("prevRollsBox");
       const longestEl = document.getElementById("longestStreakText");
 
       const last20 = state.history.slice(0, 20);
-      const totals = { Red: 0, Orange: 0, Yellow: 0, Green: 0, Blue: 0, Purple: 0 };
+      const totals = { Ruby: 0, Amber: 0, Solar: 0, Emerald: 0, Sapphire: 0, Violet: 0 };
 
-      last20.forEach((roll) => {
-        roll.dice.forEach((d) => {
-          if (!d.isNum && totals[d.name] !== undefined) {
-            totals[d.name] += 1;
-          }
+      last20.forEach((entry) => {
+        entry.dice.forEach((d) => {
+          if (!d.isNum && totals[d.name] !== undefined) totals[d.name] += 1;
         });
       });
 
-      const maxCount = Math.max(...Object.values(totals));
+      const maxVal = Math.max(...Object.values(totals));
       statsBar.innerHTML = DICE_COLORS.map((c) => {
-        const val = totals[c.name];
-        const trophy = val > 0 && val === maxCount ? " 🏆" : "";
-        return `
-          <span class="stat-pill">
-            <span class="mini-color" style="background:${c.hex}"></span>
-            x${val}${trophy}
-          </span>
-        `;
+        const v = totals[c.name];
+        const crown = v > 0 && v === maxVal ? " 🏆" : "";
+        return `<span class="stat-pill"><span class="mini-color" style="background:${c.hex}"></span>x${v}${crown}</span>`;
       }).join("");
 
       longestEl.textContent = `LONGEST STREAK: x${state.longestStreak} 🔥`;
 
-      const buildLine = (entry, index) => `
-        <div class="history-line">
-          <span>${index}.</span>
+      const rowHtml = (entry, idx) => `
+        <div class="history-line" data-id="${entry.id}">
+          <span>${idx}.</span>
           <div class="history-dice">
-            ${entry.dice
-              .map(
-                (d) =>
-                  `<span class="h-die${d.isNum ? " num" : ""}" style="background:${d.hex}">${
-                    d.isNum ? d.name : ""
-                  }</span>`
-              )
-              .join("")}
+            ${entry.dice.map((d) => `<span class="h-die" style="background:${d.hex}">${d.isNum ? d.label : ""}</span>`).join("")}
           </div>
+          <span style="margin-left:auto;font-size:0.7rem;color:#94a3b8;">${entry.shielded ? "🛡️" : ""}</span>
         </div>
       `;
 
-      thisRollBox.innerHTML = last20[0] ? buildLine(last20[0], 1) : "";
-      prevRollsBox.innerHTML = last20
-        .slice(1, 10)
-        .map((entry, idx) => buildLine(entry, idx + 2))
-        .join("");
+      thisBox.innerHTML = last20[0] ? rowHtml(last20[0], 1) : "";
+      prevBox.innerHTML = last20.slice(1, 10).map((e, i) => rowHtml(e, i + 2)).join("");
+
+      document.querySelectorAll(".history-line").forEach((el) => {
+        el.addEventListener("click", () => {
+          const found = state.history.find((h) => h.id === el.dataset.id);
+          if (found) {
+            renderDice(found.dice);
+            document.getElementById("rollIdText").textContent = `ID: ${found.id}`;
+            playTick(true);
+          }
+        });
+      });
     }
 
-    function updateThemeUnlocks() {
-      const themeSel = document.getElementById("themeSelect");
-      const bronzeOpt = themeSel.querySelector('option[value="Bronze"]');
-      const silverOpt = themeSel.querySelector('option[value="Silver"]');
-      const goldOpt = themeSel.querySelector('option[value="Gold"]');
+    function syncAntiBanUI() {
+      const panel = document.getElementById("antiBanPanel");
+      const status = document.getElementById("shieldStatusText");
+      const code = document.getElementById("shieldCodeText");
+      document.getElementById("antiBanCheck").checked = state.antiBan;
 
-      const rem1 = Math.max(0, 1 - state.totalRolls);
-      const rem11 = Math.max(0, 11 - state.totalRolls);
-      const rem21 = Math.max(0, 21 - state.totalRolls);
-
-      bronzeOpt.disabled = rem1 > 0;
-      bronzeOpt.textContent = rem1 === 0 ? "Bronze (Unlocked)" : `Bronze (unlock in ${rem1} rolls)`;
-
-      silverOpt.disabled = rem11 > 0;
-      silverOpt.textContent = rem11 === 0 ? "Silver (Unlocked)" : `Silver (unlock in ${rem11} rolls)`;
-
-      goldOpt.disabled = rem21 > 0;
-      goldOpt.textContent = rem21 === 0 ? "Gold (Unlocked)" : `Gold (unlock in ${rem21} rolls)`;
+      if (state.antiBan) {
+        if (state.shieldKey === "OFF") state.shieldKey = makeId("SHD").slice(4, 10).toUpperCase();
+        panel.classList.add("active-shield");
+        status.classList.add("on");
+        status.firstElementChild.textContent = "🛡️ Shield: ACTIVE (Randomized pacing + ID guard)";
+        code.textContent = `KEY: ${state.shieldKey}`;
+      } else {
+        panel.classList.remove("active-shield");
+        status.classList.remove("on");
+        status.firstElementChild.textContent = "🛡️ Shield: STANDBY (Standard roll pace)";
+        code.textContent = "KEY: OFF";
+      }
     }
 
-    function openModal(title, htmlContent) {
+    function updateThemeLocks() {
+      const sel = document.getElementById("themeSelect");
+      const b = sel.querySelector('option[value="Bronze"]');
+      const s = sel.querySelector('option[value="Silver"]');
+      const g = sel.querySelector('option[value="Gold"]');
+      const r1 = Math.max(0, 1 - state.totalRolls);
+      const r11 = Math.max(0, 11 - state.totalRolls);
+      const r21 = Math.max(0, 21 - state.totalRolls);
+      b.disabled = r1 > 0; b.textContent = r1 === 0 ? "Bronze (Unlocked)" : `Bronze (unlock in ${r1} rolls)`;
+      s.disabled = r11 > 0; s.textContent = r11 === 0 ? "Silver (Unlocked)" : `Silver (unlock in ${r11} rolls)`;
+      g.disabled = r21 > 0; g.textContent = r21 === 0 ? "Gold (Unlocked)" : `Gold (unlock in ${r21} rolls)`;
+    }
+
+    function applyTheme(name) {
+      const cfg = THEMES[name] || THEMES["default"];
+      state.theme = name;
+      const root = document.documentElement;
+      root.style.setProperty("--bg-1", cfg.bg1);
+      root.style.setProperty("--bg-2", cfg.bg2);
+      root.style.setProperty("--bg-3", cfg.bg3);
+      root.style.setProperty("--gold-1", cfg.gold1);
+      root.style.setProperty("--gold-2", cfg.gold2);
+      root.style.setProperty("--gold-shadow", cfg.shadow);
+      saveState();
+    }
+
+    function openModal(title, bodyHtml) {
       document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = htmlContent;
+      document.getElementById("modalBody").innerHTML = bodyHtml;
       document.getElementById("modalBackdrop").classList.add("open");
-      playClickTick(true);
+      playTick(true);
     }
 
     function closeModal() {
       document.getElementById("modalBackdrop").classList.remove("open");
-      playClickTick(false);
+      playTick(false);
     }
 
     document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
@@ -1672,312 +1581,248 @@
       if (e.target.id === "modalBackdrop") closeModal();
     });
 
-    function handleVerifyHistory() {
-      const currentRoll = state.history[0] || { id: "caHuRv3i7j", dice: [] };
-      const colorCounts = {};
-      currentRoll.dice.forEach((d) => {
-        colorCounts[d.name] = (colorCounts[d.name] || 0) + 1;
-      });
+    function commitRoll(newDice) {
+      if (state.antiBan) {
+        state.shieldKey = makeId("SHD").slice(4, 10).toUpperCase();
+      }
+      const newId = makeId(state.antiBan ? "vxrS" : "vxr");
+      const { bestCount } = getCombo(newDice);
 
-      const badgesHtml = Object.entries(colorCounts)
-        .map(([name, cnt]) => {
-          const found = DICE_COLORS.find((c) => c.name === name);
-          const bg = found ? found.hex : "#64748b";
-          return `<span class="v-badge"><span class="mini-color" style="background:${bg}"></span>${name}: ${cnt}</span>`;
-        })
-        .join("");
+      renderDice(newDice);
+      document.getElementById("rollIdText").textContent = `ID: ${newId}`;
 
-      const recentHtml = state.history
-        .slice(0, 6)
-        .map(
-          (item, i) => `
-            <div class="history-line" style="margin-bottom:4px;">
-              <span>#${i + 1}</span>
-              <div class="history-dice">
-                ${item.dice.map((d) => `<span class="h-die" style="background:${d.hex}"></span>`).join("")}
-              </div>
-              <span style="margin-left:auto;font-family:monospace;font-size:0.74rem;opacity:0.8;">${item.id}</span>
-            </div>
-          `
-        )
-        .join("");
+      state.streak += 1;
+      state.totalRolls += 1;
+      if (bestCount > state.longestStreak) state.longestStreak = bestCount;
 
-      openModal(
-        "↻ VERIFY HISTORY",
-        `
-          <div class="verify-summary">
-            <div><strong>Latest Roll ID:</strong> <code>${currentRoll.id}</code></div>
-            <div><strong>Total Rolls in Session:</strong> ${state.totalRolls}</div>
-            <div><strong>Status:</strong> ✅ Verified fair roll</div>
-          </div>
-          <div class="verify-badges">${badgesHtml || "<span>No dice</span>"}</div>
-          <div class="roll-subhead">RECENT ROLL LOGS:</div>
-          ${recentHtml}
-          <button id="copyVerifyBtn" class="modal-action-btn" type="button">Copy Roll ID &amp; Summary</button>
-        `
-      );
+      const badge = state.streak >= 10 ? "⚡ (Charged dice)" : "🔥 (Fire dice)";
+      document.getElementById("streakLabel").textContent = `Roll Streak: ${state.streak} ${badge}`;
+      document.getElementById("onlineCount").textContent = String(619 + Math.floor(Math.random() * 14));
 
-      setTimeout(() => {
-        const copyBtn = document.getElementById("copyVerifyBtn");
-        if (copyBtn) {
-          copyBtn.addEventListener("click", () => {
-            const summaryStr = `Roll ID: ${currentRoll.id} | Dice: ${currentRoll.dice.map((d) => d.name).join(", ")}`;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(summaryStr).catch(() => {});
-            }
-            copyBtn.textContent = "✅ Copied!";
-          });
-        }
-      }, 0);
+      state.history.unshift({ id: newId, dice: newDice, shielded: state.antiBan });
+      if (state.history.length > 20) state.history.pop();
+
+      renderHistory();
+      updateThemeLocks();
+      syncAntiBanUI();
+      saveState();
+
+      const big = bestCount >= 3;
+      playChime(big);
+      spawnBurst(big ? 40 : 18);
     }
 
-    async function handleInstallApp() {
-      if (state.deferredPrompt) {
-        state.deferredPrompt.prompt();
-        const choice = await state.deferredPrompt.userChoice;
-        state.deferredPrompt = null;
-        if (choice && choice.outcome === "accepted") {
-          document.getElementById("installCardTitle").textContent = "✅ APP INSTALLED";
-          document.getElementById("installCardSub").textContent = "Ready on your home screen.";
-          closeModal();
-          return;
-        }
+    function startRoll(instantTurbo = false) {
+      if (state.isRolling) return;
+      const newDice = generateDice();
+
+      if (instantTurbo) {
+        commitRoll(newDice);
+        return;
       }
 
-      openModal(
-        "⬇ INSTALL COLOR DICE APP",
-        `
-          <div class="verify-summary">
-            Install <strong>ONLINE DICE</strong> on your device for instant fullscreen access and fewer distractions.
-          </div>
-          <ol class="install-steps">
-            <li><strong>Android (Chrome):</strong> Tap the <strong>⋮</strong> menu (top-right) → <strong>Add to Home screen</strong> or <strong>Install app</strong>.</li>
-            <li><strong>iPhone / iPad (Safari):</strong> Tap the <strong>Share</strong> icon (□↑) → <strong>Add to Home Screen</strong>.</li>
-            <li><strong>Desktop (Chrome / Edge):</strong> Click the <strong>Install</strong> icon in the address bar.</li>
-          </ol>
-          <button id="modalGotItBtn" class="modal-action-btn" type="button">Got It</button>
-        `
-      );
-
-      setTimeout(() => {
-        const gotIt = document.getElementById("modalGotItBtn");
-        if (gotIt) gotIt.addEventListener("click", closeModal);
-      }, 0);
-    }
-
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      state.deferredPrompt = e;
-      document.getElementById("installCardTitle").textContent = "⬇ INSTALL APP (READY)";
-    });
-
-    window.addEventListener("appinstalled", () => {
-      document.getElementById("installCardTitle").textContent = "✅ APP INSTALLED";
-      document.getElementById("installCardSub").textContent = "Added to home screen.";
-    });
-
-    function startFullscreenRoll() {
-      if (state.isRolling) return;
       state.isRolling = true;
-
       const goBtn = document.getElementById("goAgainBtn");
       goBtn.disabled = true;
 
       const overlay = document.getElementById("rollOverlay");
-      const overlayRow = document.getElementById("overlayDiceRow");
+      const row = document.getElementById("overlayDiceRow");
       const label = document.getElementById("rollingLabel");
 
-      const visualCount = Math.min(state.count, 16);
-      overlayRow.innerHTML = Array.from({ length: visualCount })
-        .map(() => `<div class="overlay-die"></div>`)
-        .join("");
-
-      label.textContent = "ROLLING..";
+      const vis = Math.min(state.count, 12);
+      row.innerHTML = Array.from({ length: vis }).map(() => `<div class="overlay-die"></div>`).join("");
+      label.textContent = state.antiBan ? "SHIELD ROLL.." : "ROLLING..";
       overlay.classList.add("active");
-      playDiceRattle();
+      playRattle();
 
+      const duration = state.antiBan ? 680 + Math.floor(Math.random() * 340) : 820;
       let dots = 2;
-      const dotTimer = setInterval(() => {
+      const timer = setInterval(() => {
         dots = dots === 2 ? 3 : 2;
-        label.textContent = "ROLLING" + ".".repeat(dots);
-      }, 240);
+        label.textContent = (state.antiBan ? "SHIELD ROLL" : "ROLLING") + ".".repeat(dots);
+      }, 210);
 
       setTimeout(() => {
-        clearInterval(dotTimer);
-
-        const newDice = generateRollDice();
-        const newId = generateId();
-        const { bestCount } = analyzeCombo(newDice);
-
-        renderMainDice(newDice);
-        document.getElementById("rollIdText").textContent = `ID: ${newId}`;
-
-        state.streak += 1;
-        state.totalRolls += 1;
-        if (bestCount > state.longestStreak) {
-          state.longestStreak = bestCount;
-        }
-
-        const badge = state.streak >= 10 ? "⚡ (Charged dice)" : "🔥 (Fire dice)";
-        document.getElementById("streakLabel").textContent = `Roll Streak: ${state.streak} ${badge}`;
-
-        const onlineEl = document.getElementById("onlineCount");
-        onlineEl.textContent = String(619 + Math.floor(Math.random() * 14));
-
-        state.history.unshift({ id: newId, dice: newDice });
-        if (state.history.length > 20) state.history.pop();
-        renderHistory();
-        updateThemeUnlocks();
-        saveState();
-
+        clearInterval(timer);
         overlay.classList.remove("active");
-        const isBig = bestCount >= 3;
-        playWinChime(isBig);
-        spawnBurst(isBig ? 46 : 22);
-
+        commitRoll(newDice);
         state.isRolling = false;
         goBtn.disabled = false;
-      }, 950);
+      }, duration);
     }
 
-    function applyTheme(name) {
-      const cfg = THEME_CONFIG[name] || THEME_CONFIG["default"];
-      state.theme = name;
-      const root = document.documentElement;
-      root.style.setProperty("--bg-top", cfg.top);
-      root.style.setProperty("--bg-mid", cfg.mid);
-      root.style.setProperty("--bg-bottom", cfg.bottom);
-      root.style.setProperty("--ctrl-bg", cfg.ctrl);
-      root.style.setProperty("--btn-top", cfg.btnTop);
-      root.style.setProperty("--btn-bg", cfg.btn);
-      root.style.setProperty("--btn-shadow", cfg.btnShadow);
-      root.style.setProperty("--btn-text", cfg.btnText);
-      saveState();
-    }
-
+    // Init
     loadState();
-    renderLiveRooms();
+
+    const banner = document.getElementById("mainLiveBanner");
+    banner.href = `https://www.tiktok.com/@${encodeURIComponent(TIKTOK_LIVES.mainHandle)}/live`;
+    document.getElementById("mainLiveTitle").textContent = TIKTOK_LIVES.mainTitle;
+
+    document.getElementById("liveRoomsList").innerHTML = TIKTOK_LIVES.rooms.map((r) => `
+      <a class="live-card" href="https://www.tiktok.com/@${encodeURIComponent(r.handle)}/live" target="_blank" rel="noopener noreferrer">
+        <div class="live-left-card">
+          <span class="avatar-ring"><span class="avatar-inner">${r.initials}</span></span>
+          <div class="live-meta">
+            <div class="live-name-row"><span>${r.name}</span>${r.isLive ? '<span class="live-pill">LIVE</span>' : ""}</div>
+            <span class="live-handle">@${r.handle}</span>
+          </div>
+        </div>
+        <span class="join-btn">TIKTOK LIVE ▶</span>
+      </a>
+    `).join("");
 
     const countSel = document.getElementById("diceCountSelect");
     for (let i = 1; i <= 100; i++) {
-      const opt = document.createElement("option");
-      opt.value = String(i);
-      opt.textContent = `${i} DICE`;
-      if (i === state.count) opt.selected = true;
-      countSel.appendChild(opt);
+      const o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = `${i} DICE`;
+      if (i === state.count) o.selected = true;
+      countSel.appendChild(o);
     }
 
     document.getElementById("diceTypeSelect").value = state.type;
-    updateThemeUnlocks();
+    updateThemeLocks();
     document.getElementById("themeSelect").value = state.theme;
     applyTheme(state.theme);
 
     document.getElementById("counterVal").textContent = String(state.counter);
-    document.getElementById("antiBanCheck").checked = state.antiBan;
+    document.getElementById("winCount").textContent = String(state.wins);
+    document.getElementById("lossCount").textContent = String(state.losses);
     document.getElementById("soundToggleBtn").textContent = state.soundOn ? "🔊 Sound ON" : "🔇 Sound OFF";
-    const badgeInit = state.streak >= 10 ? "⚡ (Charged dice)" : "🔥 (Fire dice)";
-    document.getElementById("streakLabel").textContent = `Roll Streak: ${state.streak} ${badgeInit}`;
+    const initBadge = state.streak >= 10 ? "⚡ (Charged dice)" : "🔥 (Fire dice)";
+    document.getElementById("streakLabel").textContent = `Roll Streak: ${state.streak} ${initBadge}`;
+    syncAntiBanUI();
 
     countSel.addEventListener("change", (e) => {
       state.count = Number(e.target.value);
-      renderMainDice(generateRollDice());
+      renderDice(generateDice());
       saveState();
     });
 
     document.getElementById("diceTypeSelect").addEventListener("change", (e) => {
       state.type = e.target.value;
-      renderMainDice(generateRollDice());
+      renderDice(generateDice());
       saveState();
     });
 
     document.getElementById("themeSelect").addEventListener("change", (e) => {
       applyTheme(e.target.value);
-      playClickTick(true);
+      playTick(true);
     });
 
-    document.getElementById("goAgainBtn").addEventListener("click", startFullscreenRoll);
+    document.getElementById("goAgainBtn").addEventListener("click", () => startRoll(false));
+    document.getElementById("turboBtn").addEventListener("click", () => startRoll(true));
 
     document.addEventListener("keydown", (e) => {
       if (e.code === "Space" && !document.getElementById("modalBackdrop").classList.contains("open")) {
         e.preventDefault();
-        startFullscreenRoll();
+        startRoll(false);
       }
     });
 
-    document.querySelectorAll(".cnt-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const d = Number(btn.dataset.delta);
+    document.querySelectorAll(".cnt-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const d = Number(b.dataset.delta);
         state.counter += d;
         document.getElementById("counterVal").textContent = String(state.counter);
-        playClickTick(d > 0);
+        playTick(d > 0);
         saveState();
       });
     });
 
+    document.getElementById("winBtn").addEventListener("click", () => {
+      state.wins += 1;
+      document.getElementById("winCount").textContent = String(state.wins);
+      playChime(false);
+      saveState();
+    });
+
+    document.getElementById("lossBtn").addEventListener("click", () => {
+      state.losses += 1;
+      document.getElementById("lossCount").textContent = String(state.losses);
+      playTick(false);
+      saveState();
+    });
+
     document.getElementById("quickCopyIdBtn").addEventListener("click", (e) => {
       const txt = document.getElementById("rollIdText").textContent.replace(/^ID:\s*/, "");
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).catch(() => {});
-      }
+      navigator.clipboard?.writeText(txt).catch(() => {});
       const btn = e.currentTarget;
       btn.textContent = "Copied";
-      setTimeout(() => { btn.textContent = "Copy"; }, 1100);
+      setTimeout(() => { btn.textContent = "Copy"; }, 1000);
     });
 
     document.getElementById("antiBanCheck").addEventListener("change", (e) => {
       state.antiBan = e.target.checked;
-      playClickTick(state.antiBan);
+      state.shieldKey = state.antiBan ? makeId("SHD").slice(4, 10).toUpperCase() : "OFF";
+      syncAntiBanUI();
+      playTick(state.antiBan);
       saveState();
     });
 
-    document.getElementById("verifyBtn").addEventListener("click", handleVerifyHistory);
-    document.getElementById("installCard").addEventListener("click", handleInstallApp);
+    document.getElementById("verifyBtn").addEventListener("click", () => {
+      const cur = state.history[0] || { id: "vxrPrism88", dice: initialRoll, shielded: false };
+      openModal("↻ VERIFY ROLL", `
+        <div class="verify-summary">
+          <div><strong>Roll ID:</strong> <code>${cur.id}</code></div>
+          <div><strong>Anti-Ban Shield:</strong> ${cur.shielded ? "🛡️ Active" : "Standby"}</div>
+          <div><strong>Total Rolls:</strong> ${state.totalRolls} | <strong>W/L:</strong> ${state.wins}/${state.losses}</div>
+        </div>
+        <button id="copyModalBtn" class="modal-action-btn" type="button">Copy Roll Details</button>
+      `);
+      setTimeout(() => {
+        document.getElementById("copyModalBtn")?.addEventListener("click", (ev) => {
+          navigator.clipboard?.writeText(`${cur.id}: ${cur.dice.map((x) => x.name).join(", ")}`).catch(() => {});
+          ev.currentTarget.textContent = "✅ Copied!";
+        });
+      }, 0);
+    });
 
     document.getElementById("chancesBtn").addEventListener("click", () => {
-      openModal(
-        "🎲 WINNING CHANCES",
-        `
-          <div class="verify-summary">
-            <div><strong>1 Color (Single / No Combo):</strong> 45%</div>
-            <div><strong>2 Matching Colors:</strong> 32%</div>
-            <div><strong>3 Matching Colors:</strong> 16%</div>
-            <div><strong>4 Matching Colors (Jackpot):</strong> 7%</div>
-          </div>
-          <button id="closeChancesBtn" class="modal-action-btn" type="button">Close</button>
-        `
-      );
+      openModal("🎲 WINNING CHANCES", `
+        <div class="verify-summary">
+          <div><strong>1 Color (Single / No Combo):</strong> 50%</div>
+          <div><strong>2 Matching Colors:</strong> 25%</div>
+          <div><strong>3 Matching Colors:</strong> 15%</div>
+          <div><strong>4 Matching Colors:</strong> 10%</div>
+        </div>
+        <button id="closeChancesModal" class="modal-action-btn" type="button">Close</button>
+      `);
       setTimeout(() => {
-        const b = document.getElementById("closeChancesBtn");
-        if (b) b.addEventListener("click", closeModal);
+        document.getElementById("closeChancesModal")?.addEventListener("click", closeModal);
       }, 0);
     });
 
     document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
       state.soundOn = !state.soundOn;
       e.currentTarget.textContent = state.soundOn ? "🔊 Sound ON" : "🔇 Sound OFF";
-      if (state.soundOn) playWinChime(false);
+      if (state.soundOn) playChime(false);
       saveState();
     });
 
     document.getElementById("resetStatsBtn").addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
       state.counter = 0;
+      state.wins = 0;
+      state.losses = 0;
       state.streak = 0;
       state.longestStreak = 0;
       state.totalRolls = 0;
-      state.history = [{ id: generateId(), dice: defaultInitialRoll }];
+      state.history = [{ id: makeId("vxr"), dice: initialRoll, shielded: state.antiBan }];
       document.getElementById("counterVal").textContent = "0";
+      document.getElementById("winCount").textContent = "0";
+      document.getElementById("lossCount").textContent = "0";
       document.getElementById("streakLabel").textContent = "Roll Streak: 0 🔥 (Fire dice)";
       document.getElementById("rollIdText").textContent = `ID: ${state.history[0].id}`;
-      updateThemeUnlocks();
-      renderMainDice(state.history[0].dice);
+      updateThemeLocks();
+      renderDice(state.history[0].dice);
       renderHistory();
-      playClickTick(false);
+      playTick(false);
     });
 
-    const latestRoll = state.history[0] || { id: "caHuRv3i7j", dice: defaultInitialRoll };
-    document.getElementById("rollIdText").textContent = `ID: ${latestRoll.id}`;
-    renderMainDice(latestRoll.dice);
+    const latest = state.history[0] || { id: "vxrPrism88", dice: initialRoll };
+    document.getElementById("rollIdText").textContent = `ID: ${latest.id}`;
+    renderDice(latest.dice);
     renderHistory();
   </script>
 </body>
