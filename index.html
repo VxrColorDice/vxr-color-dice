@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#070913" />
-  <title>VXR — Pro Prism Dice</title>
+  <meta name="theme-color" content="#050711" />
+  <title>VXR — Ultra Prism Dice</title>
   <style>
     :root {
-      --bg-1: #070913;
-      --bg-2: #11162a;
-      --bg-3: #1e1338;
-      --glass: rgba(15, 23, 42, 0.66);
-      --glass-border: rgba(255, 255, 255, 0.14);
+      --bg-1: #060916;
+      --bg-2: #111a36;
+      --bg-3: #28144a;
+      --glass: rgba(15, 23, 46, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.16);
       --gold-1: #fef08a;
       --gold-2: #f59e0b;
       --gold-shadow: #92400e;
@@ -38,9 +38,9 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 15% 10%, rgba(250, 204, 21, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.18), transparent 45%),
-        radial-gradient(circle at 50% 88%, rgba(168, 85, 247, 0.18), transparent 50%),
+        radial-gradient(circle at 14% 8%, rgba(250, 204, 21, 0.2), transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.22), transparent 46%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.24), transparent 54%),
         linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
       background-attachment: fixed;
       overflow-x: hidden;
@@ -52,10 +52,11 @@
       position: fixed;
       inset: 0;
       pointer-events: none;
-      opacity: 0.07;
-      background-image: linear-gradient(rgba(255,255,255,0.22) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,0.22) 1px, transparent 1px);
-      background-size: 28px 28px;
+      opacity: 0.065;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+      background-size: 26px 26px;
       z-index: 0;
     }
 
@@ -71,9 +72,9 @@
     .page {
       position: relative;
       z-index: 1;
-      max-width: 446px;
+      max-width: 452px;
       margin: 0 auto;
-      padding: 14px 12px 56px;
+      padding: 14px 12px 64px;
       display: flex;
       flex-direction: column;
       gap: 11px;
@@ -83,7 +84,6 @@
     .vxr-hero {
       text-align: center;
       padding: 4px 0 2px;
-      position: relative;
     }
 
     .vxr-sub {
@@ -97,23 +97,25 @@
 
     .vxr-big-logo {
       margin: 0;
-      font-size: 3.4rem;
-      line-height: 0.98;
+      font-size: 3.55rem;
+      line-height: 0.96;
       font-weight: 950;
-      letter-spacing: 4px;
-      background: linear-gradient(180deg, #ffffff 0%, #fde047 45%, #f59e0b 100%);
+      letter-spacing: 5px;
+      background: linear-gradient(180deg, #ffffff 0%, #fef08a 42%, #f59e0b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.36)) drop-shadow(0 6px 0 rgba(120, 53, 15, 0.65));
+      filter:
+        drop-shadow(0 0 24px rgba(250, 204, 21, 0.42))
+        drop-shadow(0 6px 0 rgba(120, 53, 15, 0.72));
     }
 
     .vxr-caption {
-      margin-top: 4px;
-      font-size: 0.76rem;
+      margin-top: 5px;
+      font-size: 0.75rem;
       font-weight: 800;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       color: #e2e8f0;
-      opacity: 0.88;
+      opacity: 0.92;
     }
 
     /* LIVE Banner */
@@ -124,8 +126,8 @@
       gap: 10px;
       padding: 10px 12px;
       border-radius: 14px;
-      background: linear-gradient(95deg, rgba(244, 63, 94, 0.25), rgba(15, 23, 42, 0.82), rgba(250, 204, 21, 0.2));
-      border: 1px solid rgba(251, 113, 133, 0.45);
+      background: linear-gradient(95deg, rgba(244, 63, 94, 0.28), rgba(15, 23, 42, 0.85), rgba(250, 204, 21, 0.22));
+      border: 1px solid rgba(251, 113, 133, 0.5);
       backdrop-filter: blur(10px);
       text-decoration: none;
       color: #fff;
@@ -194,7 +196,7 @@
       padding: 10px 8px;
       border-radius: 10px;
       border: 1px solid var(--glass-border);
-      background: rgba(15, 23, 42, 0.85);
+      background: rgba(15, 23, 42, 0.88);
       color: #fff;
       font-weight: 800;
       font-size: 0.8rem;
@@ -214,15 +216,15 @@
 
     /* Dice Stage */
     .dice-stage {
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.62), rgba(15, 23, 42, 0.82));
-      border: 1px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 14px 10px 12px;
+      background: linear-gradient(180deg, rgba(30, 43, 74, 0.78), rgba(13, 20, 40, 0.9));
+      border: 1px solid rgba(250, 204, 21, 0.24);
+      border-radius: 20px;
+      padding: 16px 10px 13px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+      gap: 11px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(12px);
     }
 
@@ -230,12 +232,18 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      min-height: 78px;
-      align-items: center;
+      gap: 14px 12px;
+      min-height: 98px;
+      align-items: flex-start;
     }
 
-    /* New Prism Color Die Design */
+    .die-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
     .prism-die {
       width: 74px;
       height: 74px;
@@ -244,9 +252,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid rgba(255, 255, 255, 0.58);
+      border: 2px solid rgba(255, 255, 255, 0.65);
       box-shadow:
-        inset 0 4px 10px rgba(255, 255, 255, 0.52),
+        inset 0 4px 10px rgba(255, 255, 255, 0.58),
         inset 0 -8px 14px rgba(0, 0, 0, 0.45),
         0 10px 22px rgba(0, 0, 0, 0.48);
       animation: prismPop 0.34s cubic-bezier(0.22, 1.38, 0.36, 1);
@@ -258,7 +266,7 @@
       position: absolute;
       inset: 4px;
       border-radius: 16px;
-      border: 1px dashed rgba(255, 255, 255, 0.34);
+      border: 1px dashed rgba(255, 255, 255, 0.36);
       pointer-events: none;
     }
 
@@ -277,9 +285,9 @@
     .prism-die.combo-ring {
       border-color: #fde047;
       box-shadow:
-        inset 0 4px 10px rgba(255, 255, 255, 0.7),
+        inset 0 4px 10px rgba(255, 255, 255, 0.75),
         inset 0 -8px 14px rgba(0, 0, 0, 0.38),
-        0 0 24px rgba(250, 204, 21, 0.85),
+        0 0 26px rgba(250, 204, 21, 0.9),
         0 10px 22px rgba(0, 0, 0, 0.48);
     }
 
@@ -294,7 +302,7 @@
       height: 20px;
       border-radius: 7px;
       transform: rotate(45deg);
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
       z-index: 2;
     }
@@ -303,20 +311,34 @@
       font-size: 1.35rem;
       font-weight: 950;
       color: #ffffff;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
       z-index: 2;
+    }
+
+    .die-color-label {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+      line-height: 1.25;
     }
 
     .combo-badge {
       display: none;
-      padding: 3px 12px;
+      padding: 4px 13px;
       border-radius: 999px;
-      background: rgba(250, 204, 21, 0.16);
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(250, 204, 21, 0.18);
+      border: 1px solid rgba(250, 204, 21, 0.5);
       color: #fde047;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 900;
       letter-spacing: 0.7px;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.22);
     }
 
     .combo-badge.show {
@@ -336,13 +358,17 @@
 
     .copy-chip {
       border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.09);
       color: #fff;
       border-radius: 7px;
-      padding: 2px 8px;
+      padding: 2px 9px;
       font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .copy-chip:hover {
+      border-color: var(--gold-1);
     }
 
     .verify-btn {
@@ -379,7 +405,7 @@
       font-size: 1.24rem;
       letter-spacing: 1.2px;
       cursor: pointer;
-      box-shadow: 0 6px 0 var(--gold-shadow), 0 12px 24px rgba(245, 158, 11, 0.32);
+      box-shadow: 0 6px 0 var(--gold-shadow), 0 12px 24px rgba(245, 158, 11, 0.34);
       transition: transform 0.08s ease;
     }
 
@@ -397,7 +423,7 @@
       padding: 0 14px;
       border-radius: 14px;
       border: 1px solid rgba(56, 189, 248, 0.55);
-      background: rgba(14, 165, 233, 0.18);
+      background: rgba(14, 165, 233, 0.2);
       color: #7dd3fc;
       font-weight: 900;
       font-size: 0.82rem;
@@ -410,7 +436,7 @@
     }
 
     .turbo-btn:hover {
-      background: rgba(14, 165, 233, 0.28);
+      background: rgba(14, 165, 233, 0.3);
     }
 
     /* Counter & Win/Loss Tracker */
@@ -463,14 +489,14 @@
     }
 
     .win-btn {
-      background: rgba(16, 185, 129, 0.16);
-      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(52, 211, 153, 0.5);
       color: #6ee7b7;
     }
 
     .loss-btn {
-      background: rgba(244, 63, 94, 0.16);
-      border-color: rgba(251, 113, 133, 0.45);
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(251, 113, 133, 0.5);
       color: #fda4af;
     }
 
@@ -510,20 +536,22 @@
       color: #fde047;
     }
 
+    /* Bright, non-darkening Anti-Ban panel */
     .antiban-panel {
-      background: var(--glass);
+      background: rgba(18, 28, 56, 0.78);
       border: 1px solid var(--glass-border);
-      border-radius: 14px;
-      padding: 10px 12px;
+      border-radius: 15px;
+      padding: 11px 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
     .antiban-panel.active-shield {
-      border-color: rgba(52, 211, 153, 0.65);
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.2);
+      background: rgba(16, 58, 52, 0.72);
+      border-color: rgba(52, 211, 153, 0.78);
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.28);
     }
 
     .antiban-top {
@@ -598,20 +626,25 @@
       padding: 5px 9px;
       border-radius: 8px;
       border: 1px solid var(--glass-border);
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.09);
       color: #fff;
       font-size: 0.76rem;
       font-weight: 800;
       cursor: pointer;
     }
 
-    /* Sections */
+    .mini-btn:hover {
+      border-color: var(--gold-1);
+    }
+
+    /* Sections & Extra Bottom Features */
     .section-box {
       background: var(--glass);
       border: 1px solid var(--glass-border);
-      border-radius: 16px;
+      border-radius: 17px;
       padding: 14px 12px;
       backdrop-filter: blur(12px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
     }
 
     .section-box h2 {
@@ -619,8 +652,58 @@
       text-align: center;
       font-size: 0.98rem;
       font-weight: 900;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.8px;
       color: #fde047;
+    }
+
+    .power-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .power-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .power-num {
+      font-size: 1.15rem;
+      font-weight: 950;
+      color: #fde047;
+    }
+
+    .power-lbl {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .power-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .power-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      background: rgba(250, 204, 21, 0.14);
+      color: #fef08a;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .power-btn:hover {
+      background: rgba(250, 204, 21, 0.24);
     }
 
     .live-grid {
@@ -636,15 +719,15 @@
       gap: 10px;
       padding: 9px 11px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
       text-decoration: none;
       color: #fff;
     }
 
     .live-card:hover {
       border-color: rgba(250, 204, 21, 0.35);
-      background: rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.1);
     }
 
     .live-left-card {
@@ -735,7 +818,7 @@
       gap: 5px;
       padding: 4px 8px;
       border-radius: 8px;
-      background: rgba(0, 0, 0, 0.36);
+      background: rgba(0, 0, 0, 0.34);
       font-size: 0.8rem;
       font-weight: 800;
     }
@@ -768,7 +851,7 @@
       gap: 8px;
       padding: 6px 9px;
       border-radius: 9px;
-      background: rgba(0, 0, 0, 0.28);
+      background: rgba(0, 0, 0, 0.26);
       margin-bottom: 5px;
       font-weight: 800;
       font-size: 0.82rem;
@@ -826,7 +909,7 @@
       font-weight: 700;
     }
 
-    /* Rolling Overlay */
+    /* Rolling Overlay — colorful & glowing, never pitch dark */
     .roll-overlay {
       position: fixed;
       inset: 0;
@@ -837,8 +920,10 @@
       justify-content: center;
       gap: 18px;
       background:
-        radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.16), transparent 56%),
-        linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+        radial-gradient(circle at 50% 42%, rgba(250, 204, 21, 0.25), transparent 55%),
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.22), transparent 50%),
+        linear-gradient(155deg, rgba(12, 18, 38, 0.92) 0%, rgba(24, 34, 68, 0.92) 52%, rgba(45, 22, 78, 0.92) 100%);
+      backdrop-filter: blur(8px);
     }
 
     .roll-overlay.active {
@@ -850,6 +935,7 @@
       font-weight: 950;
       letter-spacing: 2px;
       color: #fde047;
+      text-shadow: 0 0 18px rgba(250, 204, 21, 0.45);
     }
 
     .overlay-dice-row {
@@ -864,8 +950,9 @@
       width: 66px;
       height: 66px;
       border-radius: 18px;
-      background: rgba(30, 41, 59, 0.92);
+      background: linear-gradient(145deg, rgba(51, 65, 105, 0.95), rgba(23, 33, 64, 0.95));
       border: 2px solid #fde047;
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -895,8 +982,8 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(2, 6, 23, 0.8);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
     }
 
     .modal-backdrop.open {
@@ -906,8 +993,8 @@
     .modal-card {
       width: 100%;
       max-width: 392px;
-      background: linear-gradient(160deg, #1e293b 0%, #090d16 100%);
-      border: 1px solid rgba(250, 204, 21, 0.3);
+      background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid rgba(250, 204, 21, 0.32);
       border-radius: 18px;
       padding: 16px;
       color: #fff;
@@ -983,7 +1070,7 @@
 
   <main id="top" class="page">
     <header class="vxr-hero">
-      <div class="vxr-sub">✦ PRISM DICE STUDIO ✦</div>
+      <div class="vxr-sub">✦ ULTRA PRISM STUDIO ✦</div>
       <h1 class="vxr-big-logo">VXR</h1>
       <div class="vxr-caption">COLOR DICE &amp; LIVE ROLLER</div>
     </header>
@@ -1011,7 +1098,7 @@
       </select>
 
       <select id="themeSelect" aria-label="Select Theme">
-        <option value="default" selected>VXR Gold</option>
+        <option value="default" selected>VXR Ultra Gold</option>
         <option value="Aurora">Aurora Cyan</option>
         <option value="Neon-Rose">Neon Rose</option>
         <option value="Emerald">Emerald Pro</option>
@@ -1026,7 +1113,7 @@
       <div id="diceGrid" class="dice-grid"></div>
       <div id="comboBadge" class="combo-badge"></div>
       <div class="id-bar">
-        <span id="rollIdText">ID: vxrPrism88</span>
+        <span id="rollIdText">ID: vxr_Ultra88</span>
         <button id="quickCopyIdBtn" class="copy-chip" type="button">Copy</button>
       </div>
       <button id="verifyBtn" class="verify-btn" type="button">↻ Verify History</button>
@@ -1085,10 +1172,32 @@
         </div>
       </div>
       <div id="shieldStatusText" class="shield-status">
-        <span>🛡️ Shield: STANDBY (Standard roll pace)</span>
+        <span>🛡️ Shield: STANDBY (Bright full color)</span>
         <span id="shieldCodeText">KEY: OFF</span>
       </div>
     </div>
+
+    <section class="section-box">
+      <h2>VXR POWER DECK</h2>
+      <div class="power-grid">
+        <div class="power-tile">
+          <div id="comboCountStat" class="power-num">0</div>
+          <div class="power-lbl">3x+ Combos</div>
+        </div>
+        <div class="power-tile">
+          <div id="totalRollsStat" class="power-num">0</div>
+          <div class="power-lbl">Total Rolls</div>
+        </div>
+        <div class="power-tile">
+          <div id="paceStat" class="power-num" style="font-size:0.88rem;line-height:1.45;">NORM</div>
+          <div class="power-lbl">Roll Pace</div>
+        </div>
+      </div>
+      <div class="power-actions">
+        <button id="copyStreamLineBtn" class="power-btn" type="button">📋 Copy Stream Roll</button>
+        <button id="luckyColorBtn" class="power-btn" type="button">✦ Lucky Color Pick</button>
+      </div>
+    </section>
 
     <section class="section-box">
       <h2>TIKTOK LIVE &amp; SPONSORS</h2>
@@ -1106,9 +1215,9 @@
     </section>
 
     <section id="how-it-works" class="section-box">
-      <h2>HOW VXR PRISM DICE WORK</h2>
+      <h2>HOW VXR ULTRA DICE WORK</h2>
       <p class="info-text">
-        Roll between 1 and 100 Prism Dice with custom combo weights, toggle <strong>Anti-Ban Mode</strong> for randomized roll pacing and shield IDs, or hit <strong>⚡ TURBO</strong> for instant rolls during live sessions.
+        Every die shows its color label right underneath, supports 1–100 dice, real Anti-Ban pacing &amp; Shield IDs without darkening the screen, instant Turbo rolls, and quick stream copy tools.
       </p>
     </section>
 
@@ -1118,40 +1227,35 @@
         <a href="#how-it-works">HOW IT WORKS</a>
         <a href="#about-us">ABOUT</a>
       </nav>
-      <div class="copyright">© 2026 VXR PRISM DICE</div>
+      <div class="copyright">© 2026 VXR ULTRA PRISM DICE</div>
     </footer>
   </main>
 
   <script>
-    const STORAGE_KEY = "vxr_prism_studio_v1";
+    const STORAGE_KEY = "vxr_ultra_prism_v2";
 
-    // Հավանականությունների բաշխում․
-    // 1 գույն (տարբեր գույներ) -> 50%
-    // 2 նույն գույն -> 25%
-    // 3 նույն գույն -> 15%
-    // 4 նույն գույն -> 10%
     const CHANCE_1_COLOR = 0.50;
     const CHANCE_2_SAME  = 0.25;
     const CHANCE_3_SAME  = 0.15;
 
     const DICE_COLORS = [
-      { name: "Ruby",     hex: "#e11d48", grad: "linear-gradient(145deg, #fb7185, #be123c)" },
-      { name: "Amber",    hex: "#ea580c", grad: "linear-gradient(145deg, #fdba74, #c2410c)" },
-      { name: "Solar",    hex: "#eab308", grad: "linear-gradient(145deg, #fef08a, #ca8a04)" },
-      { name: "Emerald",  hex: "#16a34a", grad: "linear-gradient(145deg, #6ee7b7, #15803d)" },
-      { name: "Sapphire", hex: "#2563eb", grad: "linear-gradient(145deg, #7dd3fc, #1d4ed8)" },
-      { name: "Violet",   hex: "#9333ea", grad: "linear-gradient(145deg, #d8b4fe, #7e22ce)" }
+      { name: "Ruby",     hex: "#e11d48", textHex: "#fda4af", grad: "linear-gradient(145deg, #fb7185, #be123c)" },
+      { name: "Amber",    hex: "#ea580c", textHex: "#fdba74", grad: "linear-gradient(145deg, #fdba74, #c2410c)" },
+      { name: "Solar",    hex: "#eab308", textHex: "#fef08a", grad: "linear-gradient(145deg, #fef08a, #ca8a04)" },
+      { name: "Emerald",  hex: "#16a34a", textHex: "#6ee7b7", grad: "linear-gradient(145deg, #6ee7b7, #15803d)" },
+      { name: "Sapphire", hex: "#2563eb", textHex: "#7dd3fc", grad: "linear-gradient(145deg, #7dd3fc, #1d4ed8)" },
+      { name: "Violet",   hex: "#9333ea", textHex: "#d8b4fe", grad: "linear-gradient(145deg, #d8b4fe, #7e22ce)" }
     ];
 
     const THEMES = {
-      "default":      { bg1: "#070913", bg2: "#11162a", bg3: "#1e1338", gold1: "#fef08a", gold2: "#f59e0b", shadow: "#92400e" },
-      "Aurora":       { bg1: "#04131c", bg2: "#082f49", bg3: "#0f172a", gold1: "#bae6fd", gold2: "#0284c7", shadow: "#0369a1" },
-      "Neon-Rose":    { bg1: "#180510", bg2: "#3b0724", bg3: "#1e1035", gold1: "#fecdd3", gold2: "#f43f5e", shadow: "#9f1239" },
-      "Emerald":      { bg1: "#031712", bg2: "#064e3b", bg3: "#0f172a", gold1: "#a7f3d0", gold2: "#10b981", shadow: "#047857" },
-      "Royal-Violet": { bg1: "#0c051c", bg2: "#2e1065", bg3: "#172554", gold1: "#e9d5ff", gold2: "#9333ea", shadow: "#6b21a8" },
-      "Bronze":       { bg1: "#1a0c04", bg2: "#451a03", bg3: "#291509", gold1: "#fcd34d", gold2: "#d97706", shadow: "#78350f" },
-      "Silver":       { bg1: "#0b0f17", bg2: "#1e293b", bg3: "#334155", gold1: "#f8fafc", gold2: "#94a3b8", shadow: "#475569" },
-      "Gold":         { bg1: "#1a1302", bg2: "#422006", bg3: "#713f12", gold1: "#fef08a", gold2: "#eab308", shadow: "#854d0e" }
+      "default":      { bg1: "#060916", bg2: "#111a36", bg3: "#28144a", gold1: "#fef08a", gold2: "#f59e0b", shadow: "#92400e" },
+      "Aurora":       { bg1: "#041622", bg2: "#0a385c", bg3: "#12203f", gold1: "#bae6fd", gold2: "#0284c7", shadow: "#0369a1" },
+      "Neon-Rose":    { bg1: "#1c0614", bg2: "#47092c", bg3: "#261242", gold1: "#fecdd3", gold2: "#f43f5e", shadow: "#9f1239" },
+      "Emerald":      { bg1: "#041c16", bg2: "#085c46", bg3: "#12203f", gold1: "#a7f3d0", gold2: "#10b981", shadow: "#047857" },
+      "Royal-Violet": { bg1: "#0e0622", bg2: "#38137a", bg3: "#1c2d68", gold1: "#e9d5ff", gold2: "#9333ea", shadow: "#6b21a8" },
+      "Bronze":       { bg1: "#1f0e05", bg2: "#521f04", bg3: "#331a0b", gold1: "#fcd34d", gold2: "#d97706", shadow: "#78350f" },
+      "Silver":       { bg1: "#0e1420", bg2: "#263449", bg3: "#3c4f6b", gold1: "#f8fafc", gold2: "#94a3b8", shadow: "#475569" },
+      "Gold":         { bg1: "#211803", bg2: "#4f2708", bg3: "#824915", gold1: "#fef08a", gold2: "#eab308", shadow: "#854d0e" }
     };
 
     const TIKTOK_LIVES = {
@@ -1175,6 +1279,7 @@
       counter: 0,
       wins: 0,
       losses: 0,
+      combosHit: 0,
       streak: 5,
       longestStreak: 3,
       totalRolls: 0,
@@ -1183,9 +1288,9 @@
       shieldKey: "OFF",
       isRolling: false,
       history: [
-        { id: "vxrPrism88", dice: initialRoll, shielded: false },
-        { id: "vxrRoll02", dice: [DICE_COLORS[4], DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2]], shielded: false },
-        { id: "vxrRoll03", dice: [DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[3]], shielded: false }
+        { id: "vxr_Ultra88", dice: initialRoll, shielded: false },
+        { id: "vxr_Roll02", dice: [DICE_COLORS[4], DICE_COLORS[0], DICE_COLORS[4], DICE_COLORS[2]], shielded: false },
+        { id: "vxr_Roll03", dice: [DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[1], DICE_COLORS[3]], shielded: false }
       ]
     };
 
@@ -1198,6 +1303,7 @@
           counter: state.counter,
           wins: state.wins,
           losses: state.losses,
+          combosHit: state.combosHit,
           streak: state.streak,
           longestStreak: state.longestStreak,
           totalRolls: state.totalRolls,
@@ -1221,6 +1327,7 @@
         if (typeof p.counter === "number") state.counter = p.counter;
         if (typeof p.wins === "number") state.wins = p.wins;
         if (typeof p.losses === "number") state.losses = p.losses;
+        if (typeof p.combosHit === "number") state.combosHit = p.combosHit;
         if (typeof p.streak === "number") state.streak = p.streak;
         if (typeof p.longestStreak === "number") state.longestStreak = p.longestStreak;
         if (typeof p.totalRolls === "number") state.totalRolls = p.totalRolls;
@@ -1232,14 +1339,13 @@
             ...item,
             dice: item.dice.map((d) => {
               const found = DICE_COLORS.find((c) => c.name === d.name);
-              return found ? { ...found, isNum: d.isNum } : d;
+              return found ? { ...found, label: d.label, isNum: d.isNum } : d;
             })
           }));
         }
       } catch (_) {}
     }
 
-    // Confetti FX
     const fxCanvas = document.getElementById("fxCanvas");
     const fxCtx = fxCanvas.getContext("2d");
     let particles = [];
@@ -1250,7 +1356,7 @@
     window.addEventListener("resize", resizeFx);
     resizeFx();
 
-    function spawnBurst(count = 26) {
+    function spawnBurst(count = 28) {
       const palette = ["#fde047", "#fb7185", "#38bdf8", "#4ade80", "#c084fc", "#fb923c"];
       const cx = fxCanvas.width / 2;
       const cy = fxCanvas.height * 0.34;
@@ -1290,7 +1396,6 @@
       requestAnimationFrame(loopFx);
     })();
 
-    // Web Audio
     let audioCtx = null;
     function ensureAudio() {
       if (!audioCtx) {
@@ -1442,6 +1547,9 @@
       const isCombo = bestCount >= 3;
 
       diceArr.forEach((d) => {
+        const slot = document.createElement("div");
+        slot.className = "die-slot";
+
         const die = document.createElement("div");
         const key = d.isNum ? d.label : d.name;
         die.className = "prism-die" + (isCombo && key === bestName ? " combo-ring" : "");
@@ -1457,7 +1565,15 @@
           core.className = "prism-core";
           die.appendChild(core);
         }
-        grid.appendChild(die);
+
+        const label = document.createElement("div");
+        label.className = "die-color-label";
+        label.textContent = d.isNum ? `#${d.label} (${d.name})` : d.name;
+        label.style.color = d.textHex || "#fde047";
+
+        slot.appendChild(die);
+        slot.appendChild(label);
+        grid.appendChild(slot);
       });
 
       if (isCombo) {
@@ -1467,6 +1583,12 @@
         badge.textContent = "";
         badge.classList.remove("show");
       }
+    }
+
+    function renderPowerDeck() {
+      document.getElementById("comboCountStat").textContent = String(state.combosHit);
+      document.getElementById("totalRollsStat").textContent = String(state.totalRolls);
+      document.getElementById("paceStat").textContent = state.antiBan ? "SHIELD" : "NORM";
     }
 
     function renderHistory() {
@@ -1528,14 +1650,15 @@
         if (state.shieldKey === "OFF") state.shieldKey = makeId("SHD").slice(4, 10).toUpperCase();
         panel.classList.add("active-shield");
         status.classList.add("on");
-        status.firstElementChild.textContent = "🛡️ Shield: ACTIVE (Randomized pacing + ID guard)";
+        status.firstElementChild.textContent = "🛡️ Shield: ACTIVE (Bright full color + ID guard)";
         code.textContent = `KEY: ${state.shieldKey}`;
       } else {
         panel.classList.remove("active-shield");
         status.classList.remove("on");
-        status.firstElementChild.textContent = "🛡️ Shield: STANDBY (Standard roll pace)";
+        status.firstElementChild.textContent = "🛡️ Shield: STANDBY (Bright full color)";
         code.textContent = "KEY: OFF";
       }
+      renderPowerDeck();
     }
 
     function updateThemeLocks() {
@@ -1593,6 +1716,7 @@
 
       state.streak += 1;
       state.totalRolls += 1;
+      if (bestCount >= 3) state.combosHit += 1;
       if (bestCount > state.longestStreak) state.longestStreak = bestCount;
 
       const badge = state.streak >= 10 ? "⚡ (Charged dice)" : "🔥 (Fire dice)";
@@ -1603,13 +1727,14 @@
       if (state.history.length > 20) state.history.pop();
 
       renderHistory();
+      renderPowerDeck();
       updateThemeLocks();
       syncAntiBanUI();
       saveState();
 
       const big = bestCount >= 3;
       playChime(big);
-      spawnBurst(big ? 40 : 18);
+      spawnBurst(big ? 44 : 18);
     }
 
     function startRoll(instantTurbo = false) {
@@ -1752,6 +1877,35 @@
       setTimeout(() => { btn.textContent = "Copy"; }, 1000);
     });
 
+    document.getElementById("copyStreamLineBtn").addEventListener("click", (e) => {
+      const cur = state.history[0] || { id: "vxr_Ultra88", dice: initialRoll, shielded: false };
+      const colorsStr = cur.dice.map((d) => (d.isNum ? `#${d.label}(${d.name})` : d.name)).join(" • ");
+      const line = `VXR DICE [${colorsStr}] | ID: ${cur.id}${cur.shielded ? " | 🛡️ SHIELD" : ""}`;
+      navigator.clipboard?.writeText(line).catch(() => {});
+      const btn = e.currentTarget;
+      const old = btn.textContent;
+      btn.textContent = "✅ Stream Copied!";
+      playTick(true);
+      setTimeout(() => { btn.textContent = old; }, 1200);
+    });
+
+    document.getElementById("luckyColorBtn").addEventListener("click", () => {
+      const pick = pickColor();
+      spawnBurst(24);
+      playChime(false);
+      openModal("✦ VXR LUCKY COLOR", `
+        <div class="verify-summary" style="text-align:center;">
+          <div style="width:54px;height:54px;margin:0 auto 10px;border-radius:16px;background:${pick.grad};border:2px solid #fff;"></div>
+          <div style="font-size:1.15rem;font-weight:950;color:${pick.textHex};">${pick.name.toUpperCase()}</div>
+          <div style="font-size:0.8rem;opacity:0.85;margin-top:4px;">Selected for your next live roll!</div>
+        </div>
+        <button id="closeLuckyBtn" class="modal-action-btn" type="button">Awesome</button>
+      `);
+      setTimeout(() => {
+        document.getElementById("closeLuckyBtn")?.addEventListener("click", closeModal);
+      }, 0);
+    });
+
     document.getElementById("antiBanCheck").addEventListener("change", (e) => {
       state.antiBan = e.target.checked;
       state.shieldKey = state.antiBan ? makeId("SHD").slice(4, 10).toUpperCase() : "OFF";
@@ -1761,7 +1915,7 @@
     });
 
     document.getElementById("verifyBtn").addEventListener("click", () => {
-      const cur = state.history[0] || { id: "vxrPrism88", dice: initialRoll, shielded: false };
+      const cur = state.history[0] || { id: "vxr_Ultra88", dice: initialRoll, shielded: false };
       openModal("↻ VERIFY ROLL", `
         <div class="verify-summary">
           <div><strong>Roll ID:</strong> <code>${cur.id}</code></div>
@@ -1805,6 +1959,7 @@
       state.counter = 0;
       state.wins = 0;
       state.losses = 0;
+      state.combosHit = 0;
       state.streak = 0;
       state.longestStreak = 0;
       state.totalRolls = 0;
@@ -1817,13 +1972,15 @@
       updateThemeLocks();
       renderDice(state.history[0].dice);
       renderHistory();
+      renderPowerDeck();
       playTick(false);
     });
 
-    const latest = state.history[0] || { id: "vxrPrism88", dice: initialRoll };
+    const latest = state.history[0] || { id: "vxr_Ultra88", dice: initialRoll };
     document.getElementById("rollIdText").textContent = `ID: ${latest.id}`;
     renderDice(latest.dice);
     renderHistory();
+    renderPowerDeck();
   </script>
 </body>
 </html>
