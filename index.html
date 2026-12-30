@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#071916" />
-  <title>VXR — Christmas Color Dice</title>
+  <meta name="theme-color" content="#071d17" />
+  <title>VXR — Christmas Color Dice (Extended Edition)</title>
   <style>
     :root {
-      --bg-1: #071916;
-      --bg-2: #0f2d27;
-      --bg-3: #2b0f1b;
-      --glass: rgba(12, 30, 29, 0.84);
-      --glass-border: rgba(255, 255, 255, 0.2);
+      --bg-1: #061813;
+      --bg-2: #0d2f24;
+      --bg-3: #330d19;
+      --glass: rgba(10, 31, 25, 0.85);
+      --glass-border: rgba(254, 240, 138, 0.28);
       --gold-1: #fef08a;
-      --gold-2: #ef4444;
-      --gold-shadow: #7f1d1d;
-      --text-main: #f8fafc;
-      --text-muted: #cbd5e1;
+      --gold-2: #f59e0b;
+      --red-1: #ef4444;
+      --green-1: #22c55e;
+      --snow: #f8fafc;
+      --muted: #cbd5e1;
     }
 
     * {
@@ -31,30 +32,64 @@
       margin: 0;
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      color: var(--text-main);
+      color: var(--snow);
       background:
-        radial-gradient(circle at 15% 10%, rgba(239, 68, 68, 0.26), transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(34, 197, 94, 0.26), transparent 45%),
+        radial-gradient(circle at 12% 8%, rgba(239, 68, 68, 0.28), transparent 44%),
+        radial-gradient(circle at 88% 14%, rgba(34, 197, 94, 0.28), transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(250, 204, 21, 0.22), transparent 52%),
         linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
       background-attachment: fixed;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Full Christmas Emoji Background */
-    .xmas-emoji-bg {
+    /* Full-screen Christmas Snow + Tree Backdrop Layer */
+    .xmas-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 80% 35%, rgba(254, 240, 138, 0.08), transparent 35%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(34, 197, 94, 0.04) 0px,
+          rgba(34, 197, 94, 0.04) 14px,
+          rgba(239, 68, 68, 0.04) 14px,
+          rgba(239, 68, 68, 0.04) 28px
+        );
+    }
+
+    .xmas-emoji-wall {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      opacity: 0.22;
-      font-size: 1.55rem;
-      line-height: 2.3;
-      letter-spacing: 0.7rem;
+      opacity: 0.24;
+      font-size: 1.5rem;
+      line-height: 2.35;
+      letter-spacing: 0.65rem;
       word-break: break-all;
       padding: 6px;
-      filter: saturate(1.1);
+    }
+
+    /* Bottom Christmas Trees Silhouette Strip */
+    .xmas-trees-footer-bg {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 110px;
+      z-index: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      font-size: 3.1rem;
+      opacity: 0.35;
+      filter: drop-shadow(0 -6px 14px rgba(34, 197, 94, 0.25));
     }
 
     #fxCanvas {
@@ -66,223 +101,438 @@
       z-index: 9995;
     }
 
+    /* Garland Lights Strip */
+    .garland-lights {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 10px 8px;
+      gap: 4px;
+    }
+    .bulb {
+      width: 11px;
+      height: 15px;
+      border-radius: 50% 50% 45% 45%;
+      animation: bulbGlow 1.4s infinite alternate ease-in-out;
+    }
+    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+    .bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.3s; }
+    .bulb:nth-child(4n+3) { background: #fde047; box-shadow: 0 0 10px #fde047; animation-delay: 0.6s; }
+    .bulb:nth-child(4n)   { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 0.9s; }
+    @keyframes bulbGlow {
+      0% { opacity: 0.55; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
     .page {
       position: relative;
       z-index: 1;
-      max-width: 452px;
+      max-width: 468px;
       margin: 0 auto;
-      padding: 14px 12px 68px;
+      padding: 10px 12px 110px;
       display: flex;
       flex-direction: column;
       gap: 11px;
     }
 
-    /* Christmas Hero + PFP */
+    /* Hero + Christmas PFP + Banner */
     .vxr-hero {
       text-align: center;
-      padding: 8px 10px 10px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(22, 101, 52, 0.45), rgba(153, 27, 27, 0.45));
-      border: 1px solid rgba(254, 240, 138, 0.38);
-      backdrop-filter: blur(8px);
+      padding: 12px 12px 14px;
+      border-radius: 22px;
+      background:
+        linear-gradient(180deg, rgba(22, 101, 52, 0.55), rgba(153, 27, 27, 0.55)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ctext x='8' y='28' font-size='18'%3E%E2%9D%84%3C/text%3E%3Ctext x='36' y='50' font-size='16'%3E%E2%AD%90%3C/text%3E%3C/svg%3E");
+      border: 2px solid rgba(254, 240, 138, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     }
-    .vxr-pfp-wrap {
-      width: 78px;
-      height: 78px;
+
+    .vxr-pfp-ring {
+      width: 88px;
+      height: 88px;
       margin: 0 auto 8px;
       border-radius: 50%;
-      padding: 3px;
-      background: linear-gradient(135deg, #ef4444, #fef08a, #22c55e, #ffffff);
-      box-shadow: 0 0 24px rgba(254, 240, 138, 0.4);
+      padding: 4px;
+      background: conic-gradient(#ef4444, #fde047, #22c55e, #ffffff, #ef4444);
+      box-shadow: 0 0 26px rgba(254, 240, 138, 0.48);
     }
     .vxr-pfp {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #dc2626, #14532d 75%);
+      background: radial-gradient(circle at 30% 25%, #dc2626, #064e3b 78%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.2rem;
-      border: 2px solid rgba(255, 255, 255, 0.7);
+      font-size: 2.5rem;
+      border: 2px solid rgba(255, 255, 255, 0.85);
     }
-    .vxr-sub { font-size: 0.68rem; font-weight: 900; letter-spacing: 2.6px; color: #fef08a; text-transform: uppercase; }
+
+    .vxr-sub {
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 2.6px;
+      color: #fef08a;
+      text-transform: uppercase;
+    }
     .vxr-big-logo {
-      margin: 2px 0 0;
-      font-size: 3.1rem;
+      margin: 3px 0 0;
+      font-size: 3.35rem;
       line-height: 0.98;
       font-weight: 950;
-      letter-spacing: 5px;
-      background: linear-gradient(180deg, #ffffff 0%, #fef08a 45%, #ef4444 100%);
+      letter-spacing: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #fef08a 42%, #ef4444 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .vxr-caption { margin-top: 4px; font-size: 0.74rem; font-weight: 900; letter-spacing: 1.4px; color: #dcfce7; }
+    .vxr-caption {
+      margin-top: 6px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 1.4px;
+      color: #dcfce7;
+    }
 
-    /* Christmas Banner */
-    .live-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; border-radius: 14px;
-      background: linear-gradient(95deg, rgba(220, 38, 38, 0.55), rgba(15, 23, 42, 0.88), rgba(22, 163, 74, 0.55));
-      border: 1px solid rgba(254, 240, 138, 0.6); text-decoration: none; color: #fff;
+    .xmas-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: linear-gradient(95deg, #991b1b, #14532d, #991b1b);
+      border: 2px solid rgba(254, 240, 138, 0.65);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
     }
-    .live-left { display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 0.82rem; }
-    .live-dot-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: #ef4444; color: #fff; padding: 3px 8px; border-radius: 999px; font-size: 0.68rem; font-weight: 900;
-    }
-    .live-btn-pill {
+    .xmas-banner-pill {
       background: linear-gradient(180deg, #fef08a, #f59e0b);
-      color: #090d16; padding: 6px 10px; border-radius: 9px; font-size: 0.7rem; font-weight: 900; white-space: nowrap;
+      color: #071d17;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 950;
+      white-space: nowrap;
     }
 
-    .top-selects { display: grid; grid-template-columns: 0.9fr 1.05fr 1.1fr; gap: 7px; }
+    .top-selects {
+      display: grid;
+      grid-template-columns: 0.9fr 1.05fr 1.1fr;
+      gap: 7px;
+    }
     .top-selects select {
-      width: 100%; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--glass-border);
-      background: rgba(15, 23, 42, 0.9); color: #fff; font-weight: 800; font-size: 0.8rem; text-transform: uppercase;
+      width: 100%;
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(254, 240, 138, 0.45);
+      background: linear-gradient(180deg, #14532d, #071d17);
+      color: #fef9c3;
+      font-weight: 900;
+      font-size: 0.78rem;
+      text-transform: uppercase;
     }
 
     /* Christmas Dice Stage */
     .dice-stage {
-      background: linear-gradient(180deg, rgba(20, 83, 45, 0.75), rgba(127, 29, 29, 0.65));
-      border: 2px solid rgba(254, 240, 138, 0.42);
-      border-radius: 20px; padding: 16px 10px 13px;
-      display: flex; flex-direction: column; align-items: center; gap: 11px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+      background: linear-gradient(180deg, rgba(20, 83, 45, 0.85), rgba(127, 29, 29, 0.78));
+      border: 2px solid rgba(254, 240, 138, 0.52);
+      border-radius: 22px;
+      padding: 16px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
     }
-    .dice-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; min-height: 98px; align-items: flex-start; }
+    .dice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px 12px;
+      min-height: 100px;
+      align-items: flex-start;
+    }
     .die-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
     .color-die {
-      width: 74px; height: 74px; border-radius: 18px; position: relative;
-      display: flex; align-items: center; justify-content: center;
-      border: 2px solid rgba(255, 255, 255, 0.72);
-      box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.38);
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.42);
       animation: diePop 0.28s cubic-bezier(0.22, 1.32, 0.36, 1);
     }
-    .color-die.combo-ring { border-color: #fde047; box-shadow: 0 0 22px rgba(250, 204, 21, 0.9); }
-    @keyframes diePop { 0% { transform: scale(0.75); opacity: 0.4; } 100% { transform: scale(1); opacity: 1; } }
-    .die-pip { width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); }
-    .die-num { font-size: 1.35rem; font-weight: 950; color: #fff; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7); }
+    .color-die::before {
+      content: "❄";
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+    .color-die.combo-ring {
+      border-color: #fde047;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.95);
+    }
+    @keyframes diePop {
+      0% { transform: scale(0.75); opacity: 0.4; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .die-pip { width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); }
+    .die-num { font-size: 1.35rem; font-weight: 950; color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,0.75); }
     .die-label {
-      font-size: 0.72rem; font-weight: 900; letter-spacing: 0.7px; text-transform: uppercase;
-      padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+      color: #fef9c3;
     }
 
-    .combo-badge { display: none; padding: 4px 13px; border-radius: 999px; background: rgba(250, 204, 21, 0.22); border: 1px solid #fde047; color: #fde047; font-size: 0.8rem; font-weight: 900; }
-    .combo-badge.show { display: inline-flex; align-items: center; gap: 5px; }
+    .combo-badge {
+      display: none;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.24);
+      border: 1px solid #fde047;
+      color: #fef08a;
+      font-size: 0.8rem;
+      font-weight: 950;
+    }
+    .combo-badge.show { display: inline-flex; }
 
-    .id-bar { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 800; color: #fef9c3; }
-    .copy-chip { border: 1px solid rgba(255,255,255,0.28); background: rgba(0,0,0,0.3); color: #fff; border-radius: 7px; padding: 2px 9px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
-    .verify-btn { width: 100%; padding: 10px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.28); color: #fff; font-weight: 800; cursor: pointer; }
+    .id-bar { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 900; color: #fef9c3; }
+    .copy-chip {
+      border: 1px solid rgba(254, 240, 138, 0.5);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      border-radius: 8px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .verify-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(254, 240, 138, 0.45);
+      background: linear-gradient(90deg, rgba(22, 101, 52, 0.65), rgba(153, 27, 27, 0.65));
+      color: #fef9c3;
+      font-weight: 900;
+      cursor: pointer;
+    }
 
     .roll-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
     .go-btn {
-      padding: 16px; border: none; border-radius: 14px;
-      background: linear-gradient(180deg, #fef08a 0%, #ef4444 100%);
-      color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.45);
-      font-weight: 950; font-size: 1.24rem; letter-spacing: 1.2px; cursor: pointer;
-      box-shadow: 0 6px 0 #7f1d1d, 0 12px 24px rgba(239, 68, 68, 0.34);
+      padding: 16px;
+      border: 2px solid #fef08a;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+      color: #fef9c3;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.55);
+      font-weight: 950;
+      font-size: 1.24rem;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #450a0a, 0 12px 24px rgba(239, 68, 68, 0.35);
     }
     .go-btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .turbo-btn {
-      padding: 0 14px; border-radius: 14px; border: 1px solid rgba(134, 239, 172, 0.65);
-      background: rgba(22, 163, 74, 0.35); color: #dcfce7; font-weight: 900; font-size: 0.82rem;
-      cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 14px;
+      border-radius: 16px;
+      border: 2px solid #86efac;
+      background: linear-gradient(180deg, #22c55e, #14532d);
+      color: #fff;
+      font-weight: 950;
+      font-size: 0.82rem;
+      cursor: pointer;
     }
 
     .counter-row { display: grid; grid-template-columns: 1fr 1fr 1.25fr 1fr 1fr; gap: 7px; align-items: center; }
-    .cnt-btn { padding: 10px 4px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass); color: #fff; font-weight: 800; cursor: pointer; }
-    .cnt-display { text-align: center; font-size: 1.9rem; font-weight: 950; color: #fde047; }
-    .wl-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .wl-btn { padding: 9px 10px; border-radius: 11px; font-weight: 900; font-size: 0.82rem; cursor: pointer; }
-    .win-btn { background: rgba(22, 163, 74, 0.28); border: 1px solid rgba(74, 222, 128, 0.6); color: #bbf7d0; }
-    .loss-btn { background: rgba(220, 38, 38, 0.28); border: 1px solid rgba(248, 113, 113, 0.6); color: #fecaca; }
+    .cnt-btn {
+      padding: 10px 4px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(254, 240, 138, 0.4);
+      background: linear-gradient(180deg, #14532d, #071d17);
+      color: #fef9c3;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .cnt-display { text-align: center; font-size: 1.95rem; font-weight: 950; color: #fde047; }
 
-    .status-center { text-align: center; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; font-weight: 800; }
+    .wl-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .wl-btn {
+      padding: 10px;
+      border-radius: 12px;
+      font-weight: 950;
+      font-size: 0.84rem;
+      cursor: pointer;
+      border: 1.5px solid rgba(254, 240, 138, 0.45);
+    }
+    .win-btn { background: linear-gradient(180deg, #16a34a, #064e3b); color: #fef9c3; }
+    .loss-btn { background: linear-gradient(180deg, #dc2626, #450a0a); color: #fef9c3; }
+
+    .status-center { text-align: center; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; font-weight: 900; color: #fef9c3; }
     .online-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; margin-right: 6px; }
-    .colors-text { text-align: center; font-size: 0.88rem; font-weight: 800; }
-    .chances-link { text-align: center; font-size: 0.84rem; font-weight: 800; text-decoration: underline; cursor: pointer; color: #fde047; }
+    .colors-text { text-align: center; font-size: 0.9rem; font-weight: 900; }
+    .chances-link { text-align: center; font-size: 0.84rem; font-weight: 900; text-decoration: underline; cursor: pointer; color: #fde047; }
 
     .section-box {
-      background: var(--glass); border: 1px solid var(--glass-border);
-      border-radius: 17px; padding: 14px 12px; backdrop-filter: blur(12px);
+      background: var(--glass);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 14px 12px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
     }
-    .section-box h2 { margin: 0 0 10px; text-align: center; font-size: 0.98rem; font-weight: 900; letter-spacing: 0.8px; color: #fde047; }
+    .section-box h2 {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 950;
+      letter-spacing: 0.8px;
+      color: #fde047;
+    }
 
     .stats-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 8px; }
-    .stat-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.35); font-size: 0.8rem; font-weight: 800; }
-    .mini-color { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid rgba(255,255,255,0.5); }
-    .history-line { display: flex; align-items: center; gap: 8px; padding: 6px 9px; border-radius: 9px; background: rgba(0,0,0,0.28); margin-bottom: 5px; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
-    .history-dice { display: flex; gap: 5px; flex-wrap: wrap; }
-    .h-die { width: 21px; height: 21px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 900; }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 8px; border-radius: 8px;
+      background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(254, 240, 138, 0.25);
+      font-size: 0.8rem; font-weight: 900; color: #fef9c3;
+    }
+    .mini-color { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid rgba(255,255,255,0.65); }
 
-    /* YT Search + Send section at bottom */
+    .history-line {
+      display: flex; align-items: center; gap: 8px; padding: 6px 9px;
+      border-radius: 10px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 5px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
+    }
+    .history-dice { display: flex; gap: 5px; flex-wrap: wrap; }
+    .h-die { width: 21px; height: 21px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 900; }
+
+    /* Bottom YT Color Search + Send */
     .yt-search-form { display: flex; gap: 8px; }
     .yt-search-input {
-      flex: 1; padding: 11px 12px; border-radius: 12px;
-      border: 1px solid rgba(254, 240, 138, 0.45);
-      background: rgba(7, 25, 22, 0.9); color: #fff; font-weight: 800; font-size: 0.88rem; outline: none;
+      flex: 1;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 2px solid rgba(254, 240, 138, 0.55);
+      background: rgba(6, 24, 19, 0.92);
+      color: #fef9c3;
+      font-weight: 900;
+      font-size: 0.9rem;
+      outline: none;
     }
     .yt-send-btn {
-      padding: 11px 16px; border-radius: 12px; border: none;
-      background: linear-gradient(180deg, #fef08a, #ef4444);
-      color: #fff; font-weight: 950; font-size: 0.86rem; cursor: pointer;
-      box-shadow: 0 4px 0 #7f1d1d;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 2px solid #fef08a;
+      background: linear-gradient(180deg, #22c55e, #14532d);
+      color: #fff;
+      font-weight: 950;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #052e16;
     }
+
     .yt-drop-slot {
       margin-top: 10px;
-      min-height: 54px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px dashed rgba(254, 240, 138, 0.4);
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      padding: 10px; font-weight: 900; font-size: 0.86rem;
+      min-height: 60px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1.5px dashed rgba(254, 240, 138, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 12px;
+      font-weight: 900;
+      font-size: 0.86rem;
+      color: #fef9c3;
+      text-align: center;
     }
-    .yt-falling { animation: ytColorFall 0.55s cubic-bezier(0.22, 1.38, 0.36, 1); }
-    @keyframes ytColorFall {
-      0% { transform: translateY(-42px) scale(0.8); opacity: 0; }
+
+    .yt-falling {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid #fde047;
+      animation: ytDropAnim 0.6s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    @keyframes ytDropAnim {
+      0% { transform: translateY(-48px) scale(0.75); opacity: 0; }
       100% { transform: translateY(0) scale(1); opacity: 1; }
     }
 
-    /* Roll Overlay */
+    /* Christmas Rolling Overlay */
     .roll-overlay {
-      position: fixed; inset: 0; z-index: 9990; display: none; flex-direction: column;
-      align-items: center; justify-content: center; gap: 18px;
-      background: linear-gradient(155deg, rgba(7, 25, 22, 0.95), rgba(127, 29, 29, 0.95));
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: linear-gradient(155deg, rgba(6, 24, 19, 0.96), rgba(127, 29, 29, 0.96));
       backdrop-filter: blur(8px);
     }
     .roll-overlay.active { display: flex; }
-    .rolling-label { font-size: 1.65rem; font-weight: 950; letter-spacing: 2px; color: #fde047; }
+    .rolling-label { font-size: 1.65rem; font-weight: 950; letter-spacing: 2px; color: #fde047; text-align: center; }
     .overlay-dice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 16px; }
     .overlay-die {
-      width: 64px; height: 64px; border-radius: 18px; background: rgba(20, 83, 45, 0.92);
-      border: 2px solid #fde047; animation: tumble 0.2s infinite alternate ease-in-out;
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #16a34a, #991b1b);
+      border: 2.5px solid #fde047;
+      animation: tumble 0.2s infinite alternate ease-in-out;
     }
-    @keyframes tumble { 0% { transform: translateY(-5px) rotate(-12deg); } 100% { transform: translateY(5px) rotate(12deg); } }
+    @keyframes tumble {
+      0% { transform: translateY(-6px) rotate(-14deg); }
+      100% { transform: translateY(6px) rotate(14deg); }
+    }
 
-    .modal-backdrop { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,0.75); }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,0.78); }
     .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 380px; background: #0f2d27; border: 1px solid #fde047; border-radius: 18px; padding: 16px; color: #fff; }
+    .modal-card { width: 100%; max-width: 390px; background: linear-gradient(160deg, #14532d, #071d17); border: 2px solid #fde047; border-radius: 18px; padding: 16px; color: #fff; }
     .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .modal-top h3 { margin: 0; color: #fde047; }
-    .modal-close { border: none; background: rgba(255,255,255,0.15); color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; }
-    .modal-action-btn { width: 100%; padding: 10px; border: none; border-radius: 10px; background: #fde047; color: #071916; font-weight: 900; cursor: pointer; margin-top: 8px; }
+    .modal-close { border: none; background: rgba(255,255,255,0.18); color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; }
+    .modal-action-btn { width: 100%; padding: 10px; border: none; border-radius: 10px; background: #fde047; color: #071d17; font-weight: 950; cursor: pointer; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <div class="xmas-emoji-bg" aria-hidden="true">
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪
+  <div class="xmas-backdrop" aria-hidden="true"></div>
+  <div class="xmas-emoji-wall" aria-hidden="true">
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
   </div>
   <canvas id="fxCanvas"></canvas>
 
+  <div class="xmas-trees-footer-bg" aria-hidden="true">
+    <span>🎄</span><span>🎄</span><span>⛄</span><span>🎄</span><span>🎄</span><span>🎁</span><span>🎄</span><span>🎄</span>
+  </div>
+
   <div id="rollOverlay" class="roll-overlay" aria-hidden="true">
-    <div id="rollingLabel" class="rolling-label">🎄 ROLLING.. 🎅</div>
+    <div id="rollingLabel" class="rolling-label">🎄 CHRISTMAS ROLLING.. 🎅</div>
     <div id="overlayDiceRow" class="overlay-dice-row"></div>
   </div>
 
@@ -297,19 +547,23 @@
   </div>
 
   <main id="top" class="page">
+    <div class="garland-lights" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    </div>
+
     <header class="vxr-hero">
-      <div class="vxr-pfp-wrap"><div class="vxr-pfp">🎅</div></div>
-      <div class="vxr-sub">🎄 CHRISTMAS SPECIAL EDITION 🎄</div>
+      <div class="vxr-pfp-ring"><div class="vxr-pfp">🎅</div></div>
+      <div class="vxr-sub">🎄 NORTHRIDGE CHRISTMAS EDITION 🎄</div>
       <h1 class="vxr-big-logo">VXR</h1>
-      <div class="vxr-caption">CHRISTMAS DICE • BANNER • PFP</div>
+      <div class="vxr-caption">CHRISTMAS DICE • SNOW • TREES • BANNER</div>
     </header>
 
-    <a class="live-banner" href="https://www.tiktok.com/@vxr_dice/live" target="_blank" rel="noopener noreferrer">
-      <div class="live-left">
-        <span class="live-dot-badge">LIVE</span>
-        <span>🎁 VXR CHRISTMAS LIVE BANNER</span>
-      </div>
-      <span class="live-btn-pill">WATCH ▶</span>
+    <a class="xmas-banner" href="https://www.tiktok.com/@vxr_dice/live" target="_blank" rel="noopener noreferrer">
+      <span>🎁 VXR CHRISTMAS LIVE BANNER</span>
+      <span class="xmas-banner-pill">LIVE ▶</span>
     </a>
 
     <div class="top-selects">
@@ -320,8 +574,8 @@
         <option value="perya">Perya Dice</option>
       </select>
       <select id="themeSelect" aria-label="Theme">
-        <option value="default" selected>Xmas Red/Green</option>
-        <option value="snow">Snow Gold</option>
+        <option value="xmas" selected>Xmas Red/Green</option>
+        <option value="gold">Snow Gold</option>
       </select>
     </div>
 
@@ -337,7 +591,7 @@
 
     <div class="roll-actions">
       <button id="goAgainBtn" class="go-btn" type="button">🎄 GO AGAIN !</button>
-      <button id="turboBtn" class="turbo-btn" type="button"><span>⚡ TURBO</span></button>
+      <button id="turboBtn" class="turbo-btn" type="button">⚡ TURBO</button>
     </div>
 
     <div class="counter-row">
@@ -354,7 +608,7 @@
     </div>
 
     <div class="status-center">
-      <div id="streakLabel">Rolls: 0 (1st roll locks YT drop)</div>
+      <div id="streakLabel">Rolls: 0 (1st roll locks YT color)</div>
       <div><span class="online-dot"></span>Users online: 619</div>
     </div>
 
@@ -371,20 +625,27 @@
     <div id="chancesBtn" class="chances-link">See your chances of winning ...</div>
 
     <section class="section-box">
-      <h2>LAST 20 ROLLS</h2>
+      <h2>🎄 LAST 20 ROLLS</h2>
       <div id="statsBar" class="stats-bar"></div>
       <div id="thisRollBox"></div>
       <div id="prevRollsBox"></div>
     </section>
 
-    <section id="yt-search-section" class="section-box">
-      <h2>🎬 YT SEARCH (COLOR)</h2>
+    <section class="section-box">
+      <h2>❄️ CHRISTMAS NOTES</h2>
+      <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#dcfce7;text-align:center;">
+        During rolling and on the 1st roll, YT color does not drop. Starting from the next roll, YT color can drop (or stay skipped by chance).
+      </p>
+    </section>
+
+    <section id="yt-search-bottom" class="section-box">
+      <h2>🎬 YT SEARCH (ENGLISH COLOR)</h2>
       <div class="yt-search-form">
-        <input id="ytSearchInput" class="yt-search-input" type="text" placeholder="yt search color (Red, Blue, Green...)" />
+        <input id="ytSearchInput" class="yt-search-input" type="text" placeholder="Type color in English (Red, Blue, Green...)" />
         <button id="ytSendBtn" class="yt-send-btn" type="button">Send</button>
       </div>
       <div id="ytDropSlot" class="yt-drop-slot">
-        <span>❄️ YT color won't drop during rolling or on the 1st roll.</span>
+        <span>🎄 Type a color, press Send, then roll. YT color won't drop during rolling or on the 1st roll.</span>
       </div>
     </section>
   </main>
@@ -405,9 +666,9 @@
       counter: 0,
       wins: 0,
       losses: 0,
-      rollsDone: 0,      // 1st roll -> NO YT drop; 2nd+ roll -> YT drop allowed
-      isRolling: false,    // While rolling -> NO YT drop
-      pendingYtQuery: "",
+      rollsDone: 0,
+      isRolling: false,
+      ytQuery: "",
       history: [
         { id: "vxr_Xmas88", dice: [DICE_COLORS[0], DICE_COLORS[3], DICE_COLORS[2], DICE_COLORS[4]] }
       ]
@@ -415,22 +676,33 @@
 
     const fxCanvas = document.getElementById("fxCanvas");
     const fxCtx = fxCanvas.getContext("2d");
-    const snow = Array.from({ length: 40 }, () => ({
+    const flakes = Array.from({ length: 65 }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      r: 1.5 + Math.random() * 2.5,
-      v: 0.7 + Math.random() * 1.4
+      r: 1.5 + Math.random() * 3.2,
+      vy: 0.7 + Math.random() * 1.6,
+      vx: (Math.random() - 0.5) * 0.8
     }));
-    function resizeFx() { fxCanvas.width = window.innerWidth; fxCanvas.height = window.innerHeight; }
+
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
     window.addEventListener("resize", resizeFx);
     resizeFx();
+
     (function snowLoop() {
       fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-      fxCtx.fillStyle = "rgba(255,255,255,0.72)";
-      snow.forEach((s) => {
-        s.y += s.v;
-        if (s.y > fxCanvas.height) { s.y = -6; s.x = Math.random() * fxCanvas.width; }
-        fxCtx.beginPath(); fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); fxCtx.fill();
+      fxCtx.fillStyle = "rgba(255, 255, 255, 0.82)";
+      flakes.forEach((f) => {
+        f.y += f.vy;
+        f.x += f.vx;
+        if (f.y > fxCanvas.height) { f.y = -8; f.x = Math.random() * fxCanvas.width; }
+        if (f.x < 0) f.x = fxCanvas.width;
+        if (f.x > fxCanvas.width) f.x = 0;
+        fxCtx.beginPath();
+        fxCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        fxCtx.fill();
       });
       requestAnimationFrame(snowLoop);
     })();
@@ -465,50 +737,68 @@
         die.style.backgroundColor = d.hex;
         if (d.isNum) {
           const sp = document.createElement("span");
-          sp.className = "die-num"; sp.textContent = d.label; die.appendChild(sp);
+          sp.className = "die-num";
+          sp.textContent = d.label;
+          die.appendChild(sp);
         } else {
           const pip = document.createElement("span");
-          pip.className = "die-pip"; die.appendChild(pip);
+          pip.className = "die-pip";
+          die.appendChild(pip);
         }
         const label = document.createElement("div");
         label.className = "die-label";
         label.textContent = d.isNum ? `#${d.label} (${d.name})` : d.name;
-        slot.appendChild(die); slot.appendChild(label); grid.appendChild(slot);
+        slot.appendChild(die);
+        slot.appendChild(label);
+        grid.appendChild(slot);
       });
     }
 
     function renderHistory() {
       const statsBar = document.getElementById("statsBar");
       const totals = { Red: 0, Orange: 0, Yellow: 0, Green: 0, Blue: 0, Purple: 0 };
-      state.history.slice(0, 20).forEach((h) => h.dice.forEach((d) => { if (!d.isNum) totals[d.name] += 1; }));
-      statsBar.innerHTML = DICE_COLORS.map((c) => `<span class="stat-pill"><span class="mini-color" style="background:${c.hex}"></span>x${totals[c.name]}</span>`).join("");
+      state.history.slice(0, 20).forEach((h) =>
+        h.dice.forEach((d) => { if (!d.isNum) totals[d.name] += 1; })
+      );
+      statsBar.innerHTML = DICE_COLORS.map(
+        (c) => `<span class="stat-pill"><span class="mini-color" style="background:${c.hex}"></span>x${totals[c.name]}</span>`
+      ).join("");
 
-      const row = (h, i) => `<div class="history-line"><span>${i}.</span><div class="history-dice">${h.dice.map((d) => `<span class="h-die" style="background:${d.hex}">${d.isNum ? d.label : ""}</span>`).join("")}</div></div>`;
+      const row = (h, i) =>
+        `<div class="history-line"><span>${i}.</span><div class="history-dice">${h.dice.map((d) => `<span class="h-die" style="background:${d.hex}">${d.isNum ? d.label : ""}</span>`).join("")}</div></div>`;
       document.getElementById("thisRollBox").innerHTML = state.history[0] ? row(state.history[0], 1) : "";
-      document.getElementById("prevRollsBox").innerHTML = state.history.slice(1, 8).map((h, i) => row(h, i + 2)).join("");
+      document.getElementById("prevRollsBox").innerHTML = state.history.slice(1, 7).map((h, i) => row(h, i + 2)).join("");
     }
 
-    function resolveColorFromQuery(q) {
+    function resolveColor(q) {
       const clean = (q || "").trim().toLowerCase();
       return DICE_COLORS.find((c) => clean.includes(c.name.toLowerCase())) || pickColor();
     }
 
-    function dropYtColorNow(rawQuery) {
+    // Rule:
+    // - While rolling: YT color does NOT drop
+    // - On 1st roll (rollsDone === 1): YT color does NOT drop
+    // - Starting AFTER 1st roll (rollsDone >= 2): YT color CAN drop, or CAN skip (chance)
+    function evaluateYtDropAfterRoll() {
       const slot = document.getElementById("ytDropSlot");
       if (state.isRolling) {
-        slot.innerHTML = `<span>⏳ Rolling... YT color will NOT drop during roll.</span>`;
+        slot.innerHTML = `<span>⏳ Rolling... YT color will NOT drop.</span>`;
         return;
       }
-      // Rule: On the 1st roll, YT color does NOT drop; only from the NEXT roll (rollsDone >= 2) onward
       if (state.rollsDone < 2) {
-        slot.innerHTML = `<span>🎄 1st roll complete — YT color still locked. Roll 1 more time (next roll) to drop!</span>`;
+        slot.innerHTML = `<span>🎄 1st roll locked — YT color does not drop on 1st roll. Roll again!</span>`;
         return;
       }
-      const matched = resolveColorFromQuery(rawQuery || state.pendingYtQuery);
+      const willDrop = Math.random() < 0.72; // can drop or skip after 1st roll
+      if (!willDrop) {
+        slot.innerHTML = `<span>❄️ No YT color drop this time (skipped by chance).</span>`;
+        return;
+      }
+      const colorObj = resolveColor(state.ytQuery);
       slot.innerHTML = `
-        <div class="yt-falling" style="display:flex;align-items:center;gap:10px;">
-          <span class="mini-color" style="width:22px;height:22px;background:${matched.hex};"></span>
-          <span>🎬 YT Color Dropped: <strong>${matched.name}</strong></span>
+        <div class="yt-falling">
+          <span class="mini-color" style="width:22px;height:22px;background:${colorObj.hex};"></span>
+          <span>🎬 YT Color Dropped: <strong>${colorObj.name}</strong></span>
         </div>`;
     }
 
@@ -523,12 +813,11 @@
 
       const status = document.getElementById("streakLabel");
       if (state.rollsDone === 1) {
-        status.textContent = "Rolls: 1 (1st roll — YT drop locked until next roll)";
-        document.getElementById("ytDropSlot").innerHTML = `<span>🎄 1st roll done! Next roll will allow YT color drop.</span>`;
+        status.textContent = "Rolls: 1 (1st roll — YT color locked)";
       } else {
-        status.textContent = `Rolls: ${state.rollsDone} (YT color drop ACTIVE)`;
-        dropYtColorNow(state.pendingYtQuery);
+        status.textContent = `Rolls: ${state.rollsDone} (YT color drop unlocked)`;
       }
+      evaluateYtDropAfterRoll();
     }
 
     function startRoll(instant = false) {
@@ -555,20 +844,20 @@
         state.isRolling = false;
         document.getElementById("goAgainBtn").disabled = false;
         finishRoll(nextDice);
-      }, 750);
+      }, 780);
     }
 
-    // Init selects
     const countSel = document.getElementById("diceCountSelect");
     for (let i = 1; i <= 20; i++) {
       const o = document.createElement("option");
-      o.value = String(i); o.textContent = `${i} DICE`;
+      o.value = String(i);
+      o.textContent = `${i} DICE`;
       if (i === state.count) o.selected = true;
       countSel.appendChild(o);
     }
+
     countSel.addEventListener("change", (e) => { state.count = Number(e.target.value); renderDice(generateDice()); });
     document.getElementById("diceTypeSelect").addEventListener("change", (e) => { state.type = e.target.value; renderDice(generateDice()); });
-
     document.getElementById("goAgainBtn").addEventListener("click", () => startRoll(false));
     document.getElementById("turboBtn").addEventListener("click", () => startRoll(true));
 
@@ -588,37 +877,30 @@
       setTimeout(() => { e.currentTarget.textContent = "Copy"; }, 1000);
     });
 
-    // YT Search + Send button
     function handleYtSend() {
       const input = document.getElementById("ytSearchInput");
-      const val = input.value.trim();
-      state.pendingYtQuery = val || "color";
+      state.ytQuery = input.value.trim();
       const slot = document.getElementById("ytDropSlot");
       if (state.isRolling) {
-        slot.innerHTML = `<span>⏳ Sent "${state.pendingYtQuery}" — waiting for roll to finish...</span>`;
+        slot.innerHTML = `<span>⏳ Sent "${state.ytQuery || "color"}" — waiting for roll to finish...</span>`;
         return;
       }
-      if (state.rollsDone < 1) {
-        slot.innerHTML = `<span>🎄 Sent "${state.pendingYtQuery}" — do 1st roll, then next roll will drop YT color!</span>`;
+      if (state.rollsDone < 2) {
+        slot.innerHTML = `<span>🎄 Sent "${state.ytQuery || "color"}" — 1st roll won't drop YT color. Roll again!</span>`;
         return;
       }
-      if (state.rollsDone === 1) {
-        slot.innerHTML = `<span>🎄 1st roll was done — roll 1 more time (next roll) to drop YT color!</span>`;
-        return;
-      }
-      dropYtColorNow(state.pendingYtQuery);
+      slot.innerHTML = `<span>✅ Queued "${state.ytQuery || "color"}" — roll to see if YT color drops.</span>`;
     }
     document.getElementById("ytSendBtn").addEventListener("click", handleYtSend);
     document.getElementById("ytSearchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") handleYtSend(); });
 
-    // Modal
     const openModal = (title, html) => {
       document.getElementById("modalTitle").textContent = title;
       document.getElementById("modalBody").innerHTML = html;
       document.getElementById("modalBackdrop").classList.add("open");
     };
     document.getElementById("modalCloseBtn").addEventListener("click", () => document.getElementById("modalBackdrop").classList.remove("open"));
-    document.getElementById("verifyBtn").addEventListener("click", () => openModal("🎄 VERIFY ROLL", `<p>Rolls completed: <strong>${state.rollsDone}</strong><br/>YT drop rule: blocked during roll &amp; on 1st roll, active on next rolls.</p><button class="modal-action-btn" onclick="document.getElementById('modalBackdrop').classList.remove('open')">OK</button>`));
+    document.getElementById("verifyBtn").addEventListener("click", () => openModal("🎄 VERIFY ROLL", `<p>Rolls completed: <strong>${state.rollsDone}</strong><br/>YT color: blocked while rolling &amp; on 1st roll; can drop or skip from 2nd roll onward.</p><button class="modal-action-btn" onclick="document.getElementById('modalBackdrop').classList.remove('open')">OK</button>`));
     document.getElementById("chancesBtn").addEventListener("click", () => openModal("🎲 CHANCES", `<p>1 Color: 50% • 2 Same: 25% • 3 Same: 15% • 4 Same: 10%</p><button class="modal-action-btn" onclick="document.getElementById('modalBackdrop').classList.remove('open')">Close</button>`));
 
     renderDice(state.history[0].dice);
