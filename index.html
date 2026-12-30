@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#071d17" />
-  <title>VXR — Christmas Color Dice (Extended Edition)</title>
+  <meta name="theme-color" content="#051a14" />
+  <title>VXR — ULTRA CHRISTMAS COLOR DICE</title>
   <style>
     :root {
-      --bg-1: #061813;
-      --bg-2: #0d2f24;
-      --bg-3: #330d19;
-      --glass: rgba(10, 31, 25, 0.85);
-      --glass-border: rgba(254, 240, 138, 0.28);
-      --gold-1: #fef08a;
-      --gold-2: #f59e0b;
-      --red-1: #ef4444;
-      --green-1: #22c55e;
-      --snow: #f8fafc;
+      --xmas-dark: #051a14;
+      --xmas-pine: #0b3326;
+      --xmas-crimson: #450a14;
+      --xmas-gold: #fde047;
+      --xmas-amber: #f59e0b;
+      --xmas-red: #ef4444;
+      --xmas-green: #22c55e;
+      --xmas-ice: #bae6fd;
+      --glass-bg: rgba(7, 29, 22, 0.86);
+      --glass-line: rgba(254, 240, 138, 0.34);
+      --txt: #f8fafc;
       --muted: #cbd5e1;
     }
 
@@ -26,70 +27,62 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      color: var(--snow);
+      color: var(--txt);
       background:
-        radial-gradient(circle at 12% 8%, rgba(239, 68, 68, 0.28), transparent 44%),
-        radial-gradient(circle at 88% 14%, rgba(34, 197, 94, 0.28), transparent 45%),
-        radial-gradient(circle at 50% 92%, rgba(250, 204, 21, 0.22), transparent 52%),
-        linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+        radial-gradient(circle at 12% 8%, rgba(239, 68, 68, 0.34), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(34, 197, 94, 0.34), transparent 42%),
+        radial-gradient(circle at 50% 55%, rgba(250, 204, 21, 0.16), transparent 55%),
+        radial-gradient(circle at 50% 96%, rgba(56, 189, 248, 0.25), transparent 50%),
+        linear-gradient(155deg, var(--xmas-dark) 0%, var(--xmas-pine) 50%, var(--xmas-crimson) 100%);
       background-attachment: fixed;
       overflow-x: hidden;
       position: relative;
     }
 
-    /* Full-screen Christmas Snow + Tree Backdrop Layer */
-    .xmas-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.08), transparent 35%),
-        radial-gradient(circle at 80% 35%, rgba(254, 240, 138, 0.08), transparent 35%),
-        repeating-linear-gradient(
-          -45deg,
-          rgba(34, 197, 94, 0.04) 0px,
-          rgba(34, 197, 94, 0.04) 14px,
-          rgba(239, 68, 68, 0.04) 14px,
-          rgba(239, 68, 68, 0.04) 28px
-        );
-    }
-
-    .xmas-emoji-wall {
+    /* Full Christmas Emoji Wallpaper */
+    .xmas-wallpaper {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
-      opacity: 0.24;
-      font-size: 1.5rem;
+      opacity: 0.22;
+      font-size: 1.55rem;
       line-height: 2.35;
       letter-spacing: 0.65rem;
       word-break: break-all;
-      padding: 6px;
+      padding: 8px;
+      animation: wallpaperDrift 18s ease-in-out infinite alternate;
     }
 
-    /* Bottom Christmas Trees Silhouette Strip */
-    .xmas-trees-footer-bg {
+    @keyframes wallpaperDrift {
+      0% { transform: translateY(0px) scale(1); }
+      100% { transform: translateY(-18px) scale(1.03); }
+    }
+
+    /* Christmas Tree Forest Layer */
+    .xmas-forest {
       position: fixed;
-      left: 0;
-      right: 0;
+      left: -8px;
+      right: -8px;
       bottom: 0;
-      height: 110px;
+      height: 120px;
       z-index: 0;
       pointer-events: none;
       display: flex;
       align-items: flex-end;
-      justify-content: space-around;
-      font-size: 3.1rem;
-      opacity: 0.35;
-      filter: drop-shadow(0 -6px 14px rgba(34, 197, 94, 0.25));
+      justify-content: space-between;
+      font-size: 3.3rem;
+      opacity: 0.38;
+      filter: drop-shadow(0 -8px 20px rgba(34, 197, 94, 0.35));
     }
 
     #fxCanvas {
@@ -98,220 +91,286 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 9995;
+      z-index: 9996;
     }
 
-    /* Garland Lights Strip */
-    .garland-lights {
+    /* Animated Garland */
+    .garland {
       display: flex;
       justify-content: space-between;
-      padding: 4px 10px 8px;
-      gap: 4px;
+      padding: 4px 8px 10px;
+      position: relative;
+    }
+    .garland::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: 6px;
+      height: 2px;
+      background: rgba(254, 240, 138, 0.35);
+      border-radius: 999px;
     }
     .bulb {
-      width: 11px;
-      height: 15px;
+      width: 12px;
+      height: 17px;
       border-radius: 50% 50% 45% 45%;
-      animation: bulbGlow 1.4s infinite alternate ease-in-out;
+      position: relative;
+      z-index: 1;
+      animation: bulbPulse 1.2s infinite alternate ease-in-out;
     }
-    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
-    .bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.3s; }
-    .bulb:nth-child(4n+3) { background: #fde047; box-shadow: 0 0 10px #fde047; animation-delay: 0.6s; }
-    .bulb:nth-child(4n)   { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 0.9s; }
-    @keyframes bulbGlow {
-      0% { opacity: 0.55; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.12); }
+    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 14px #ef4444; }
+    .bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 0 14px #22c55e; animation-delay: 0.25s; }
+    .bulb:nth-child(4n+3) { background: #fde047; box-shadow: 0 0 14px #fde047; animation-delay: 0.5s; }
+    .bulb:nth-child(4n)   { background: #38bdf8; box-shadow: 0 0 14px #38bdf8; animation-delay: 0.75s; }
+    @keyframes bulbPulse {
+      0% { opacity: 0.45; transform: translateY(0) scale(0.9); }
+      100% { opacity: 1; transform: translateY(2px) scale(1.15); }
     }
 
     .page {
       position: relative;
       z-index: 1;
-      max-width: 468px;
+      max-width: 476px;
       margin: 0 auto;
-      padding: 10px 12px 110px;
+      padding: 10px 12px 120px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 12px;
     }
 
-    /* Hero + Christmas PFP + Banner */
-    .vxr-hero {
+    /* Ultra Christmas Header */
+    .hero-card {
       text-align: center;
-      padding: 12px 12px 14px;
-      border-radius: 22px;
+      padding: 16px 14px;
+      border-radius: 26px;
       background:
-        linear-gradient(180deg, rgba(22, 101, 52, 0.55), rgba(153, 27, 27, 0.55)),
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ctext x='8' y='28' font-size='18'%3E%E2%9D%84%3C/text%3E%3Ctext x='36' y='50' font-size='16'%3E%E2%AD%90%3C/text%3E%3C/svg%3E");
-      border: 2px solid rgba(254, 240, 138, 0.45);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        linear-gradient(160deg, rgba(22, 101, 52, 0.72), rgba(153, 27, 27, 0.72)),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 10px,
+          transparent 10px,
+          transparent 20px
+        );
+      border: 2px solid rgba(254, 240, 138, 0.65);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5), inset 0 0 28px rgba(254, 240, 138, 0.14);
     }
 
-    .vxr-pfp-ring {
-      width: 88px;
-      height: 88px;
-      margin: 0 auto 8px;
+    .pfp-halo {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 10px;
       border-radius: 50%;
       padding: 4px;
-      background: conic-gradient(#ef4444, #fde047, #22c55e, #ffffff, #ef4444);
-      box-shadow: 0 0 26px rgba(254, 240, 138, 0.48);
+      background: conic-gradient(#ef4444, #fde047, #22c55e, #ffffff, #38bdf8, #ef4444);
+      box-shadow: 0 0 30px rgba(254, 240, 138, 0.55);
+      animation: haloSpin 9s linear infinite;
     }
-    .vxr-pfp {
+    @keyframes haloSpin {
+      to { transform: rotate(360deg); }
+    }
+    .pfp-core {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 25%, #dc2626, #064e3b 78%);
+      background: radial-gradient(circle at 30% 25%, #dc2626, #052e16 78%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.5rem;
-      border: 2px solid rgba(255, 255, 255, 0.85);
+      font-size: 2.8rem;
+      border: 2px solid #fff;
+      animation: haloSpinReverse 9s linear infinite;
+    }
+    @keyframes haloSpinReverse {
+      to { transform: rotate(-360deg); }
     }
 
-    .vxr-sub {
-      font-size: 0.7rem;
-      font-weight: 900;
-      letter-spacing: 2.6px;
+    .hero-tag {
+      font-size: 0.72rem;
+      font-weight: 950;
+      letter-spacing: 3px;
       color: #fef08a;
       text-transform: uppercase;
     }
-    .vxr-big-logo {
-      margin: 3px 0 0;
-      font-size: 3.35rem;
-      line-height: 0.98;
+    .hero-title {
+      margin: 4px 0 0;
+      font-size: 3.6rem;
+      line-height: 0.96;
       font-weight: 950;
-      letter-spacing: 6px;
+      letter-spacing: 7px;
       background: linear-gradient(180deg, #ffffff 0%, #fef08a 42%, #ef4444 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 6px 16px rgba(239, 68, 68, 0.45));
     }
-    .vxr-caption {
+    .hero-sub {
       margin-top: 6px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 900;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.8px;
       color: #dcfce7;
     }
 
+    /* Christmas Live Banner */
     .xmas-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 11px 13px;
-      border-radius: 16px;
-      background: linear-gradient(95deg, #991b1b, #14532d, #991b1b);
-      border: 2px solid rgba(254, 240, 138, 0.65);
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #b91c1c, #15803d, #b91c1c);
+      border: 2px solid #fde047;
       color: #fff;
       text-decoration: none;
-      font-weight: 900;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      font-weight: 950;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
     }
-    .xmas-banner-pill {
+    .banner-badge {
       background: linear-gradient(180deg, #fef08a, #f59e0b);
-      color: #071d17;
-      padding: 6px 11px;
+      color: #051a14;
+      padding: 6px 12px;
       border-radius: 10px;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 950;
       white-space: nowrap;
     }
 
-    .top-selects {
+    /* Controls */
+    .controls-row {
       display: grid;
-      grid-template-columns: 0.9fr 1.05fr 1.1fr;
-      gap: 7px;
+      grid-template-columns: 0.9fr 1.05fr 1.15fr;
+      gap: 8px;
     }
-    .top-selects select {
+    .controls-row select {
       width: 100%;
-      padding: 10px 8px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(254, 240, 138, 0.45);
-      background: linear-gradient(180deg, #14532d, #071d17);
+      padding: 11px 8px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(254, 240, 138, 0.55);
+      background: linear-gradient(180deg, #14532d, #051a14);
       color: #fef9c3;
-      font-weight: 900;
+      font-weight: 950;
       font-size: 0.78rem;
       text-transform: uppercase;
+      cursor: pointer;
     }
 
-    /* Christmas Dice Stage */
-    .dice-stage {
-      background: linear-gradient(180deg, rgba(20, 83, 45, 0.85), rgba(127, 29, 29, 0.78));
-      border: 2px solid rgba(254, 240, 138, 0.52);
-      border-radius: 22px;
-      padding: 16px 10px 14px;
+    /* Ultra Dice Arena */
+    .arena {
+      background: linear-gradient(180deg, rgba(20, 83, 45, 0.88), rgba(127, 29, 29, 0.84));
+      border: 2.5px solid #fde047;
+      border-radius: 26px;
+      padding: 18px 12px 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 11px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      gap: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.52), 0 0 28px rgba(254, 240, 138, 0.16);
     }
-    .dice-grid {
+
+    .dice-field {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px 12px;
-      min-height: 100px;
+      gap: 15px 13px;
+      min-height: 108px;
       align-items: flex-start;
     }
-    .die-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .color-die {
-      width: 76px;
-      height: 76px;
-      border-radius: 20px;
+
+    .die-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ultra-die {
+      width: 82px;
+      height: 82px;
+      border-radius: 22px;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid rgba(255, 255, 255, 0.78);
-      box-shadow: inset 0 4px 10px rgba(255, 255, 255, 0.45), 0 8px 18px rgba(0, 0, 0, 0.42);
-      animation: diePop 0.28s cubic-bezier(0.22, 1.32, 0.36, 1);
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        inset 0 6px 12px rgba(255, 255, 255, 0.5),
+        inset 0 -8px 14px rgba(0, 0, 0, 0.42),
+        0 10px 22px rgba(0, 0, 0, 0.48);
+      animation: dieBlast 0.3s cubic-bezier(0.2, 1.4, 0.35, 1);
     }
-    .color-die::before {
+    .ultra-die::before {
+      content: "🎄";
+      position: absolute;
+      top: 3px;
+      left: 5px;
+      font-size: 0.72rem;
+    }
+    .ultra-die::after {
       content: "❄";
       position: absolute;
-      top: 4px;
-      right: 6px;
+      bottom: 3px;
+      right: 5px;
       font-size: 0.72rem;
-      opacity: 0.85;
     }
-    .color-die.combo-ring {
-      border-color: #fde047;
-      box-shadow: 0 0 24px rgba(250, 204, 21, 0.95);
+    .ultra-die.combo-glow {
+      border-color: #fef08a;
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.98), 0 10px 22px rgba(0, 0, 0, 0.5);
     }
-    @keyframes diePop {
-      0% { transform: scale(0.75); opacity: 0.4; }
-      100% { transform: scale(1); opacity: 1; }
+    @keyframes dieBlast {
+      0% { transform: scale(0.62) rotate(-14deg); opacity: 0.3; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
     }
-    .die-pip { width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 255, 255, 0.94); }
-    .die-num { font-size: 1.35rem; font-weight: 950; color: #fff; text-shadow: 0 2px 5px rgba(0,0,0,0.75); }
-    .die-label {
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 0.7px;
+
+    .die-pip {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #fef08a);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+    }
+    .die-num {
+      font-size: 1.5rem;
+      font-weight: 950;
+      color: #fff;
+      text-shadow: 0 3px 6px rgba(0, 0, 0, 0.8);
+    }
+    .die-name {
+      font-size: 0.74rem;
+      font-weight: 950;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      padding: 2px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
-      background: rgba(0, 0, 0, 0.42);
-      border: 1px solid rgba(254, 240, 138, 0.45);
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(254, 240, 138, 0.5);
       color: #fef9c3;
     }
 
-    .combo-badge {
+    .combo-pill {
       display: none;
-      padding: 4px 14px;
+      padding: 5px 15px;
       border-radius: 999px;
-      background: rgba(250, 204, 21, 0.24);
-      border: 1px solid #fde047;
+      background: rgba(250, 204, 21, 0.25);
+      border: 1.5px solid #fde047;
       color: #fef08a;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 950;
     }
-    .combo-badge.show { display: inline-flex; }
+    .combo-pill.show { display: inline-flex; }
 
-    .id-bar { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 900; color: #fef9c3; }
-    .copy-chip {
-      border: 1px solid rgba(254, 240, 138, 0.5);
-      background: rgba(0, 0, 0, 0.35);
+    .id-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.86rem;
+      font-weight: 950;
+      color: #fef9c3;
+    }
+    .chip-btn {
+      border: 1px solid #fde047;
+      background: rgba(0, 0, 0, 0.38);
       color: #fff;
       border-radius: 8px;
       padding: 3px 10px;
@@ -321,298 +380,332 @@
     }
     .verify-btn {
       width: 100%;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(254, 240, 138, 0.45);
-      background: linear-gradient(90deg, rgba(22, 101, 52, 0.65), rgba(153, 27, 27, 0.65));
+      padding: 11px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(254, 240, 138, 0.55);
+      background: linear-gradient(90deg, rgba(22, 101, 52, 0.75), rgba(153, 27, 27, 0.75));
       color: #fef9c3;
-      font-weight: 900;
+      font-weight: 950;
       cursor: pointer;
     }
 
-    .roll-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
-    .go-btn {
-      padding: 16px;
-      border: 2px solid #fef08a;
-      border-radius: 16px;
+    /* Action Buttons */
+    .roll-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 9px;
+    }
+    .roll-main {
+      padding: 17px;
+      border: 2.5px solid #fef08a;
+      border-radius: 18px;
       background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
       color: #fef9c3;
-      text-shadow: 0 2px 5px rgba(0,0,0,0.55);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
       font-weight: 950;
-      font-size: 1.24rem;
-      letter-spacing: 1.2px;
+      font-size: 1.28rem;
+      letter-spacing: 1.4px;
       cursor: pointer;
-      box-shadow: 0 6px 0 #450a0a, 0 12px 24px rgba(239, 68, 68, 0.35);
+      box-shadow: 0 7px 0 #450a0a, 0 14px 28px rgba(239, 68, 68, 0.45);
     }
-    .go-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .turbo-btn {
-      padding: 0 14px;
-      border-radius: 16px;
-      border: 2px solid #86efac;
+    .roll-main:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #450a0a;
+    }
+    .roll-main:disabled { opacity: 0.65; cursor: not-allowed; }
+    .roll-turbo {
+      padding: 0 16px;
+      border-radius: 18px;
+      border: 2.5px solid #86efac;
       background: linear-gradient(180deg, #22c55e, #14532d);
       color: #fff;
       font-weight: 950;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       cursor: pointer;
     }
 
-    .counter-row { display: grid; grid-template-columns: 1fr 1fr 1.25fr 1fr 1fr; gap: 7px; align-items: center; }
-    .cnt-btn {
-      padding: 10px 4px;
+    /* Counter + W/L */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.3fr 1fr 1fr;
+      gap: 7px;
+      align-items: center;
+    }
+    .c-btn {
+      padding: 11px 4px;
       border-radius: 12px;
-      border: 1.5px solid rgba(254, 240, 138, 0.4);
-      background: linear-gradient(180deg, #14532d, #071d17);
+      border: 1.5px solid rgba(254, 240, 138, 0.45);
+      background: linear-gradient(180deg, #14532d, #051a14);
       color: #fef9c3;
-      font-weight: 900;
+      font-weight: 950;
       cursor: pointer;
     }
-    .cnt-display { text-align: center; font-size: 1.95rem; font-weight: 950; color: #fde047; }
+    .c-val { text-align: center; font-size: 2rem; font-weight: 950; color: #fde047; }
 
-    .wl-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .wl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .wl-btn {
       padding: 10px;
-      border-radius: 12px;
+      border-radius: 13px;
       font-weight: 950;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       cursor: pointer;
-      border: 1.5px solid rgba(254, 240, 138, 0.45);
+      border: 1.5px solid #fde047;
     }
-    .win-btn { background: linear-gradient(180deg, #16a34a, #064e3b); color: #fef9c3; }
+    .win-btn { background: linear-gradient(180deg, #16a34a, #052e16); color: #fef9c3; }
     .loss-btn { background: linear-gradient(180deg, #dc2626, #450a0a); color: #fef9c3; }
 
-    .status-center { text-align: center; display: flex; flex-direction: column; gap: 4px; font-size: 0.88rem; font-weight: 900; color: #fef9c3; }
-    .online-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #4ade80; margin-right: 6px; }
-    .colors-text { text-align: center; font-size: 0.9rem; font-weight: 900; }
-    .chances-link { text-align: center; font-size: 0.84rem; font-weight: 900; text-decoration: underline; cursor: pointer; color: #fde047; }
-
-    .section-box {
-      background: var(--glass);
-      border: 1.5px solid var(--glass-border);
-      border-radius: 18px;
-      padding: 14px 12px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    .meta-center {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #fef9c3;
     }
-    .section-box h2 {
+    .live-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+      margin-right: 6px;
+    }
+    .palette-line { text-align: center; font-size: 0.92rem; font-weight: 950; }
+    .chances-btn { text-align: center; font-size: 0.85rem; font-weight: 950; text-decoration: underline; cursor: pointer; color: #fde047; }
+
+    /* Cards */
+    .card {
+      background: var(--glass-bg);
+      border: 1.5px solid var(--glass-line);
+      border-radius: 20px;
+      padding: 15px 13px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+    .card h2 {
       margin: 0 0 10px;
       text-align: center;
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 950;
-      letter-spacing: 0.8px;
+      letter-spacing: 1px;
       color: #fde047;
     }
 
-    .stats-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 8px; }
-    .stat-pill {
+    .stats-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 9px; }
+    .stat-chip {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 8px; border-radius: 8px;
-      background: rgba(0, 0, 0, 0.38); border: 1px solid rgba(254, 240, 138, 0.25);
-      font-size: 0.8rem; font-weight: 900; color: #fef9c3;
+      padding: 4px 9px; border-radius: 9px;
+      background: rgba(0, 0, 0, 0.42); border: 1px solid rgba(254, 240, 138, 0.3);
+      font-size: 0.8rem; font-weight: 950; color: #fef9c3;
     }
-    .mini-color { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid rgba(255,255,255,0.65); }
+    .swatch { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid #fff; }
 
-    .history-line {
-      display: flex; align-items: center; gap: 8px; padding: 6px 9px;
-      border-radius: 10px; background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255,255,255,0.1);
-      margin-bottom: 5px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
+    .hist-row {
+      display: flex; align-items: center; gap: 8px;
+      padding: 7px 10px; border-radius: 11px;
+      background: rgba(0, 0, 0, 0.34); border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 6px; font-weight: 850; font-size: 0.82rem; cursor: pointer;
     }
-    .history-dice { display: flex; gap: 5px; flex-wrap: wrap; }
-    .h-die { width: 21px; height: 21px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.55); display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 900; }
+    .hist-dice { display: flex; gap: 5px; flex-wrap: wrap; }
+    .h-cube { width: 22px; height: 22px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.65); display: flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 950; }
 
-    /* Bottom YT Color Search + Send */
-    .yt-search-form { display: flex; gap: 8px; }
-    .yt-search-input {
+    /* Bottom YT Search + Send */
+    .yt-form { display: flex; gap: 8px; }
+    .yt-input {
       flex: 1;
-      padding: 12px 13px;
-      border-radius: 12px;
-      border: 2px solid rgba(254, 240, 138, 0.55);
-      background: rgba(6, 24, 19, 0.92);
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 2px solid #fde047;
+      background: rgba(5, 26, 20, 0.95);
       color: #fef9c3;
-      font-weight: 900;
-      font-size: 0.9rem;
+      font-weight: 950;
+      font-size: 0.92rem;
       outline: none;
     }
-    .yt-send-btn {
-      padding: 12px 18px;
-      border-radius: 12px;
+    .yt-send {
+      padding: 13px 20px;
+      border-radius: 13px;
       border: 2px solid #fef08a;
       background: linear-gradient(180deg, #22c55e, #14532d);
       color: #fff;
       font-weight: 950;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
-      box-shadow: 0 4px 0 #052e16;
+      box-shadow: 0 5px 0 #052e16;
     }
-
-    .yt-drop-slot {
-      margin-top: 10px;
-      min-height: 60px;
-      border-radius: 14px;
-      background: rgba(0, 0, 0, 0.38);
-      border: 1.5px dashed rgba(254, 240, 138, 0.5);
+    .yt-stage {
+      margin-top: 11px;
+      min-height: 66px;
+      border-radius: 15px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 2px dashed rgba(254, 240, 138, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 10px 12px;
-      font-weight: 900;
-      font-size: 0.86rem;
+      padding: 11px;
+      font-weight: 950;
+      font-size: 0.88rem;
       color: #fef9c3;
       text-align: center;
     }
-
-    .yt-falling {
+    .yt-drop-anim {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 7px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       border: 2px solid #fde047;
-      animation: ytDropAnim 0.6s cubic-bezier(0.22, 1.4, 0.36, 1);
+      animation: ytDropIn 0.65s cubic-bezier(0.2, 1.45, 0.35, 1);
     }
-    @keyframes ytDropAnim {
-      0% { transform: translateY(-48px) scale(0.75); opacity: 0; }
+    @keyframes ytDropIn {
+      0% { transform: translateY(-56px) scale(0.7); opacity: 0; }
       100% { transform: translateY(0) scale(1); opacity: 1; }
     }
 
-    /* Christmas Rolling Overlay */
+    /* Overlay */
     .roll-overlay {
       position: fixed;
       inset: 0;
-      z-index: 9990;
+      z-index: 9992;
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
-      background: linear-gradient(155deg, rgba(6, 24, 19, 0.96), rgba(127, 29, 29, 0.96));
+      gap: 20px;
+      background: linear-gradient(155deg, rgba(5, 26, 20, 0.96), rgba(127, 29, 29, 0.96));
       backdrop-filter: blur(8px);
     }
     .roll-overlay.active { display: flex; }
-    .rolling-label { font-size: 1.65rem; font-weight: 950; letter-spacing: 2px; color: #fde047; text-align: center; }
-    .overlay-dice-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 16px; }
-    .overlay-die {
-      width: 66px;
-      height: 66px;
-      border-radius: 18px;
+    .overlay-title { font-size: 1.75rem; font-weight: 950; letter-spacing: 2px; color: #fde047; text-align: center; }
+    .overlay-cubes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 0 16px; }
+    .overlay-cube {
+      width: 70px;
+      height: 70px;
+      border-radius: 20px;
       background: linear-gradient(180deg, #16a34a, #991b1b);
       border: 2.5px solid #fde047;
-      animation: tumble 0.2s infinite alternate ease-in-out;
+      animation: cubeSpin 0.2s infinite alternate ease-in-out;
     }
-    @keyframes tumble {
-      0% { transform: translateY(-6px) rotate(-14deg); }
-      100% { transform: translateY(6px) rotate(14deg); }
+    @keyframes cubeSpin {
+      0% { transform: translateY(-7px) rotate(-15deg) scale(0.94); }
+      100% { transform: translateY(7px) rotate(15deg) scale(1.08); }
     }
 
-    .modal-backdrop { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,0.78); }
-    .modal-backdrop.open { display: flex; }
-    .modal-card { width: 100%; max-width: 390px; background: linear-gradient(160deg, #14532d, #071d17); border: 2px solid #fde047; border-radius: 18px; padding: 16px; color: #fff; }
-    .modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .modal-top h3 { margin: 0; color: #fde047; }
-    .modal-close { border: none; background: rgba(255,255,255,0.18); color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; }
-    .modal-action-btn { width: 100%; padding: 10px; border: none; border-radius: 10px; background: #fde047; color: #071d17; font-weight: 950; cursor: pointer; margin-top: 8px; }
+    /* Modal */
+    .modal-bg { position: fixed; inset: 0; z-index: 10000; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.8); }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 396px; background: linear-gradient(160deg, #14532d, #051a14); border: 2px solid #fde047; border-radius: 20px; padding: 16px; color: #fff; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .modal-head h3 { margin: 0; color: #fde047; }
+    .modal-x { border: none; background: rgba(255, 255, 255, 0.2); color: #fff; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; }
+    .modal-ok { width: 100%; padding: 11px; border: none; border-radius: 12px; background: #fde047; color: #051a14; font-weight: 950; cursor: pointer; margin-top: 10px; }
   </style>
 </head>
 <body>
-  <div class="xmas-backdrop" aria-hidden="true"></div>
-  <div class="xmas-emoji-wall" aria-hidden="true">
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
-    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐
+  <div class="xmas-wallpaper" aria-hidden="true">
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️
+    🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️🎄🎅❄️🎁⛄🔔✨🕯️🦌🍪🧦🎀⭐☃️
   </div>
+
   <canvas id="fxCanvas"></canvas>
 
-  <div class="xmas-trees-footer-bg" aria-hidden="true">
-    <span>🎄</span><span>🎄</span><span>⛄</span><span>🎄</span><span>🎄</span><span>🎁</span><span>🎄</span><span>🎄</span>
+  <div class="xmas-forest" aria-hidden="true">
+    <span>🎄</span><span>⛄</span><span>🎄</span><span>🎁</span><span>🎄</span><span>🎄</span><span>⛄</span><span>🎄</span><span>🎁</span><span>🎄</span>
   </div>
 
   <div id="rollOverlay" class="roll-overlay" aria-hidden="true">
-    <div id="rollingLabel" class="rolling-label">🎄 CHRISTMAS ROLLING.. 🎅</div>
-    <div id="overlayDiceRow" class="overlay-dice-row"></div>
+    <div id="overlayTitle" class="overlay-title">🎄 ULTRA CHRISTMAS ROLLING.. 🎅</div>
+    <div id="overlayCubes" class="overlay-cubes"></div>
   </div>
 
-  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div class="modal-top">
+  <div id="modalBg" class="modal-bg" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
         <h3 id="modalTitle">MODAL</h3>
-        <button id="modalCloseBtn" class="modal-close" type="button">✕</button>
+        <button id="modalClose" class="modal-x" type="button">✕</button>
       </div>
       <div id="modalBody"></div>
     </div>
   </div>
 
   <main id="top" class="page">
-    <div class="garland-lights" aria-hidden="true">
+    <div class="garland" aria-hidden="true">
       <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
       <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
       <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
       <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span>
     </div>
 
-    <header class="vxr-hero">
-      <div class="vxr-pfp-ring"><div class="vxr-pfp">🎅</div></div>
-      <div class="vxr-sub">🎄 NORTHRIDGE CHRISTMAS EDITION 🎄</div>
-      <h1 class="vxr-big-logo">VXR</h1>
-      <div class="vxr-caption">CHRISTMAS DICE • SNOW • TREES • BANNER</div>
+    <header class="hero-card">
+      <div class="pfp-halo"><div class="pfp-core">🎅</div></div>
+      <div class="hero-tag">✦ NORTHRIDGE WINTER DROP ✦</div>
+      <h1 class="hero-title">VXR</h1>
+      <div class="hero-sub">ULTRA CHRISTMAS COLOR DICE • SNOW • TREES</div>
     </header>
 
     <a class="xmas-banner" href="https://www.tiktok.com/@vxr_dice/live" target="_blank" rel="noopener noreferrer">
       <span>🎁 VXR CHRISTMAS LIVE BANNER</span>
-      <span class="xmas-banner-pill">LIVE ▶</span>
+      <span class="banner-badge">LIVE ▶</span>
     </a>
 
-    <div class="top-selects">
-      <select id="diceCountSelect" aria-label="Dice count"></select>
-      <select id="diceTypeSelect" aria-label="Dice type">
+    <div class="controls-row">
+      <select id="diceCount" aria-label="Dice count"></select>
+      <select id="diceType" aria-label="Dice type">
         <option value="6">6-sided</option>
         <option value="color" selected>Color Dice</option>
         <option value="perya">Perya Dice</option>
       </select>
-      <select id="themeSelect" aria-label="Theme">
-        <option value="xmas" selected>Xmas Red/Green</option>
-        <option value="gold">Snow Gold</option>
+      <select id="xmasSkin" aria-label="Christmas skin">
+        <option value="crimson-pine" selected>Crimson &amp; Pine</option>
+        <option value="gold-frost">Gold &amp; Frost</option>
+        <option value="candy-cane">Candy Cane</option>
       </select>
     </div>
 
-    <section class="dice-stage">
-      <div id="diceGrid" class="dice-grid"></div>
-      <div id="comboBadge" class="combo-badge"></div>
-      <div class="id-bar">
-        <span id="rollIdText">ID: vxr_Xmas88</span>
-        <button id="quickCopyIdBtn" class="copy-chip" type="button">Copy</button>
+    <section class="arena">
+      <div id="diceField" class="dice-field"></div>
+      <div id="comboPill" class="combo-pill"></div>
+      <div class="id-strip">
+        <span id="rollId">ID: vxr_Xmas99</span>
+        <button id="copyIdBtn" class="chip-btn" type="button">Copy</button>
       </div>
       <button id="verifyBtn" class="verify-btn" type="button">↻ Verify Christmas Roll</button>
     </section>
 
-    <div class="roll-actions">
-      <button id="goAgainBtn" class="go-btn" type="button">🎄 GO AGAIN !</button>
-      <button id="turboBtn" class="turbo-btn" type="button">⚡ TURBO</button>
+    <div class="roll-bar">
+      <button id="rollBtn" class="roll-main" type="button">🎄 ROLL NOW !</button>
+      <button id="turboBtn" class="roll-turbo" type="button">⚡ TURBO</button>
     </div>
 
-    <div class="counter-row">
-      <button class="cnt-btn" data-delta="-1" type="button">-1</button>
-      <button class="cnt-btn" data-delta="-10" type="button">-10</button>
-      <div id="counterVal" class="cnt-display">0</div>
-      <button class="cnt-btn" data-delta="10" type="button">+10</button>
-      <button class="cnt-btn" data-delta="1" type="button">+1</button>
+    <div class="counter-grid">
+      <button class="c-btn" data-d="-1" type="button">-1</button>
+      <button class="c-btn" data-d="-10" type="button">-10</button>
+      <div id="counterVal" class="c-val">0</div>
+      <button class="c-btn" data-d="10" type="button">+10</button>
+      <button class="c-btn" data-d="1" type="button">+1</button>
     </div>
 
-    <div class="wl-bar">
-      <button id="winBtn" class="wl-btn win-btn" type="button">🏆 WIN: <span id="winCount">0</span></button>
-      <button id="lossBtn" class="wl-btn loss-btn" type="button">💀 LOSS: <span id="lossCount">0</span></button>
+    <div class="wl-grid">
+      <button id="winBtn" class="wl-btn win-btn" type="button">🏆 WIN: <span id="winVal">0</span></button>
+      <button id="lossBtn" class="wl-btn loss-btn" type="button">💀 LOSS: <span id="lossVal">0</span></button>
     </div>
 
-    <div class="status-center">
-      <div id="streakLabel">Rolls: 0 (1st roll locks YT color)</div>
-      <div><span class="online-dot"></span>Users online: 619</div>
+    <div class="meta-center">
+      <div id="rollStatus">Rolls: 0 • YT color locked on 1st roll</div>
+      <div><span class="live-dot"></span>Users online: <span id="onlineVal">619</span></div>
     </div>
 
-    <div class="colors-text">
+    <div class="palette-line">
       Colors:
       <span style="color:#fb7185">Red</span>
       <span style="color:#fb923c">Orange</span>
@@ -622,36 +715,36 @@
       <span style="color:#c084fc">Purple</span>
     </div>
 
-    <div id="chancesBtn" class="chances-link">See your chances of winning ...</div>
+    <div id="chancesBtn" class="chances-btn">See your chances of winning ...</div>
 
-    <section class="section-box">
-      <h2>🎄 LAST 20 ROLLS</h2>
-      <div id="statsBar" class="stats-bar"></div>
-      <div id="thisRollBox"></div>
-      <div id="prevRollsBox"></div>
+    <section class="card">
+      <h2>🎄 LAST 20 CHRISTMAS ROLLS</h2>
+      <div id="statsRow" class="stats-row"></div>
+      <div id="thisRoll"></div>
+      <div id="prevRolls"></div>
     </section>
 
-    <section class="section-box">
-      <h2>❄️ CHRISTMAS NOTES</h2>
-      <p style="margin:0;font-size:0.84rem;line-height:1.55;color:#dcfce7;text-align:center;">
-        During rolling and on the 1st roll, YT color does not drop. Starting from the next roll, YT color can drop (or stay skipped by chance).
+    <section class="card">
+      <h2>❄️ CHRISTMAS ARENA RULES</h2>
+      <p style="margin:0;font-size:0.84rem;line-height:1.6;color:#dcfce7;text-align:center;">
+        During rolling and on the 1st roll, YT color does not drop. Starting from the next roll (2nd+ roll), YT color can drop or skip by chance.
       </p>
     </section>
 
-    <section id="yt-search-bottom" class="section-box">
+    <section id="yt-search-card" class="card">
       <h2>🎬 YT SEARCH (ENGLISH COLOR)</h2>
-      <div class="yt-search-form">
-        <input id="ytSearchInput" class="yt-search-input" type="text" placeholder="Type color in English (Red, Blue, Green...)" />
-        <button id="ytSendBtn" class="yt-send-btn" type="button">Send</button>
+      <div class="yt-form">
+        <input id="ytInput" class="yt-input" type="text" placeholder="Type color in English (Red, Blue, Green...)" />
+        <button id="ytSend" class="yt-send" type="button">Send</button>
       </div>
-      <div id="ytDropSlot" class="yt-drop-slot">
-        <span>🎄 Type a color, press Send, then roll. YT color won't drop during rolling or on the 1st roll.</span>
+      <div id="ytStage" class="yt-stage">
+        <span>🎄 Enter a color, press Send, then roll. No YT drop during roll or 1st roll.</span>
       </div>
     </section>
   </main>
 
   <script>
-    const DICE_COLORS = [
+    const COLORS = [
       { name: "Red",    hex: "#ef4444" },
       { name: "Orange", hex: "#f97316" },
       { name: "Yellow", hex: "#eab308" },
@@ -666,242 +759,308 @@
       counter: 0,
       wins: 0,
       losses: 0,
-      rollsDone: 0,
-      isRolling: false,
+      rolls: 0,
+      rolling: false,
       ytQuery: "",
       history: [
-        { id: "vxr_Xmas88", dice: [DICE_COLORS[0], DICE_COLORS[3], DICE_COLORS[2], DICE_COLORS[4]] }
+        { id: "vxr_Xmas99", dice: [COLORS[0], COLORS[3], COLORS[2], COLORS[4]] }
       ]
     };
 
+    /* Snow + Sparkles */
     const fxCanvas = document.getElementById("fxCanvas");
     const fxCtx = fxCanvas.getContext("2d");
-    const flakes = Array.from({ length: 65 }, () => ({
+    const snow = Array.from({ length: 85 }, () => ({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      r: 1.5 + Math.random() * 3.2,
-      vy: 0.7 + Math.random() * 1.6,
-      vx: (Math.random() - 0.5) * 0.8
+      r: 1.4 + Math.random() * 3.4,
+      vy: 0.7 + Math.random() * 1.9,
+      vx: (Math.random() - 0.5) * 1.1
     }));
+    let bursts = [];
 
-    function resizeFx() {
+    function resizeCanvas() {
       fxCanvas.width = window.innerWidth;
       fxCanvas.height = window.innerHeight;
     }
-    window.addEventListener("resize", resizeFx);
-    resizeFx();
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
 
-    (function snowLoop() {
+    function fireConfetti(n = 34) {
+      const pal = ["#fde047", "#ef4444", "#22c55e", "#ffffff", "#38bdf8"];
+      const cx = fxCanvas.width / 2;
+      const cy = fxCanvas.height * 0.36;
+      for (let i = 0; i < n; i++) {
+        const ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.3;
+        const spd = 3.5 + Math.random() * 6.5;
+        bursts.push({
+          x: cx, y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 2.4,
+          size: 5 + Math.random() * 5,
+          color: pal[i % pal.length],
+          alpha: 1
+        });
+      }
+    }
+
+    (function fxLoop() {
       fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-      fxCtx.fillStyle = "rgba(255, 255, 255, 0.82)";
-      flakes.forEach((f) => {
-        f.y += f.vy;
-        f.x += f.vx;
-        if (f.y > fxCanvas.height) { f.y = -8; f.x = Math.random() * fxCanvas.width; }
-        if (f.x < 0) f.x = fxCanvas.width;
-        if (f.x > fxCanvas.width) f.x = 0;
-        fxCtx.beginPath();
-        fxCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        fxCtx.fill();
+      fxCtx.fillStyle = "rgba(255,255,255,0.86)";
+      snow.forEach((s) => {
+        s.y += s.vy; s.x += s.vx;
+        if (s.y > fxCanvas.height) { s.y = -8; s.x = Math.random() * fxCanvas.width; }
+        if (s.x < 0) s.x = fxCanvas.width;
+        if (s.x > fxCanvas.width) s.x = 0;
+        fxCtx.beginPath(); fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2); fxCtx.fill();
       });
-      requestAnimationFrame(snowLoop);
+      bursts = bursts.filter((b) => b.alpha > 0.03);
+      bursts.forEach((b) => {
+        b.x += b.vx; b.y += b.vy; b.vy += 0.18; b.alpha *= 0.96;
+        fxCtx.globalAlpha = b.alpha;
+        fxCtx.fillStyle = b.color;
+        fxCtx.fillRect(b.x, b.y, b.size, b.size * 0.7);
+      });
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(fxLoop);
     })();
+
+    /* WebAudio Christmas Chime */
+    let actx = null;
+    function chime(big = false) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!actx) actx = new AC();
+      if (actx.state === "suspended") actx.resume().catch(() => {});
+      const notes = big ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [587.33, 783.99, 987.77];
+      notes.forEach((f, i) => {
+        const t = actx.currentTime + i * 0.055;
+        const o = actx.createOscillator();
+        const g = actx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(f, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.linearRampToValueAtTime(0.14, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t); o.stop(t + 0.35);
+      });
+    }
 
     function makeId() {
       const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      return "vxr_" + Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      return "vxr_" + Array.from({ length: 7 }, () => chars[Math.floor(Math.random() * chars.length)]).join("");
     }
 
     function pickColor() {
-      return DICE_COLORS[Math.floor(Math.random() * DICE_COLORS.length)];
+      return COLORS[Math.floor(Math.random() * COLORS.length)];
     }
 
     function generateDice() {
       if (state.type === "6") {
         return Array.from({ length: state.count }, () => {
           const n = Math.floor(Math.random() * 6) + 1;
-          return { ...DICE_COLORS[n - 1], label: String(n), isNum: true };
+          return { ...COLORS[n - 1], label: String(n), isNum: true };
         });
       }
       return Array.from({ length: state.count }, () => pickColor());
     }
 
-    function renderDice(diceArr) {
-      const grid = document.getElementById("diceGrid");
-      grid.innerHTML = "";
-      diceArr.forEach((d) => {
-        const slot = document.createElement("div");
-        slot.className = "die-slot";
+    function getCombo(arr) {
+      const m = {};
+      arr.forEach((d) => { const k = d.isNum ? d.label : d.name; m[k] = (m[k] || 0) + 1; });
+      let best = null, cnt = 0;
+      Object.entries(m).forEach(([k, v]) => { if (v > cnt) { cnt = v; best = k; } });
+      return { best, cnt };
+    }
+
+    function renderDice(arr) {
+      const field = document.getElementById("diceField");
+      const pill = document.getElementById("comboPill");
+      field.innerHTML = "";
+      const { best, cnt } = getCombo(arr);
+      const isCombo = cnt >= 3;
+
+      arr.forEach((d) => {
+        const wrap = document.createElement("div");
+        wrap.className = "die-wrap";
         const die = document.createElement("div");
-        die.className = "color-die";
+        const key = d.isNum ? d.label : d.name;
+        die.className = "ultra-die" + (isCombo && key === best ? " combo-glow" : "");
         die.style.backgroundColor = d.hex;
         if (d.isNum) {
           const sp = document.createElement("span");
-          sp.className = "die-num";
-          sp.textContent = d.label;
-          die.appendChild(sp);
+          sp.className = "die-num"; sp.textContent = d.label; die.appendChild(sp);
         } else {
           const pip = document.createElement("span");
-          pip.className = "die-pip";
-          die.appendChild(pip);
+          pip.className = "die-pip"; die.appendChild(pip);
         }
-        const label = document.createElement("div");
-        label.className = "die-label";
-        label.textContent = d.isNum ? `#${d.label} (${d.name})` : d.name;
-        slot.appendChild(die);
-        slot.appendChild(label);
-        grid.appendChild(slot);
+        const lbl = document.createElement("div");
+        lbl.className = "die-name";
+        lbl.textContent = d.isNum ? `#${d.label} (${d.name})` : d.name;
+        wrap.appendChild(die); wrap.appendChild(lbl); field.appendChild(wrap);
       });
+
+      if (isCombo) {
+        pill.textContent = `✦ ${cnt}x ${best.toUpperCase()} XMAS COMBO`;
+        pill.classList.add("show");
+      } else {
+        pill.textContent = ""; pill.classList.remove("show");
+      }
     }
 
     function renderHistory() {
-      const statsBar = document.getElementById("statsBar");
+      const rowEl = document.getElementById("statsRow");
       const totals = { Red: 0, Orange: 0, Yellow: 0, Green: 0, Blue: 0, Purple: 0 };
-      state.history.slice(0, 20).forEach((h) =>
-        h.dice.forEach((d) => { if (!d.isNum) totals[d.name] += 1; })
-      );
-      statsBar.innerHTML = DICE_COLORS.map(
-        (c) => `<span class="stat-pill"><span class="mini-color" style="background:${c.hex}"></span>x${totals[c.name]}</span>`
-      ).join("");
+      state.history.slice(0, 20).forEach((h) => h.dice.forEach((d) => { if (!d.isNum) totals[d.name] += 1; }));
+      rowEl.innerHTML = COLORS.map((c) => `<span class="stat-chip"><span class="swatch" style="background:${c.hex}"></span>x${totals[c.name]}</span>`).join("");
 
-      const row = (h, i) =>
-        `<div class="history-line"><span>${i}.</span><div class="history-dice">${h.dice.map((d) => `<span class="h-die" style="background:${d.hex}">${d.isNum ? d.label : ""}</span>`).join("")}</div></div>`;
-      document.getElementById("thisRollBox").innerHTML = state.history[0] ? row(state.history[0], 1) : "";
-      document.getElementById("prevRollsBox").innerHTML = state.history.slice(1, 7).map((h, i) => row(h, i + 2)).join("");
+      const fmt = (h, i) =>
+        `<div class="hist-row"><span>${i}.</span><div class="hist-dice">${h.dice.map((d) => `<span class="h-cube" style="background:${d.hex}">${d.isNum ? d.label : ""}</span>`).join("")}</div></div>`;
+      document.getElementById("thisRoll").innerHTML = state.history[0] ? fmt(state.history[0], 1) : "";
+      document.getElementById("prevRolls").innerHTML = state.history.slice(1, 8).map((h, i) => fmt(h, i + 2)).join("");
     }
 
-    function resolveColor(q) {
-      const clean = (q || "").trim().toLowerCase();
-      return DICE_COLORS.find((c) => clean.includes(c.name.toLowerCase())) || pickColor();
+    function matchColor(q) {
+      const t = (q || "").trim().toLowerCase();
+      return COLORS.find((c) => t.includes(c.name.toLowerCase())) || pickColor();
     }
 
-    // Rule:
-    // - While rolling: YT color does NOT drop
-    // - On 1st roll (rollsDone === 1): YT color does NOT drop
-    // - Starting AFTER 1st roll (rollsDone >= 2): YT color CAN drop, or CAN skip (chance)
-    function evaluateYtDropAfterRoll() {
-      const slot = document.getElementById("ytDropSlot");
-      if (state.isRolling) {
-        slot.innerHTML = `<span>⏳ Rolling... YT color will NOT drop.</span>`;
+    // Strict YT Drop Rule:
+    // - rolling === true -> NO drop
+    // - rolls === 1 -> NO drop (1st roll locked)
+    // - rolls >= 2 -> CAN drop or skip by chance
+    function evaluateYtDrop() {
+      const stage = document.getElementById("ytStage");
+      if (state.rolling) {
+        stage.innerHTML = `<span>⏳ Rolling... YT color will NOT drop.</span>`;
         return;
       }
-      if (state.rollsDone < 2) {
-        slot.innerHTML = `<span>🎄 1st roll locked — YT color does not drop on 1st roll. Roll again!</span>`;
+      if (state.rolls < 2) {
+        stage.innerHTML = `<span>🎄 1st roll complete — YT color locked. Roll again!</span>`;
         return;
       }
-      const willDrop = Math.random() < 0.72; // can drop or skip after 1st roll
-      if (!willDrop) {
-        slot.innerHTML = `<span>❄️ No YT color drop this time (skipped by chance).</span>`;
-        return;
+      if (Math.random() < 0.68) {
+        const c = matchColor(state.ytQuery);
+        stage.innerHTML = `
+          <div class="yt-drop-anim">
+            <span class="swatch" style="width:24px;height:24px;background:${c.hex};"></span>
+            <span>🎬 YT Color Dropped: <strong>${c.name}</strong></span>
+          </div>`;
+      } else {
+        stage.innerHTML = `<span>❄️ No YT color drop this time (skipped by chance).</span>`;
       }
-      const colorObj = resolveColor(state.ytQuery);
-      slot.innerHTML = `
-        <div class="yt-falling">
-          <span class="mini-color" style="width:22px;height:22px;background:${colorObj.hex};"></span>
-          <span>🎬 YT Color Dropped: <strong>${colorObj.name}</strong></span>
-        </div>`;
     }
 
-    function finishRoll(diceArr) {
-      state.rollsDone += 1;
+    function completeRoll(diceArr) {
+      state.rolls += 1;
       const id = makeId();
       renderDice(diceArr);
-      document.getElementById("rollIdText").textContent = `ID: ${id}`;
+      document.getElementById("rollId").textContent = `ID: ${id}`;
       state.history.unshift({ id, dice: diceArr });
       if (state.history.length > 20) state.history.pop();
       renderHistory();
 
-      const status = document.getElementById("streakLabel");
-      if (state.rollsDone === 1) {
-        status.textContent = "Rolls: 1 (1st roll — YT color locked)";
-      } else {
-        status.textContent = `Rolls: ${state.rollsDone} (YT color drop unlocked)`;
-      }
-      evaluateYtDropAfterRoll();
+      const { cnt } = getCombo(diceArr);
+      fireConfetti(cnt >= 3 ? 48 : 20);
+      chime(cnt >= 3);
+
+      document.getElementById("rollStatus").textContent =
+        state.rolls === 1
+          ? "Rolls: 1 • 1st roll locked (YT drop next roll)"
+          : `Rolls: ${state.rolls} • YT color drop ACTIVE`;
+      document.getElementById("onlineVal").textContent = String(619 + Math.floor(Math.random() * 16));
+      evaluateYtDrop();
     }
 
-    function startRoll(instant = false) {
-      if (state.isRolling) return;
-      const nextDice = generateDice();
-      const slot = document.getElementById("ytDropSlot");
+    function triggerRoll(instant = false) {
+      if (state.rolling) return;
+      const next = generateDice();
+      const stage = document.getElementById("ytStage");
 
       if (instant) {
-        finishRoll(nextDice);
+        completeRoll(next);
         return;
       }
 
-      state.isRolling = true;
-      document.getElementById("goAgainBtn").disabled = true;
-      slot.innerHTML = `<span>⏳ Rolling... YT color blocked until roll finishes.</span>`;
+      state.rolling = true;
+      document.getElementById("rollBtn").disabled = true;
+      stage.innerHTML = `<span>⏳ Rolling... YT color blocked until roll ends.</span>`;
 
-      const overlay = document.getElementById("rollOverlay");
-      const row = document.getElementById("overlayDiceRow");
-      row.innerHTML = Array.from({ length: Math.min(state.count, 8) }, () => `<div class="overlay-die"></div>`).join("");
-      overlay.classList.add("active");
+      const ov = document.getElementById("rollOverlay");
+      const cubes = document.getElementById("overlayCubes");
+      cubes.innerHTML = Array.from({ length: Math.min(state.count, 10) }, () => `<div class="overlay-cube"></div>`).join("");
+      ov.classList.add("active");
 
       setTimeout(() => {
-        overlay.classList.remove("active");
-        state.isRolling = false;
-        document.getElementById("goAgainBtn").disabled = false;
-        finishRoll(nextDice);
-      }, 780);
+        ov.classList.remove("active");
+        state.rolling = false;
+        document.getElementById("rollBtn").disabled = false;
+        completeRoll(next);
+      }, 820);
     }
 
-    const countSel = document.getElementById("diceCountSelect");
-    for (let i = 1; i <= 20; i++) {
+    const cntSel = document.getElementById("diceCount");
+    for (let i = 1; i <= 30; i++) {
       const o = document.createElement("option");
-      o.value = String(i);
-      o.textContent = `${i} DICE`;
+      o.value = String(i); o.textContent = `${i} DICE`;
       if (i === state.count) o.selected = true;
-      countSel.appendChild(o);
+      cntSel.appendChild(o);
     }
 
-    countSel.addEventListener("change", (e) => { state.count = Number(e.target.value); renderDice(generateDice()); });
-    document.getElementById("diceTypeSelect").addEventListener("change", (e) => { state.type = e.target.value; renderDice(generateDice()); });
-    document.getElementById("goAgainBtn").addEventListener("click", () => startRoll(false));
-    document.getElementById("turboBtn").addEventListener("click", () => startRoll(true));
+    cntSel.addEventListener("change", (e) => { state.count = Number(e.target.value); renderDice(generateDice()); });
+    document.getElementById("diceType").addEventListener("change", (e) => { state.type = e.target.value; renderDice(generateDice()); });
+    document.getElementById("xmasSkin").addEventListener("change", (e) => {
+      const v = e.target.value;
+      const r = document.documentElement.style;
+      if (v === "gold-frost") { r.setProperty("--xmas-pine", "#0f3a4a"); r.setProperty("--xmas-crimson", "#2b1d0e"); }
+      else if (v === "candy-cane") { r.setProperty("--xmas-pine", "#5c111c"); r.setProperty("--xmas-crimson", "#0d3b2b"); }
+      else { r.setProperty("--xmas-pine", "#0b3326"); r.setProperty("--xmas-crimson", "#450a14"); }
+    });
 
-    document.querySelectorAll(".cnt-btn").forEach((b) => {
+    document.getElementById("rollBtn").addEventListener("click", () => triggerRoll(false));
+    document.getElementById("turboBtn").addEventListener("click", () => triggerRoll(true));
+
+    document.querySelectorAll(".c-btn").forEach((b) => {
       b.addEventListener("click", () => {
-        state.counter += Number(b.dataset.delta);
+        state.counter += Number(b.dataset.d);
         document.getElementById("counterVal").textContent = String(state.counter);
       });
     });
-    document.getElementById("winBtn").addEventListener("click", () => { state.wins += 1; document.getElementById("winCount").textContent = String(state.wins); });
-    document.getElementById("lossBtn").addEventListener("click", () => { state.losses += 1; document.getElementById("lossCount").textContent = String(state.losses); });
+    document.getElementById("winBtn").addEventListener("click", () => { state.wins += 1; document.getElementById("winVal").textContent = String(state.wins); chime(false); });
+    document.getElementById("lossBtn").addEventListener("click", () => { state.losses += 1; document.getElementById("lossVal").textContent = String(state.losses); });
 
-    document.getElementById("quickCopyIdBtn").addEventListener("click", (e) => {
-      const txt = document.getElementById("rollIdText").textContent.replace(/^ID:\s*/, "");
-      navigator.clipboard?.writeText(txt).catch(() => {});
+    document.getElementById("copyIdBtn").addEventListener("click", (e) => {
+      const t = document.getElementById("rollId").textContent.replace(/^ID:\s*/, "");
+      navigator.clipboard?.writeText(t).catch(() => {});
       e.currentTarget.textContent = "Copied";
       setTimeout(() => { e.currentTarget.textContent = "Copy"; }, 1000);
     });
 
-    function handleYtSend() {
-      const input = document.getElementById("ytSearchInput");
-      state.ytQuery = input.value.trim();
-      const slot = document.getElementById("ytDropSlot");
-      if (state.isRolling) {
-        slot.innerHTML = `<span>⏳ Sent "${state.ytQuery || "color"}" — waiting for roll to finish...</span>`;
+    function sendYtSearch() {
+      state.ytQuery = document.getElementById("ytInput").value.trim();
+      const stage = document.getElementById("ytStage");
+      if (state.rolling) {
+        stage.innerHTML = `<span>⏳ Sent "${state.ytQuery || "color"}" — waiting for roll to end...</span>`;
         return;
       }
-      if (state.rollsDone < 2) {
-        slot.innerHTML = `<span>🎄 Sent "${state.ytQuery || "color"}" — 1st roll won't drop YT color. Roll again!</span>`;
+      if (state.rolls < 2) {
+        stage.innerHTML = `<span>🎄 Sent "${state.ytQuery || "color"}" — 1st roll won't drop YT color. Roll again!</span>`;
         return;
       }
-      slot.innerHTML = `<span>✅ Queued "${state.ytQuery || "color"}" — roll to see if YT color drops.</span>`;
+      stage.innerHTML = `<span>✅ Queued "${state.ytQuery || "color"}" — roll to see if YT color drops.</span>`;
     }
-    document.getElementById("ytSendBtn").addEventListener("click", handleYtSend);
-    document.getElementById("ytSearchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") handleYtSend(); });
+    document.getElementById("ytSend").addEventListener("click", sendYtSearch);
+    document.getElementById("ytInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendYtSearch(); });
 
-    const openModal = (title, html) => {
+    const openModal = (title, body) => {
       document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalBody").innerHTML = html;
-      document.getElementById("modalBackdrop").classList.add("open");
+      document.getElementById("modalBody").innerHTML = body;
+      document.getElementById("modalBg").classList.add("open");
     };
-    document.getElementById("modalCloseBtn").addEventListener("click", () => document.getElementById("modalBackdrop").classList.remove("open"));
-    document.getElementById("verifyBtn").addEventListener("click", () => openModal("🎄 VERIFY ROLL", `<p>Rolls completed: <strong>${state.rollsDone}</strong><br/>YT color: blocked while rolling &amp; on 1st roll; can drop or skip from 2nd roll onward.</p><button class="modal-action-btn" onclick="document.getElementById('modalBackdrop').classList.remove('open')">OK</button>`));
-    document.getElementById("chancesBtn").addEventListener("click", () => openModal("🎲 CHANCES", `<p>1 Color: 50% • 2 Same: 25% • 3 Same: 15% • 4 Same: 10%</p><button class="modal-action-btn" onclick="document.getElementById('modalBackdrop').classList.remove('open')">Close</button>`));
+    document.getElementById("modalClose").addEventListener("click", () => document.getElementById("modalBg").classList.remove("open"));
+    document.getElementById("verifyBtn").addEventListener("click", () => openModal("🎄 VERIFY ROLL", `<p>Rolls: <strong>${state.rolls}</strong><br/>YT drop: blocked while rolling &amp; on 1st roll; can drop or skip from 2nd roll onward.</p><button class="modal-ok" onclick="document.getElementById('modalBg').classList.remove('open')">OK</button>`));
+    document.getElementById("chancesBtn").addEventListener("click", () => openModal("🎲 WINNING CHANCES", `<p>1 Color: 50% • 2 Same: 25% • 3 Same: 15% • 4 Same: 10%</p><button class="modal-ok" onclick="document.getElementById('modalBg').classList.remove('open')">Close</button>`));
 
     renderDice(state.history[0].dice);
     renderHistory();
